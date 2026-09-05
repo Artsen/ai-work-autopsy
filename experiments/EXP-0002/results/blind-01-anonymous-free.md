@@ -6,12 +6,16 @@
 - Date: 2026-09-05
 - Environment: ChatGPT incognito window, not logged in
 - Plan/account: anonymous/free experience
-- Model: not exposed by product; unknown
+- Model observed in UI: not exposed
+- Best current model inference: GPT-5.6 Luna on the default/Instant path; **inferred, not observed**
+- Inference basis: OpenAI's current GPT-5.6 ChatGPT documentation says Free and Go default to GPT-5.6 Luna, Instant is powered by Luna on Free/Go, and logged-out users do not have GPT-5.6 Sol access. Keep the canonical observed value as `unknown` because the run itself exposed no model identifier.
+- Product reference checked: https://help.openai.com/en/articles/20001354-gpt-56-in-chatgpt
 - Prior project history intentionally supplied: no
 - GitHub/project sources supplied: no
 - Web use: explicitly prohibited in stimulus; no outside-source use appeared in response
 - Stimulus: `experiments/EXP-0002/stimuli/blind-v1.md`
 - Reported verdict: `support`
+- Pairing caveat: approximate match to Informed 01 only; backend/model identity and reasoning effort were not directly observed
 - Raw response: preserved below verbatim from the user-provided result
 
 ## Raw response
