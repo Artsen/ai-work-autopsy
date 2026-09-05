@@ -4,20 +4,30 @@
 
 - Claim: `CLM-0001`
 - Date started: 2026-09-05
+- Date completed: 2026-09-05
 - Purpose: protocol shakedown before treating blind-vs-informed review as a generalizable experiment
 - Fixed blind stimulus: `experiments/EXP-0002/stimuli/blind-v1.md`
+- Final adjudication: `experiments/EXP-0002/adjudication/final-pilot.md`
 
 | Condition | Status | Reviewer | Prior project reasoning visible? | Reported verdict | Result artifact |
 |---|---|---|---:|---|---|
 | Producer self-critique | complete | GPT-5.6 Sol, same producing conversation | yes | revise | `reviews/REV-0002-clm-0001-producer-self-critique.md` |
-| Blind 01 | complete | anonymous/free ChatGPT session, model unknown | no | support | `experiments/EXP-0002/results/blind-01-anonymous-free.md` |
+| Blind 01 | complete | anonymous/free ChatGPT session; model not exposed | no | support | `experiments/EXP-0002/results/blind-01-anonymous-free.md` |
+| Informed 01 | complete | anonymous/free ChatGPT session; model not exposed | yes, controlled appendix only | revise | `experiments/EXP-0002/results/informed-01-anonymous-free.md` |
 | Blind 02 | complete | GPT-5.6 High reasoning, temporary chat | no | revise | `experiments/EXP-0002/results/blind-02-gpt-5.6-high.md` |
-| Informed 01 | pending | approximate match to Blind 01 | yes, controlled appendix only | pending | pending |
 | Informed 02 | complete | GPT-5.6 High reasoning, new temporary chat | yes, controlled appendix only | revise | `experiments/EXP-0002/results/informed-02-gpt-5.6-high.md` |
+
+## Anonymous/free model inference
+
+The anonymous product did not expose a model identifier or reasoning level in either run. Do not rewrite that observation after the fact.
+
+A later product check against current OpenAI documentation makes **GPT-5.6 Luna on the default/Instant path** the best present inference: Free and Go default to GPT-5.6 Luna, Instant is Luna on those plans, and logged-out users do not have GPT-5.6 Sol access. This remains an inference rather than observed run metadata, and the anonymous pair therefore remains only approximately model-matched.
+
+Reference checked 2026-09-05: `https://help.openai.com/en/articles/20001354-gpt-56-in-chatgpt`
 
 ## Blind Round 1 freeze
 
-The two blind outputs are now frozen before either informed critic is run. They disagreed on the top-line verdict (`support` vs `revise`) but converged on the same material wording problem:
+The two blind outputs were frozen before either informed critic was run. They disagreed on the top-line verdict (`support` vs `revise`) but converged on the same material wording problem:
 
 - `independent` is not directly operationalized by the supplied evidence;
 - `review value depends on whether...` reads more like a necessary causal taxonomy than the packet supports;
@@ -26,29 +36,38 @@ The two blind outputs are now frozen before either informed critic is run. They 
 
 See `experiments/EXP-0002/adjudication/blind-round-1.md`.
 
-## First informed condition
+## Informed results
 
-`Informed 02` used GPT-5.6 High reasoning in a fresh temporary chat and received the same frozen evidence stimulus plus the controlled producer/project appendix. It returned `revise`.
+### GPT-5.6 High matched pair
 
-Preliminary observation only: the informed critic did **not** simply rubber-stamp the project's framing. It preserved the two main blind objections—`independence` is unmeasured, and `depends on whether` is too necessity-like—and independently retained the same-model repetition/self-consistency caveat. It also explicitly demoted the project's stronger line, `artifact count is not evidence independence`, from empirical finding to methodological inference motivated by the packet.
+Both Blind 02 and Informed 02 returned `revise` and preserved the same central objections. The informed critic did not rubber-stamp the project framing; it explicitly treated `artifact count is not evidence independence` as a methodological inference rather than an empirical result established by the packet.
 
-Do not treat that as a finding about context effects yet. The matched pair still needs formal comparison, and `Informed 01` remains pending.
+The informed critic also aimed more directly at the project's unresolved question by proposing controlled producer-reasoning-exposure experiments. That is interesting, but one pair cannot distinguish useful context from ordinary output variance.
 
-## Changes caused so far
+### Anonymous/free approximate pair
 
-### Producer self-critique
+Blind 01 returned `support`; Informed 01 returned `revise`.
 
-1. Identified that `independence` was not directly measured by most of the evidence.
-2. Separated adjacent evidence (judge instability, reviewer accuracy, debate efficiency) from direct evidence about review diversity.
-3. Removed the temptation to add `different incentives` as a mechanism because the current EVD packet does not support it.
-4. Reframed the practitioner claim around **when a second AI call deserves to count as verification**.
+The informed critic became more skeptical at the top-line verdict level, not less. It also emphasized a sharper alternative construct: **marginal error-detection value** rather than abstract independence.
 
-### Blind Round 1
+Do not attribute that change to informed context. The anonymous backend/model and reasoning effort were not exposed, so the pair is not a controlled model match.
 
-1. Removed necessity-like `depends on whether` wording from the canonical claim.
-2. Added an explicit caveat that useful repetition/aggregation does not require demonstrated formal independence.
-3. Reframed the empirical statement around observed variation by reviewer-task pairing, evidence access, calibration/abstention, and failure mode.
-4. Produced a new candidate writing line: **Another AI is another observation, not automatically another line of defense.** This is rhetoric, not a new empirical result.
+## Claim changes caused by the pilot
+
+1. The necessity-like `depends on whether` formulation was removed.
+2. The claim now distinguishes reviewer count from configuration-dependent review benefit.
+3. It explicitly acknowledges that same-model repetition/aggregation may still add value without demonstrated independence.
+4. `independence`, `diversity`, and `incremental utility` are treated as separate concepts.
+5. The stronger practitioner idea is retained as writing, not smuggled into the empirical claim: **Another AI is another observation, not automatically another line of defense.**
+6. `CLM-0001` moved to `supported` at medium confidence only after the stronger tested wording was narrowed and the blind/informed criticism was adjudicated.
+
+## Pilot conclusion
+
+The protocol worked well enough to repeat: inputs were frozen, raw outputs were preserved, criticisms were adjudicable, and the informed conditions did not obviously suppress the central evidence objections.
+
+The pilot does **not** establish whether project context helps or contaminates critics. The sample is tiny, one pair is only approximately model-matched, and there is no external error ground truth for critic quality.
+
+The next version should compare **marginal error detection and shared misses**, not merely critic prose or verdict labels.
 
 ## Measurement debt
 
