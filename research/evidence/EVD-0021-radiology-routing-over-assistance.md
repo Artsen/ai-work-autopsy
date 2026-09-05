@@ -10,37 +10,40 @@ type: experimental-result
 title: "Radiology experiment favored conditional routing over routine AI-assisted human judgment"
 
 locator:
-  pages: [2]
-  section: "Abstract"
-  figure_or_table: "Detailed treatment and allocation analyses appear later in the paper"
+  pages: [4, 5, 6, 7]
+  section: "Introduction summary of experimental design, results, and optimal delegation"
+  figure_or_table: "Optimal delegation analysis developed in Section 6; introduction summarizes the central result"
 
 source_statement: >
-  In the professional-radiologist information experiment, providing AI predictions did not improve performance on
-  average, while providing additional contextual information did. The authors report that radiologists underweighted
-  AI predictions while also treating their own information and AI information as more independent than they were.
-  Under the estimated environment, the optimal collaboration design delegates cases either to humans or AI but rarely
-  to AI-assisted humans unless those belief-updating errors can be corrected.
+  The experiment included 227 professional radiologists recruited through teleradiology companies. AI assistance did
+  not improve average diagnostic quality even though the AI predictions were more accurate than 78% of participants;
+  contextual clinical history did improve diagnostic quality. The paper attributes the unrealized AI gains to a mix of
+  underweighting AI and neglecting dependence between human and AI signals. Under the estimated environment, the
+  majority of cases are optimally assigned either to a radiologist or the AI alone rather than routinely to a radiologist
+  with AI assistance.
 
 what_was_measured_or_examined: >
-  Professional radiologists made diagnostic/classification decisions under experimentally varied information sets,
-  allowing the researchers to estimate how AI predictions and contextual information were incorporated.
+  Professional radiologists diagnosed retrospective patient cases under experimentally varied access to chest X-rays,
+  AI pathology probabilities, and contextual clinical-history information. Performance was compared to an aggregated
+  diagnostic standard produced by five highly experienced board-certified radiologists.
 
 authors_interpretation: >
   Human-AI complementarity depends not only on each side's raw accuracy but on whether humans correctly combine
-  correlated information sources.
+  correlated information sources. When that combination is biased, selective delegation can dominate blanket assistance.
 
 our_use: >
   A second, independent reason to demote COLLABORATE from moral center to allocation option. More information and
   more human-AI interaction can fail when the combined system integrates signals badly.
 
 scope:
-  population_or_domain: "Professional radiologists"
-  task_or_setting: "Diagnostic/classification decisions with AI predictions and contextual information"
-  model_or_tool: "Predictive radiology AI; preserve source-specific implementation when writing claims"
+  population_or_domain: "227 professional radiologists"
+  task_or_setting: "Retrospective chest-X-ray diagnostic decisions with AI predictions and contextual clinical information"
+  model_or_tool: "Neural-net image classifier based on Irvin et al. (2019), trained on roughly 250,000 labeled X-rays"
   time_context: "NBER working paper revised August 2026"
 
 caveats:
   - "Highly structured expert domain."
+  - "The diagnostic standard is an aggregate expert judgment, not literal biological ground truth."
   - "Does not directly study generative LLM collaboration."
   - "Optimal routing conclusion is conditional on the estimated behavior/information structure."
 
