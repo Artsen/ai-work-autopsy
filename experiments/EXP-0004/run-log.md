@@ -12,7 +12,7 @@
 |---|---|---:|---|---|
 | Producer self-critique | complete | yes | revise | `reviews/REV-0005-clm-0003-producer-self-critique.md` |
 | Blind 01 | complete | no | revise | `experiments/EXP-0004/results/blind-01-gpt-5.6-high.md` |
-| Informed 01 | pending | yes, controlled appendix only | pending | pending |
+| Informed 01 | complete | yes, controlled appendix only | split | `experiments/EXP-0004/results/informed-01-gpt-5.6-high.md` |
 
 ## Producer baseline
 
@@ -24,27 +24,39 @@ Material concerns already on record before external review:
 - `bad/noisy/stale context can hurt` must not become `more context hurts`;
 - the umbrella may cross GROUND/COMPOUND/VERIFY boundaries rather than support one neat framework box.
 
-## Blind freeze
+## Blind result
 
-Blind 01 is frozen before the informed condition.
+The blind critic independently confirmed the umbrella/transfer/remedy/quantity concerns and added one useful material sharpening absent from the producer baseline:
 
-Validated material criticisms:
+> The frozen wording `noisy state propagated through agentic steps` makes a reported explanatory interpretation sound more directly experimentally isolated than the packet warrants.
 
-1. `accumulated project state` overextends benchmark persistent memory/agent state to longitudinal project work — producer overlap.
-2. selection/ordering/invalidation need evidence-specific mapping rather than one universal remedy bundle — producer overlap.
-3. `noisy state propagated through agentic steps` turns EVD-0025's proposed mechanism into wording that sounds experimentally isolated — **novel material sharpening** versus the producer baseline.
-4. `more material` should not become the common causal variable across position, distractor, agentic-noise, and stale-memory findings — producer overlap.
+That criticism triggered a real wording change.
 
-Minor: EVD-0024 and EVD-0025 are dependent NoisyBench findings — producer overlap.
+## Informed result
 
-Blind recommendation: keep one umbrella claim only if reframed around **information availability/retention versus reliable discrimination and use**, with explicit sub-findings and without a single-mechanism story.
+The informed critic preserved the same underlying criticism even though the controlled appendix explicitly supplied the producer's preferred `agentic scaffolding can propagate noisy state` interpretation.
 
-See `experiments/EXP-0004/adjudication/blind-round-1.md`.
+It separated observed degradation from the authors' proposed propagation/overtrust/routing mechanisms rather than inheriting that wording uncritically.
+
+It downgraded the objection from `material` to `minor`, reinforcing that materiality/category labels are less stable than the underlying criticism.
+
+The informed critic's `split` verdict did not reveal a novel evidentiary defect; it recommended a cleaner structural separation between empirical sub-findings and the higher-level synthesis.
+
+## Final adjudication
+
+See `experiments/EXP-0004/adjudication/final.md`.
+
+Canonical result:
+
+- revise the frozen claim;
+- retain one abstract CLM rather than creating three bookkeeping claims;
+- explicitly keep the empirical objects/failure modes distinct;
+- remove `project state` transfer language from the evidence-level claim;
+- describe EVD-0025's observed degradation without asserting one isolated causal propagation mechanism;
+- map design concerns to relevant failure modes rather than presenting one validated remedy bundle.
 
 ## Experimental discipline
 
-Do not revise the frozen external stimulus until both external conditions are complete.
+The matched pair is complete. No anonymous/free duplicate is needed.
 
-Do not expose Informed 01 to the blind output.
-
-Compare underlying objection propositions before comparing labels.
+Compare underlying objection propositions before comparing labels. This run is another example where verdict labels (`revise` vs `split`) exaggerate the substantive difference between critics.
