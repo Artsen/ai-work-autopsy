@@ -3,14 +3,14 @@
 ```yaml
 id: CLM-0001
 claim: >
-  A second AI review is not automatically an independent review. Review value depends on whether the reviewer adds
-  complementary error-detection capability, distinct evidence, calibrated uncertainty, or another genuinely different
-  failure sensitivity rather than merely producing another model call.
+  A separate AI call should not be treated as independent verification by default. Its value as a reviewer depends on
+  whether the review setup adds a meaningfully different detection surface, evidence source, or calibrated escalation
+  behavior—not merely another output.
 status: proposed
 scope: >
   AI-assisted evaluation and review workflows, especially self-review, same-model/fresh-session review, cross-model
   critique, multi-agent debate, and LLM-as-a-judge settings. This is not yet a universal claim about all professional
-  review tasks.
+  review tasks, and `independent` is being used operationally rather than as a measured statistical coefficient.
 confidence: medium
 
 supporting_evidence:
@@ -27,19 +27,20 @@ counterevidence:
 field_evidence: []
 
 assumptions:
-  - "Review independence is functional rather than cosmetic: a separate window/model matters only insofar as its errors or evidence differ in useful ways."
+  - "Procedural separation is not sufficient evidence that a reviewer catches different failures."
   - "Performance on critique/judge benchmarks is informative about review architecture, while not equivalent to real workplace review."
 
 caveats:
   - "The current evidence does not directly estimate statistical error correlation between arbitrary producer/reviewer pairs."
   - "Several supporting studies are benchmark or preprint results rather than end-to-end professional workflow studies."
-  - "EVD-0029 shows that adversarial review can materially help when reviewers expose evidence unavailable to the judge; the claim should not be read as anti-debate or anti-multi-agent."
+  - "Some cited evidence shows adjacent problems—reviewer unreliability, self-bias, or multi-agent inefficiency—rather than independence directly."
+  - "EVD-0029 shows adversarial review can materially help when reviewers expose evidence unavailable to the judge; the claim should not be read as anti-debate or anti-multi-agent."
   - "EVD-0030 shows automated review can be useful when calibrated and allowed to abstain/escalate."
   - "Model families, training, and product behavior change quickly, so implementation advice may age faster than the general principle."
 
 what_would_change_our_mind:
   - "Repeated professional-task evidence showing that simply adding a fresh second model call reliably reduces important errors across domains without reviewer-specific calibration or distinct evidence."
-  - "Direct measurements showing low enough producer/reviewer error correlation that fresh-session or cross-model separation alone is a dependable proxy for independence."
+  - "Direct measurements showing low enough producer/reviewer error correlation that fresh-session or cross-model separation alone is a dependable proxy for review independence."
   - "Evidence that exposing critics to the producer's reasoning history consistently improves error detection without meaningful anchoring or shared-framing costs."
 
 wording_risks:
@@ -55,13 +56,21 @@ synthesis_provenance:
   context_pack: "EVD-0022, EVD-0027 through EVD-0033; DEC-0003; DEC-0006; prior project discussion"
   synthesized_at: "2026-09-05"
 
-reviews: []
+reviews:
+  - actor: model
+    model: "GPT-5.6 Sol"
+    run_id: "same producer ChatGPT project conversation; no stable exported run ID recorded"
+    blind_to_prior_reasoning: false
+    criteria: "Adversarial producer self-critique against evidence scope, wording, counterevidence, and transfer limits"
+    result: revise
+    reviewed_at: "2026-09-05"
 
 used_in: []
-last_reviewed: ""
+last_reviewed: "2026-09-05"
 notes:
   - "First claim-synthesis pilot. Keep proposed until at least one genuinely fresh blind critic and one informed critic review the same evidence packet."
-  - "The word independent is intentionally under stress test; current studies mostly measure performance, bias, disagreement, or calibration rather than independence directly."
+  - "REV-0002 narrowed the wording from abstract reviewer independence to the practitioner decision of when a second AI call deserves to count as verification."
+  - "The phrase `different incentives` was deliberately not added because the current evidence packet does not support that mechanism."
 ```
 
 ## Why this is not the same as saying "AI reviewers make mistakes"
@@ -74,15 +83,20 @@ At the same time, adversarial review can help when the setup exposes genuinely d
 
 So the claim we are testing is not "don't use another AI." It is:
 
-> **Do not count another AI as independent verification merely because another AI was involved.**
+> **Do not count another AI as verification merely because another AI was involved. Be able to name what the second pass can see that the first one could not.**
 
-The reviewer has to earn that status.
+## First self-critique result
 
-## Obvious ways this claim could be bullshit
+`REV-0002` caught an important overreach in the first wording: the evidence does not directly measure a general coefficient of `epistemic independence`. It measures self-bias, critique skill, auditor/failure matching, debate outcomes, reviewer accuracy, abstention, and judge instability.
 
-- `independent` may be doing too much conceptual work without a direct empirical measure.
-- benchmark critique behavior may not transfer cleanly to long, tool-using professional workflows.
-- the evidence may support only the weaker claim that reviewer configuration matters.
-- future model systems may make reviewer heterogeneity or self-critique much more reliable.
+That changed the claim.
 
-That is why this record begins as `proposed`.
+The current wording is intentionally about **what a practitioner should count as verification**, not about pretending we already have a complete statistical theory of multi-model independence.
+
+## Still unresolved
+
+- Does a critic given the producer's full reasoning history catch more errors or inherit the same frame?
+- How correlated are errors across same-model, same-family, and cross-family reviewers on realistic professional artifacts?
+- Is `different detection surface` measurable enough to become an operational selection rule rather than another nice phrase?
+
+Those are exactly what `EXP-0002` and a later narrow Deep Research run are supposed to attack.
