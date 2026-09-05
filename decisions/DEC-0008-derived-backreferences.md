@@ -59,3 +59,9 @@ Research Integrity run #7 passed with `CLM-0001` referencing EVD-0022/EVD-0027â€
 That is not an evidence problem. It is a graph-direction problem.
 
 Do not "fix" it by hand-editing eight EVDs.
+
+## Current state after EXP-0002
+
+The claim pilot is now complete and `CLM-0001` is supported, which makes the false orphan signal even more obviously an integrity-engine implementation issue rather than missing claim linkage.
+
+This decision intentionally remains **proposed** in PR #2. Issue #3 owns the V1.1 implementation and tests. Do not expand the completed claim-synthesis PR into a validator refactor merely to make the warning disappear.
