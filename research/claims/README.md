@@ -21,4 +21,4 @@ A claim is **not** supported because one paper sounds vaguely similar. Claims sh
 - Review provenance matters. Five outputs from one model/session are not five independent confirmations.
 - The integrity engine owns deterministic reference checks. Humans/models still own semantic judgment.
 
-The claim layer is still a pilot. If this turns into a filing cabinet that cannot produce useful prose, that is a result, not a reason to keep adding folders.
+The first five framework-pressure claims are now supported at medium confidence. That does **not** mean the original five-verb framework survived intact; the next step is to compare the supported claims against the framework kill criteria and decide what should survive, merge, move, or die.
