@@ -1,0 +1,15 @@
+# Local research archives may contain copyrighted or sensitive material.
+# Keep them out of Git unless a source has been explicitly cleared for redistribution.
+sources/archive/
+sources/screenshots/private/
+transcripts/raw/
+private/
+*.secret.*
+.env
+.env.*
+
+# Local/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
