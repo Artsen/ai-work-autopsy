@@ -40,7 +40,7 @@ The current shorthand is:
 
 **Choose -> Ground -> Collaborate -> Verify -> Compound**
 
-That framework is provisional and is not the product. It exists to be attacked, merged, renamed, demoted, or killed if the evidence does not support it.
+That framework is provisional and is not the product. It exists to be attacked, merged, renamed, demoted, or killed if the evidence does not support it. The explicit kill conditions live in [`research/framework-kill-criteria.md`](research/framework-kill-criteria.md).
 
 ## This repo is also the playbook
 
@@ -97,11 +97,14 @@ See [`workflow/VERIFICATION.md`](workflow/VERIFICATION.md) for the current verif
 ├── decisions/
 │   ├── DECISION_TEMPLATE.md
 │   └── DEC-*.md
+├── experiments/
+│   └── EXP-*.md
 ├── research/
 │   ├── README.md
 │   ├── SOURCE_TEMPLATE.md
 │   ├── EVIDENCE_TEMPLATE.md
 │   ├── CLAIM_TEMPLATE.md
+│   ├── framework-kill-criteria.md
 │   ├── sources/
 │   ├── evidence/
 │   ├── deep-research/
