@@ -109,7 +109,7 @@ notes:
   - "All fresh critics converged on the same material scope problem even when their top-line verdict differed: `independence` was not directly measured and `depends on whether` sounded necessity-like."
   - "Blind Round 1 removed the necessity-like wording and added the caveat that repetition/aggregation may still produce value without proven independence."
   - "The informed conditions did not uncover a reason to restore the stronger wording. The matched GPT-5.6 High pair preserved the same central objections with and without producer context."
-  - "EXP-0002 does not establish whether producer context helps or contaminates critics; it only demonstrates a viable comparison protocol and preserves the unresolved question."
+  - "EXP-0002 did not establish whether producer context helps or contaminates critics; it demonstrated a viable comparison protocol and preserved the unresolved question."
 ```
 
 ## What survived adversarial review
