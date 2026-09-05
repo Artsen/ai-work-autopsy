@@ -28,11 +28,12 @@ summary: >
   assigned to AI-assisted humans.
 
 method:
-  sample: "Professional radiologists; exact analytic N should be extracted from the revised methods tables before claim-level use"
-  design: "Preregistered information experiment; AEA RCT registrations AEARCTR-0009620 and 0008799"
-  measures: "Diagnostic/classification performance, response to AI predictions, response to contextual information, belief updating"
+  sample: "227 professional radiologists recruited through teleradiology companies to diagnose retrospective patient cases"
+  design: "Preregistered information experiment using multiple designs, including a randomized sequence of four information environments; AEA RCT registrations AEARCTR-0009620 and 0008799"
+  measures: "Agreement with an expert-constructed diagnostic standard, probability assessments, response to AI predictions, response to contextual clinical information, time/cost, belief updating"
   important_limitations:
     - "Radiology is a specialized diagnostic domain with structured outcomes"
+    - "The diagnostic standard aggregates expert assessment rather than literal biological ground truth"
     - "The AI/human information structure may differ materially from generative knowledge work"
     - "The routing conclusion depends on observed belief-updating behavior and correlation between information sources"
 
@@ -43,6 +44,7 @@ useful_quotes: []
 what_it_establishes:
   - "Human plus AI does not automatically outperform routing work to either human or AI."
   - "Correlated information and human belief-updating behavior can erase the theoretical gains from assistance."
+  - "In this experiment AI assistance did not improve average diagnostic quality even though the AI predictions were more accurate than 78% of participating radiologists."
 what_it_does_not_establish:
   - "That AI-assisted humans are generally inferior across domains."
   - "That radiology task allocation rules transfer directly to LLM-assisted knowledge work."
