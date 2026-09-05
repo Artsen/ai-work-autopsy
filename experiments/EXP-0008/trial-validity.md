@@ -74,7 +74,12 @@ separately authorized protocol and must not overwrite the original observation.
 
 Both paths use the same error helper. It reads only exception class, integer HTTP
 status, and a bounded alphanumeric/underscore/hyphen request identifier that does
-not contain the credential. It never reads/serializes exception text, raw bodies,
+not contain the credential. It also reads SDK-parsed `code`, `param`, and `type` into
+`api_error_code`, `api_error_param`, and `api_error_type`. These accept only plain
+strings of 1-128 ASCII letters/digits/underscores/hyphens/dots/square brackets,
+allowing paths such as `reasoning.effort` and `input[0].content`. Missing, non-string,
+out-of-bounds, disallowed-character, or credential-containing values become `null`.
+It never reads/serializes `str(exc)`, `exc.message`, `exc.body`, raw HTTP responses,
 headers, or the client object. Generic detail explicitly notes that remote completion
 may be unknown. All saved manifests/results also redact any exact API-key value
 echoed in strings, nested mappings, or sequences. Tests use a placeholder credential,

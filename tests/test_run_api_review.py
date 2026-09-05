@@ -34,6 +34,57 @@ class ApiReviewHarnessTests(unittest.TestCase):
         self.assertNotEqual(sha256_text("same"), sha256_text("different"))
 
 
+class SafeErrorTests(unittest.TestCase):
+    def test_parsed_fields_are_captured_without_accessing_raw_error_content(self):
+        class ParsedError(Exception):
+            def __str__(self):
+                raise AssertionError("Raw exception text must never be inspected")
+
+            def __getattribute__(self, name):
+                if name in {"message", "body", "headers", "response", "request", "args"}:
+                    raise AssertionError("Forbidden raw error attribute: " + name)
+                return super().__getattribute__(name)
+
+        exc = ParsedError("Authorization: Bearer unit-test-placeholder-credential")
+        exc.status_code = 400
+        exc.request_id = "req_safe_123"
+        exc.code = "unsupported_value"
+        exc.param = "reasoning.effort"
+        exc.type = "invalid_request_error"
+        record = harness.safe_error(exc, "unit-test-placeholder-credential")
+        self.assertEqual("ParsedError", record["error_type"])
+        self.assertEqual(400, record["http_status"])
+        self.assertEqual("req_safe_123", record["server_request_id"])
+        self.assertEqual("unsupported_value", record["api_error_code"])
+        self.assertEqual("reasoning.effort", record["api_error_param"])
+        self.assertEqual("invalid_request_error", record["api_error_type"])
+        self.assertNotIn("Authorization", json.dumps(record))
+
+    def test_scalar_bounds_character_allowlist_and_credential_rejection(self):
+        secret = "unit-test-placeholder-credential"
+        class NoStringification:
+            def __str__(self):
+                raise AssertionError("Non-string scalar must not be stringified")
+
+        accepted = ["reasoning.effort", "input[0].content[1].type", "a-b_c.9", "x" * 128]
+        rejected = [None, 1, True, [], {}, NoStringification(), "", "x" * 129,
+                    "two words", "bad\n", "bad\r", "bad\x00", "caf\u00e9", "a/b", '"body"',
+                    secret, "prefix." + secret + ".suffix"]
+        for value in accepted + rejected:
+            with self.subTest(value_type=type(value).__name__):
+                exc = RuntimeError(secret)
+                exc.code = exc.param = exc.type = value
+                record = harness.safe_error(exc, secret)
+                for field in ("api_error_code", "api_error_param", "api_error_type"):
+                    self.assertEqual(value if value in accepted else None, record[field])
+                self.assertNotIn(secret, json.dumps(record))
+
+    def test_absent_parsed_fields_are_null(self):
+        record = harness.safe_error(RuntimeError("omitted"), "placeholder")
+        for field in ("api_error_code", "api_error_param", "api_error_type"):
+            self.assertIsNone(record[field])
+
+
 class HarnessFixture(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -172,6 +223,24 @@ class PreflightTests(HarnessFixture):
         self.assertEqual("[REDACTED]", result["raw_output_text"])
         self.assertEqual("[REDACTED]", result["model_returned"])
 
+    def test_parsed_api_error_fields_are_saved_in_preflight_record(self):
+        exc = RuntimeError(f"Authorization: Bearer {self.secret}")
+        exc.status_code = 400
+        exc.request_id = "req_preflight_safe"
+        exc.code = "unsupported_value"
+        exc.param = "reasoning.effort"
+        exc.type = "invalid_request_error"
+        self.client.responses.create.side_effect = exc
+        self.assertEqual(4, self.execute())
+        self.client.responses.create.assert_called_once()
+        result = self.result()
+        self.assertEqual("unsupported_value", result["api_error_code"])
+        self.assertEqual("reasoning.effort", result["api_error_param"])
+        self.assertEqual("invalid_request_error", result["api_error_type"])
+        self.assertEqual(400, result["http_status"])
+        self.assertEqual("req_preflight_safe", result["server_request_id"])
+        self.assertEqual("error", result["status"])
+
     def test_store_true_is_rejected_before_any_request(self):
         self.config["store"] = True
         self.config_path.write_text(yaml.safe_dump(self.config), encoding="utf-8")
@@ -283,9 +352,20 @@ class ExperimentTests(HarnessFixture):
             def headers(self):
                 raise AssertionError("Headers must never be inspected")
 
+            @property
+            def message(self):
+                raise AssertionError("Raw message must never be inspected")
+
+            @property
+            def response(self):
+                raise AssertionError("Raw HTTP response must never be inspected")
+
         exc = CredentialError(f"Authorization: Bearer {self.secret}")
         exc.status_code = 401
         exc.request_id = "req_safe_123"
+        exc.code = "invalid_api_key"
+        exc.param = "prefix." + self.secret
+        exc.type = {"credential": self.secret}
         self.client.responses.create.side_effect = exc
         self.assertEqual(4, self.execute())
         self.client.responses.create.assert_called_once()
@@ -296,6 +376,9 @@ class ExperimentTests(HarnessFixture):
         self.assertEqual("CredentialError", trials[0]["error_type"])
         self.assertEqual(401, trials[0]["http_status"])
         self.assertEqual("req_safe_123", trials[0]["server_request_id"])
+        self.assertEqual("invalid_api_key", trials[0]["api_error_code"])
+        self.assertIsNone(trials[0]["api_error_param"])
+        self.assertIsNone(trials[0]["api_error_type"])
         self.assertEqual("stopped_on_failed_trial", manifest["status"])
         self.assertEqual(0, manifest["valid_trials"])
         self.assertNotIn("completed_at", manifest)

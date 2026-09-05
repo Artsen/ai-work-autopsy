@@ -139,3 +139,35 @@ redaction. Do not record the raw error message/body/headers.
 DEC-0010 and EXP-0008 remain `proposed`. PR #16 remains draft. No calibration run is
 authorized until a diagnostic preflight succeeds and the resulting exact harness
 commit is pinned.
+
+## 2026-09-05 - Offline structured-error diagnostics after live preflight 01
+
+Live preflight 01 (`20260905T233725Z-63c9e1fa`, harness commit
+`c6f6bf7d8d7a2bb5c55fe81f95ea74acf94bd411`) exposed insufficient structured
+error diagnostics: `BadRequestError` / HTTP 400 was recorded, but its cause could
+not be determined from the credential-safe artifact. This revision does not infer
+that cause or retroactively modify the failed preflight record.
+
+The shared error serializer now records only SDK-parsed `code`, `param`, and
+`type` as `api_error_code`, `api_error_param`, and `api_error_type`, alongside
+the existing safe exception class, HTTP status, request ID, generic detail, and
+surrounding record timestamps. Each new field accepts only a plain string of
+1-128 ASCII letters/digits/underscores/hyphens/dots/square brackets; missing,
+non-string, disallowed-character, overlength, or credential-containing values
+become `null`. Dotted/indexed parameter paths are allowed. Neither `str(exc)`,
+`exc.message`, `exc.body`, nor raw HTTP responses/headers are accessed.
+
+Offline verification on Windows: all 38 tests passed; Research Integrity reported
+0 errors, 23 warnings, and 67 informational notices; the claim index remains
+synchronized (5 claims). Regression tests cover parsed-field capture, bounds,
+character checks, credential rejection, forbidden raw-content accessors, and
+saved preflight/experiment error records. Existing credential-poisoned exception
+tests remain in place. GitHub CI must also pass on the pushed revision before
+any separately authorized live request.
+
+Client/request settings, retry policy, stimuli, schedule, and validity rules are
+unchanged. No additional live preflight or other live API call was made during
+this implementation; zero EXP-0008 experiment trials occurred. The existing local
+live artifact is preserved and is not added to this implementation commit.
+DEC-0010 and EXP-0008 remain `proposed`; PR #16 remains draft. Another live
+preflight requires explicit authorization and was not run by this revision.

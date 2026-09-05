@@ -174,6 +174,13 @@ def safe_identifier(value: Any, api_key: str) -> str | None:
     return value if re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) else None
 
 
+def safe_error_scalar(value: Any, api_key: str) -> str | None:
+    """Bounded SDK-parsed strings only; permit dotted/indexed parameter paths."""
+    if type(value) is not str or not 1 <= len(value) <= 128 or (api_key and api_key in value):
+        return None
+    return value if re.fullmatch(r"[A-Za-z0-9_.\[\]-]+", value) else None
+
+
 def safe_error(exc: Exception, api_key: str) -> dict[str, Any]:
     """Allowlisted metadata only: never inspect exception text, body, or headers."""
     status_code = getattr(exc, "status_code", None)
@@ -181,6 +188,9 @@ def safe_error(exc: Exception, api_key: str) -> dict[str, Any]:
         "error_type": safe_identifier(type(exc).__name__, api_key) or "Exception",
         "http_status": status_code if type(status_code) is int and 100 <= status_code <= 599 else None,
         "server_request_id": safe_identifier(getattr(exc, "request_id", None), api_key),
+        "api_error_code": safe_error_scalar(getattr(exc, "code", None), api_key),
+        "api_error_param": safe_error_scalar(getattr(exc, "param", None), api_key),
+        "api_error_type": safe_error_scalar(getattr(exc, "type", None), api_key),
         "error_detail": "Request failed; raw exception omitted to protect credentials. Remote completion may be unknown.",
     }
 
