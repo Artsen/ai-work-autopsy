@@ -98,3 +98,44 @@ O7 remains a prospective execution requirement: after reviewing a later live
 preflight, pin the exact final harness commit in this log before calibration.
 Any intervening code change requires fresh offline checks/CI and a clean live
 checkout. No live execution is authorized by this implementation record.
+
+## 2026-09-05 — Live compatibility preflight 01
+
+The first authorized live compatibility preflight was executed from exact harness
+commit `c6f6bf7d8d7a2bb5c55fe81f95ea74acf94bd411`.
+
+Run ID: `20260905T233725Z-63c9e1fa`.
+
+Observed configuration:
+
+- requested model: `gpt-5.6-sol`;
+- reasoning effort: `high`;
+- application state: stateless;
+- `store=false`;
+- `tools=[]`;
+- no Conversation object;
+- no `previous_response_id`;
+- max output tokens: 2,048;
+- SDK retries: 0;
+- SDK timeout: 600 seconds;
+- SDK version: 3.8.0.
+
+Result: **HTTP 400 `BadRequestError`** after approximately **2.96 seconds**.
+The run was correctly recorded as `counts_as_experiment_trial: false`, `valid: false`,
+`failure_class: request_or_processing_error`. No EXP-0008 reviewer trial was attempted.
+The API key was removed from the local environment immediately after the attempt and
+was not present in the supplied artifact.
+
+The preflight therefore succeeded as a gate: it prevented calibration from starting
+with an unvalidated live request. It did **not** establish compatibility.
+
+The current error recorder intentionally suppresses raw exception text, response body,
+and headers for credential safety. That also suppressed the server's structured error
+fields, so the exact cause of the 400 is unresolved. Before another live request, the
+next revision should record only the SDK-parsed scalar `code`, `param`, and `type`
+fields plus existing status/request ID, with strict character/length checks and secret
+redaction. Do not record the raw error message/body/headers.
+
+DEC-0010 and EXP-0008 remain `proposed`. PR #16 remains draft. No calibration run is
+authorized until a diagnostic preflight succeeds and the resulting exact harness
+commit is pinned.
