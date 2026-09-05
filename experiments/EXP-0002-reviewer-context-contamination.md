@@ -131,3 +131,5 @@ That gives a later experiment something real to count instead of judging which c
 - raw blind/informed results: `experiments/EXP-0002/results/`
 - blind adjudication: `experiments/EXP-0002/adjudication/blind-round-1.md`
 - final adjudication: `experiments/EXP-0002/adjudication/final-pilot.md`
+
+The pilot is complete; any future repetition should be a new run or experiment record rather than silently changing these artifacts.
