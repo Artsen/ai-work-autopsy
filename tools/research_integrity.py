@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research Integrity Engine V1.
+"""Research Integrity Engine V1.1.
 
 The repository is intentionally human-readable Markdown. This tool treats the
 first fenced YAML block in selected records as executable metadata and checks
@@ -43,6 +43,8 @@ REQUIRED_FIELDS = {
     "claim": {"id", "claim", "status"},
     "decision": {"id", "status", "title", "decision"},
 }
+
+CLAIM_EVIDENCE_FIELDS = ("supporting_evidence", "counterevidence", "field_evidence")
 
 
 @dataclass(frozen=True)
@@ -136,6 +138,23 @@ def _rel(root: Path, path: Path) -> str:
     return str(path.relative_to(root))
 
 
+def derive_evidence_claim_backrefs(records: list[Record]) -> dict[str, set[str]]:
+    """Derive evidence -> claim relationships from canonical claim references.
+
+    Claim records are the authored direction of the graph. Evidence-level
+    ``related_claims`` fields are legacy/optional metadata and are deliberately
+    not required for determining whether an EVD is linked to a claim.
+    """
+    backrefs: dict[str, set[str]] = {}
+    for record in records:
+        if record.kind != "claim" or not record.id:
+            continue
+        for field in CLAIM_EVIDENCE_FIELDS:
+            for evidence_id in _iter_refs(record.data.get(field)):
+                backrefs.setdefault(evidence_id, set()).add(record.id)
+    return backrefs
+
+
 def validate_records(root: Path, records: list[Record]) -> list[Issue]:
     issues: list[Issue] = []
     by_id: dict[str, Record] = {}
@@ -188,6 +207,8 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
                 )
             )
 
+    evidence_claim_backrefs = derive_evidence_claim_backrefs(records)
+
     # Source-level provenance.
     for record in records:
         if record.kind != "source":
@@ -203,7 +224,7 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
         if not provenance.get("retrieved_at"):
             issues.append(Issue("WARNING", "MISSING_RETRIEVED_AT", rel, "source has no retrieved_at"))
 
-        # Existing historical records predate hashing. Keep this a warning in V1.
+        # Existing historical records predate hashing. Keep this a warning in V1.1.
         if record.status == "canonical" and not provenance.get("sha256"):
             issues.append(
                 Issue(
@@ -250,8 +271,9 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
                 )
             )
 
-        if not record.data.get("related_claims"):
-            issues.append(Issue("INFO", "ORPHAN_EVIDENCE", rel, "evidence is not yet linked to a claim"))
+        # Claim -> evidence is canonical. Do not require a copied related_claims backlink.
+        if record.id not in evidence_claim_backrefs:
+            issues.append(Issue("INFO", "ORPHAN_EVIDENCE", rel, "evidence is not referenced by any claim"))
 
     # Claim relationships. Claims should prefer EVD-level support.
     for record in records:
@@ -261,6 +283,7 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
         support = list(_iter_refs(record.data.get("supporting_evidence")))
         legacy_sources = list(_iter_refs(record.data.get("supporting_sources")))
         counter = list(_iter_refs(record.data.get("counterevidence")))
+        field_evidence = list(_iter_refs(record.data.get("field_evidence")))
 
         if legacy_sources:
             issues.append(
@@ -272,7 +295,7 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
                 )
             )
 
-        for ref in support + counter:
+        for ref in support + counter + field_evidence:
             target = by_id.get(ref)
             if not target:
                 issues.append(Issue("ERROR", "BROKEN_EVIDENCE_REFERENCE", rel, f"evidence reference {ref!r} does not exist"))
@@ -403,8 +426,8 @@ def render_text(records: list[Record], issues: list[Issue]) -> str:
     severity_counts = {s: sum(i.severity == s for i in issues) for s in ("ERROR", "WARNING", "INFO")}
 
     lines = [
-        "Research Integrity Engine V1",
-        "=" * 28,
+        "Research Integrity Engine V1.1",
+        "=" * 30,
         f"records: {counts['source']} sources, {counts['evidence']} evidence, {counts['claim']} claims, {counts['decision']} decisions",
         f"issues:  {severity_counts['ERROR']} errors, {severity_counts['WARNING']} warnings, {severity_counts['INFO']} info",
         "",
