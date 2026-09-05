@@ -2,7 +2,7 @@
 
 ```yaml
 id: EXP-0007
-status: active
+status: completed
 title: "Test whether the first five supported claims still justify the original framework ontology"
 
 question: >
@@ -23,8 +23,8 @@ conditions:
     `research/framework-autopsy-v1.md` is the correlated producer synthesis. It can see the project's full history and is
     explicitly not independent.
   blind_critic: >
-    One fresh GPT-5.6 High reasoning session receives the original framework definitions, the explicit kill criteria, and
-    bounded summaries of the five supported claims plus their limitations. It does not receive the producer autopsy, the
+    One fresh GPT-5.6 High reasoning session received the original framework definitions, the explicit kill criteria, and
+    bounded summaries of the five supported claims plus their limitations. It did not receive the producer autopsy, the
     candidate replacement ontology, the repo, prior project conversations, or web research.
 
 controls:
@@ -73,14 +73,44 @@ kill_or_redesign_conditions:
   - "The critic cannot derive distinct actions from the component boundaries."
 ```
 
+## Result
+
+The blind critic returned:
+
+- whole-framework verdict: **`kill as organizing model`**;
+- sequence verdict: **`no`**;
+- `COLLABORATE`: merge into allocation;
+- `COMPOUND`: demote from top-level status;
+- allocation, information/context/state, and verifier adequacy: retain as distinct control problems;
+- missing original construct: deployment-level measurement/revision;
+- simpler candidate: `ALLOCATE / CONDITION / EVALUATE` with feedback rather than a sequence.
+
+The producer independently reached the same decision about the **original** framework before seeing that output. The producer's replacement candidate had four concerns (`ALLOCATE / STATE / EVALUATE / ADAPT`), while the blind critic nested adaptation into evaluation and proposed three.
+
+That disagreement is useful. It means the experiment supports retiring the old ontology more strongly than it supports adopting either replacement.
+
+## Final disposition
+
+> **The original five-part framework is retired as the project's organizing model.**
+
+This is not a claim that collaboration, durable memory, grounding, or any other underlying concern is useless. It is a claim about ontology and top-level status.
+
+No second critic was run. The remaining disagreement is about the replacement ontology, and a second vote over the same bounded packet would be weaker than the planned framework-blind evidence-clustering / upstream-selection stress test tracked separately.
+
+See:
+
+- `experiments/EXP-0007/results/blind-01-gpt-5.6-high.md`
+- `experiments/EXP-0007/adjudication/blind-vs-producer.md`
+- `research/framework-autopsy-v1.md`
+
 ## Why this is different from the claim audits
 
-The five supported claims do **not** automatically support the framework that motivated them.
+The five supported claims did **not** automatically support the framework that motivated them.
 
 A framework can generate productive questions and still be the wrong final ontology.
 
-This experiment therefore asks a harsher question:
+EXP-0007 answered the harsher question:
 
 > **Did the boxes survive the evidence, or did the evidence merely survive after escaping the boxes?**
 
-The external critic is not being asked whether the five claims are individually plausible. It is being asked whether those claims justify these five top-level categories and their implied relationships.
+The answer was the latter.
