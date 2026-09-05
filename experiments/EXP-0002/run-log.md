@@ -78,3 +78,7 @@ For later claim pilots, start the EXP-0001 cost log before synthesis begins.
 ## Isolation caveat
 
 The user configured the blind runs as fresh sessions without project/GitHub context and prohibited external research. We can preserve that setup, but the repository cannot independently inspect hidden product/system context. Treat `blind` as **blind by supplied task context**, not a cryptographic guarantee of zero shared infrastructure.
+
+## Repository state
+
+The experimental conditions are complete, raw outputs are archived, final adjudication is written, and `CLM-0001` has been revised to a medium-confidence `supported` claim. PR #2 is therefore ready to leave draft once CI passes on the final branch head.
