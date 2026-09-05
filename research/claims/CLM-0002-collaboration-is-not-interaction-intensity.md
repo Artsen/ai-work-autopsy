@@ -1,17 +1,19 @@
-# CLM-0002 — More interaction is not inherently better collaboration
+# CLM-0002 — Direct assistance is not uniformly the best allocation
 
 ```yaml
 id: CLM-0002
 claim: >
-  More human-AI interaction should not be treated as inherently better collaboration. Across the reviewed experiments,
-  effective arrangements included AI-augmented individual work, selective automation, and conditional routing; routine
-  direct assistance was not uniformly superior. The useful unit of design is the allocation of work, information, and
-  decision authority—not interaction intensity by itself.
-status: proposed
+  Across the reviewed product-innovation, fact-checking, and radiology experiments, routine direct human-AI assistance
+  was not uniformly superior to alternative arrangements. AI-assisted individuals matched unaided two-person teams on
+  solution quality in one product-innovation setting; selective automation was statistically indistinguishable from adding
+  AI predictions to delegated human fact-checkers; and conditional human/AI assignment was often preferred to routine
+  assisted-human diagnosis under the estimated radiology environment. These results support treating allocation and
+  information structure as task-dependent design variables rather than assuming direct assistance should always be maximized.
+status: supported
 scope: >
-  Human-AI task allocation and assistance design in the reviewed product-innovation, fact-checking, and professional
-  radiology experiments. This is not a universal claim that less interaction is better, nor a claim that these three
-  settings directly measure a common scalar called collaboration intensity.
+  Human-AI task allocation and assistance design in the reviewed product-innovation, binary fact-checking, and professional
+  radiology experiments. This is a bounded synthesis of three unlike settings, not a universal claim that less interaction is
+  better and not evidence for a common scalar called collaboration or interaction intensity.
 confidence: medium
 
 supporting_evidence:
@@ -23,52 +25,94 @@ counterevidence: []
 field_evidence: []
 
 assumptions:
-  - "The compared arrangements are informative about collaboration design even though the studies do not share one standardized interaction-intensity measure."
-  - "Allocation of work/information is a more useful practitioner framing than treating human-AI interaction as a maturity ladder."
+  - "The three unlike experiments can support a qualitative claim about the non-uniform superiority of routine direct assistance without implying a common effect size or outcome."
+  - "Allocation and information structure are practitioner-relevant design variables, while the evidence does not establish them as the uniquely correct abstraction for all human-AI work."
 
 caveats:
-  - "EVD-0011 is positive evidence for substantial AI-assisted individual work and should prevent an anti-collaboration reading."
-  - "EVD-0020 is a binary fact-checking task; its selective-automation result does not establish optimal allocation for open-ended generative work."
-  - "EVD-0021 is a structured medical-expert setting and does not directly study LLM workflows."
-  - "The three studies use different tasks, outcomes, participant populations, and AI systems."
-  - "More interaction may be beneficial in settings not represented by these EVDs."
+  - "EVD-0011 is positive evidence for AI-assisted individual work, not evidence that less human-AI interaction is better."
+  - "EVD-0020 found statistical indistinguishability and negligible incremental assistance in a binary fact-checking setting; it did not show direct assistance was harmful."
+  - "EVD-0021's routing result is conditional on the estimated radiology information/behavior environment and does not directly study generative LLM workflows."
+  - "The studies use different tasks, outcomes, participant populations, AI systems, and comparison structures."
+  - "The current evidence does not operationalize a common `interaction intensity` construct."
+  - "The radiology and fact-checking mechanisms may be better described as information integration/allocation effects than effects of interaction amount."
 
 what_would_change_our_mind:
-  - "Repeated controlled evidence showing that increasing human-AI interaction intensity reliably improves important outcomes across matched task/allocation conditions."
-  - "Evidence that routing/automation benefits in the cited studies disappear when compared against well-designed interactive assistance under matched information conditions."
-  - "Evidence that the proposed allocation framing is less predictive/useful than a simpler collaboration-intensity model in realistic knowledge-work tasks."
+  - "Matched evidence showing routine direct assistance reliably dominates alternative allocation policies across the kinds of settings represented here."
+  - "Evidence that the apparent routing/automation benefits disappear when direct assistance is redesigned under matched information, interface, calibration, and decision-right conditions."
+  - "Evidence that allocation/information variables add little practical explanatory or design value relative to a simpler alternative model in realistic knowledge-work tasks."
 
 wording_risks:
-  causal: true
+  causal: false
   quantitative: false
-  universalizing: true
+  universalizing: false
   time_sensitive: true
 
 synthesis_provenance:
   actor: mixed
   model: "GPT-5.6 Sol"
   run_id: "current ChatGPT project conversation; no stable exported run ID recorded"
-  context_pack: "EVD-0011, EVD-0020, EVD-0021, DEC-0004"
+  context_pack: "EVD-0011, EVD-0020, EVD-0021, DEC-0004, REV-0004, EXP-0003 matched blind/informed pair"
   synthesized_at: "2026-09-05"
 
-reviews: []
+reviews:
+  - actor: model
+    model: "GPT-5.6 Sol"
+    run_id: "REV-0004"
+    blind_to_prior_reasoning: false
+    criteria: "Producer self-critique using typed evidence/scope/mechanism objections"
+    result: revise
+    reviewed_at: "2026-09-05"
+  - actor: model
+    model: "GPT-5.6 High reasoning"
+    run_id: "EXP-0003 blind-01"
+    blind_to_prior_reasoning: true
+    criteria: "Frozen candidate and evidence packet with typed objection rubric; outside research prohibited"
+    result: revise
+    reviewed_at: "2026-09-05"
+  - actor: model
+    model: "GPT-5.6 High reasoning"
+    run_id: "EXP-0003 informed-01"
+    blind_to_prior_reasoning: false
+    criteria: "Same frozen candidate/evidence/rubric plus controlled project/producer appendix; blind output hidden"
+    result: revise
+    reviewed_at: "2026-09-05"
+
 used_in: []
 last_reviewed: "2026-09-05"
 notes:
-  - "Second claim-synthesis pilot. Started after EXP-0001 prospective cost log was opened."
-  - "Initial wording intentionally preserves the project's existing allocation hypothesis so critics can test whether the evidence actually earns it."
+  - "Second claim-synthesis pilot and first with prospective EXP-0001 overhead logging."
+  - "All three reviews attacked the frozen claim's unmeasured `interaction intensity` abstraction; the supported wording removes it."
+  - "External review found no novel material flaw absent from the producer self-critique, but independently confirmed and sharpened the evidence boundaries."
+  - "EXP-0003 showed typed objection categories are useful for navigation but too unstable to treat as objective measurements."
+  - "Practitioner shorthand: `Direct assistance is a configuration, not a default.` This is writing, not a separate empirical result."
 ```
 
-## Why this claim matters
+## What survived review
 
-The easy story about AI fluency is that users mature from asking questions into richer and richer collaboration with the model.
+The original claim tried to say something appealing but too neat:
 
-Our current evidence does not support treating interaction intensity as the maturity axis.
+> More interaction is not inherently better collaboration.
 
-One experiment found that AI-augmented individuals could reproduce some benefits of two-person human teams. Another found that selectively automating confident cases captured essentially all of the value of directly assisting humans in its fact-checking setting. A professional-radiology experiment found that routine AI predictions did not improve average human diagnostic quality and that conditional routing was often preferred under the estimated environment.
+The problem is that none of the three studies gives us a common meter for `interaction intensity`. The external critics independently caught the same thing the producer self-critique had already found.
 
-The claim under test is therefore not "collaboration is bad." It is closer to:
+What the studies let us say more cleanly is that **routine direct assistance did not uniformly dominate other arrangements**.
 
-> **Do not confuse more interaction with a better allocation.**
+That distinction matters. We are no longer pretending the evidence shows a dose-response curve for human-AI interaction. We are saying the arrangement itself—who handles the task, who sees what information, and how work is routed—can matter enough that `always put AI next to the human` is not a defensible default rule.
 
-The dangerous part is that `interaction intensity` is our synthesis language, not a variable these three studies all directly measured. That is exactly what the review phase needs to attack.
+## Evidence roles
+
+- `EVD-0011` shows a successful AI-assisted individual configuration in bounded product innovation. It prevents this claim from becoming anti-collaboration rhetoric.
+- `EVD-0020` directly shows negligible incremental value from supplying AI predictions to delegated human fact-checkers beyond selective automation in that experiment.
+- `EVD-0021` directly shows a professional setting where an accurate AI signal did not improve average assisted-human performance and conditional assignment was often preferred under the estimated environment.
+
+The common thread is **conditional configuration**, not `less interaction`.
+
+## Framework implication
+
+This supports the already accepted `DEC-0004`: `COLLABORATE` should not be a compulsory maturity stage. It is one allocation mode among several.
+
+The writing shorthand we can safely carry forward is:
+
+> **Direct assistance is a configuration, not a default.**
+
+That line is a practitioner compression of the bounded claim above, not something the three papers literally tested as a universal law.
