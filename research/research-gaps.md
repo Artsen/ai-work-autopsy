@@ -4,125 +4,169 @@ This file tracks questions the current corpus does **not** answer well enough ye
 
 The point is not to collect more PDFs for sport. Each gap should correspond to a decision, framework element, or manuscript claim that would otherwise rest on vibes.
 
+A gap can become **narrower** without becoming closed. That is what DR-0001 has mostly done so far.
+
 ## Priority A — Verification at scale
 
 ### GAP-001 — Does independent AI review actually improve reliability?
 
+**Status: OPEN, now substantially narrower.**
+
 We like the workflow idea of having a second model/session critique a first model's work, especially when one human cannot realistically inspect every generated artifact in depth.
 
-**What we have:**
-- evidence that evaluation burden is real (`EVD-0007`, `EVD-0008`)
-- evidence that overconfidence and overreliance matter (`EVD-0002`, `EVD-0006`)
-- conceptual work suggesting antagonistic/provocative AI may support thinking
+**What we now have:**
+- evaluation burden and confidence/overreliance evidence (`EVD-0007`, `EVD-0008`)
+- multi-agent debate often failing to beat strong simple baselines (`EVD-0022`)
+- primary sources now available for self-bias, CriticBench, debate, selective escalation, cross-model auditing, and judge instability; these still need EVD extraction
 
-**What we do not have:**
-- strong empirical evidence on independent-model critique versus self-critique
-- error-correlation rates when reviewer and producer use the same model family
-- whether model diversity improves review quality
-- when multi-agent review merely creates confident consensus around the same mistake
+**What we still do not have:**
+- a convincing factorial comparison of self-review vs blind fresh-session review vs full-context review vs cross-model/cross-family review vs human review
+- real-world correlated-error rates by reviewer configuration
+- evidence that a different provider/family is a reliable proxy for independent errors
+- direct evidence on whether giving the critic the full prior conversation helps diagnose framing or contaminates it
 
-**Need:** RCTs, benchmark studies, field studies, or strong HCI experiments on LLM-as-critic, debate, devil's advocate, independent review, ensemble review, and correlated failure.
+**Need next:** finish Batch B ingestion, then decide whether a dedicated Deep Research/experiment run is still warranted.
 
 ---
 
 ### GAP-002 — What is the best way to combine deterministic checks, AI review, and human judgment?
 
-Our proposed verification hierarchy is intuitively strong:
+**Status: OPEN, but the original hierarchy has already been weakened.**
+
+The original proposed hierarchy was:
 
 `deterministic checks -> primary evidence -> independent AI review -> adversarial reasoning -> human judgment`
 
-But that hierarchy is currently **our design**, not a validated universal ordering.
+`EVD-0019` now gives direct peer-reviewed evidence that deterministic tests can objectively certify erroneous artifacts when their oracle is incomplete. `DEC-0003` remains proposed until the remaining review/escalation sources are ingested.
 
-**What we have:**
+**What we now have:**
 - production-to-evaluation burden (`EVD-0008`)
-- critical thinking shifting to verification and stewardship (`EVD-0007`)
-- real software workflows where fixed outcome measures matter (`EVD-0003`)
+- critical thinking shifting to verification/stewardship (`EVD-0007`)
+- objective/perceived productivity divergence (`EVD-0003`)
+- deterministic-oracle incompleteness (`EVD-0019`)
+- primary papers available for selective LLM-judge escalation and code-review accuracy, awaiting EVD extraction
 
-**What we do not have:**
-- empirical work comparing verification architectures
-- evidence on risk-tiering: which work should be tested, sampled, double-reviewed, or fully human-reviewed
-- error-detection rates and costs across unit tests, schemas, static checks, model critics, and humans
+**What we still do not have:**
+- an end-to-end cost/recall comparison across deterministic checks, AI review, selective human escalation, and full human review
+- a general risk-tiering rule for different error classes
+- evidence that one fixed layer ordering dominates across domains
 
-**Need:** software-engineering studies, human factors, quality assurance, AI-assisted verification, test-generation research, and high-stakes human-AI oversight literature.
+**Need next:** ingest Trust or Escalate, code-review papers, judge reliability, and cross-model audit papers before accepting DEC-0003.
 
 ---
 
 ### GAP-003 — Can AI effectively challenge the user's bad premise?
 
-"Question yourself as hard as you question the AI" is likely a major theme.
+**Status: OPEN. Persuasion evidence is arriving faster than truth-tracking evidence.**
+
+"Question yourself as hard as you question the AI" remains a likely major theme.
 
 **What we have:**
-- metacognitive framing around self-awareness and confidence (`EVD-0006`, `EVD-0009`)
-- Tools for Thought points toward antagonistic/provocative AI
+- metacognitive framing (`EVD-0006`, `EVD-0009`)
+- Tools for Thought research agenda
+- primary sources now available on cognitive forcing, hallucination/reliance behavior, conspiracy-belief counterargument, and personalized AI persuasion
 
-**What we do not have:**
-- strong evidence on asking AI to falsify the user's theory
-- evidence on devil's-advocate agents, constructive disagreement, or adversarial prompting reducing confirmation bias
-- conditions where a critic helps versus merely adding noise or motivated counter-argument
+**What we still do not have:**
+- strong evidence that a devil's-advocate AI improves objectively scored professional decisions
+- whether counterargument helps when the user's starting belief is already correct
+- whether critics create false balance or merely move beliefs because they are persuasive
+- blind-critic versus full-conversation/context-contaminated critic experiments
 
-**Need:** HCI/decision-making studies on antagonistic AI, devil's advocates, cognitive forcing functions, structured disagreement, calibration, and confirmation bias.
+**Need next:** ingest Batch D carefully without converting "persuasion" into "epistemic improvement."
 
 ## Priority A — Workflow and productivity
 
 ### GAP-004 — How should end-to-end AI productivity actually be measured?
 
+**Status: OPEN, evidence base expanding.**
+
 `EVD-0003` is a warning that perceived speedup can be badly wrong. `EVD-0008` shows why review and workflow costs can eat gains.
 
-**What we do not have:**
-- a defensible cross-domain measurement framework that includes generation time, review time, rework, errors, quality, learning, interruption cost, and delayed maintenance cost
-- evidence on whether common measures such as output volume, commits, words, or self-reported time savings are systematically misleading
-- more recent 2026 field evidence using frontier agentic tools
+**New source availability:**
+- large developer field experiments (Cui et al.) have a free SSRN manuscript despite the paywalled final article
+- *Shifting Work Patterns* is uploaded
+- maintenance-burden/technical-debt preprint is uploaded
+- practical automated code-review study is uploaded
+- METR's 2026 design update remains an important methodological source
 
-**Need:** recent field experiments and measurement papers, especially studies that fix task outcomes before treatment and measure total cycle time plus quality.
+**What we still do not have:**
+- a defensible cross-domain measurement framework jointly covering generation, review, rework, quality, defects, maintenance, interruption, learning, and delayed costs
+- months-long agentic field experiments with downstream defect/maintenance outcomes
+- a clean modern average effect that survives task selection and concurrent-agent parallelism
+
+**Need next:** Batch C EVD extraction, especially throughput vs time-use vs maintenance/reviewer burden.
 
 ---
 
 ### GAP-005 — Can people reliably decide what to ask, explore, collaborate on, or delegate?
 
+**Status: PARTIALLY ANSWERED; the original framework has already changed.**
+
 The jagged frontier (`EVD-0001`, `EVD-0002`) makes task selection central. Microsoft's four-mode framework (`EVD-0012`) is useful but descriptive and vendor-authored.
 
-**What we do not have:**
-- validated decision rules for task allocation between human and AI
-- evidence that users can accurately predict whether a task lies inside a model's frontier
-- interventions that improve task/model fit decisions
-- evidence for when delegation versus augmentation produces better outcomes
+**What we now have:**
+- selective automation/direct-assistance experiment (`EVD-0020`)
+- professional radiology allocation experiment (`EVD-0021`)
+- existing P&G collaboration evidence (`EVD-0011`)
+- primary papers uploaded on user calibration and cross-domain belief spillover
 
-**Need:** research on automation strategy, task allocation, delegation, calibrated reliance, human-AI complementarity, and adaptive autonomy.
+These are sufficient to accept `DEC-0004`: COLLABORATE is an allocation choice, not a mandatory maturity stage.
+
+**What remains open:**
+- whether users can accurately predict task/model fit across a jagged frontier
+- interventions that improve those predictions over repeated heterogeneous work
+- generalization from structured classification/diagnostic tasks to open-ended generative work
+- how to surface uncertainty and handoffs without creating review fatigue
+
+**Need next:** ingest calibration/belief-spillover sources and investigate repeated task-fit forecasting.
 
 ## Priority A — Context and project memory
 
 ### GAP-006 — What does modern evidence say about context curation with 2025-2026 long-context models?
 
-`EVD-0010` is important, but its model generation is old enough that we should not build a 2026 operating model on it alone.
+**Status: PARTIALLY ANSWERED on noise; OPEN on practical curation architecture.**
 
-**What we do not have:**
-- modern long-context evaluations for current GPT/Claude/Gemini-class models
-- evidence comparing curated context packs versus maximal context dumps
-- context rot, distractor sensitivity, stale/contradictory context, and retrieval precision
-- practical findings for long-running agent/project work rather than QA benchmarks alone
+`EVD-0010` established older-model position sensitivity. DR-0001 added modern evidence:
 
-**Need:** 2025-2026 long-context evaluations, RAG/context-engineering experiments, distractor studies, context compression, memory systems, and agent state management.
+- plausible distractors can sharply degrade modern reasoning models (`EVD-0024`)
+- agentic workflows can amplify contaminated context (`EVD-0025`)
+- long delegated artifact editing can degrade with document size, interaction length, and distractors (`EVD-0023`)
+
+**What we still do not have:**
+- strong direct comparisons of curated chapter/project context packs versus maximal history
+- production evidence on contradictory project artifacts and retrieval precision
+- a stable recipe for current GPT/Claude/Gemini-class systems across task types
+- enough evidence to say a specific compression/RAG/context-pack strategy is generally best
+
+**Need next:** ingest ParetoRAG and related context/memory sources; likely a narrower curation/memory research run later.
 
 ---
 
 ### GAP-007 — Does externalized project memory actually improve long-running AI work?
 
+**Status: OPEN, with much stronger failure-mode evidence.**
+
 The repo itself is betting on versioned source records, evidence units, decisions, context packs, and provenance.
 
-**What we have:**
+**What we now have:**
 - long-context limitations (`EVD-0010`)
-- organizational arguments for capturing and diffusing learning in the Work Trend Index
+- modern contextual-noise evidence (`EVD-0024`, `EVD-0025`)
+- stale-memory invalidation failure (`EVD-0026`)
+- repeated artifact corruption during long delegation (`EVD-0023`)
+- uploaded sources on bounded typed memory and negative transfer in external agent memory, awaiting EVD extraction
 
-**What we do not have:**
-- empirical comparisons of raw conversation history versus structured memory
-- evidence on decision logs, provenance graphs, retrieval systems, or version-controlled "second brains" for LLM collaboration
-- failure modes from stale memory, incorrect summaries, and memory poisoning
+**What we still do not have:**
+- a longitudinal professional comparison of raw chat history vs rolling summary vs RAG over authoritative artifacts vs structured editable memory
+- evidence that decision logs/provenance/version control improve months-long human-AI project outcomes
+- validated retrieval/supersession rules for a real second brain
 
-**Need:** research on agent memory, external memory, RAG, knowledge graphs, episodic/semantic memory, provenance, and long-horizon task performance.
+**Need next:** ingest AgenticSTS, continual-memory, ParetoRAG, and STALE mitigation results; the repo itself remains a field case study, not proof.
 
 ## Priority B — Human cognition and skill
 
 ### GAP-008 — When does AI teach the human versus deskill the human?
+
+**Status: OPEN.**
 
 The corpus points in both directions. `EVD-0005` is consistent with learning in customer support. Tools for Thought and the critical-thinking literature raise concerns about overreliance and cognitive offloading.
 
@@ -138,20 +182,28 @@ The corpus points in both directions. `EVD-0005` is consistent with learning in 
 
 ### GAP-009 — What happens when generated work exceeds human review capacity?
 
+**Status: OPEN, but "more agents = more safety" is already weakened.**
+
 This is increasingly our actual use case: one person can orchestrate multiple agents that collectively produce more code/research/prose than the person can read line-by-line.
 
-**What we do not have:**
-- empirical work on supervision of multiple AI agents by one human
-- review-capacity saturation and alert fatigue
-- optimal sampling/escalation strategies
-- correlated agent errors and handoff failures
-- when extra agents improve outcomes versus multiplying bullshit
+**What we now have:**
+- multi-agent debate often failing to beat simple baselines (`EVD-0022`)
+- agentic noise amplification (`EVD-0025`)
+- long delegated artifact corruption (`EVD-0023`)
 
-**Need:** multi-agent systems, supervisory control, human factors, exception-based review, agent orchestration, and empirical agentic coding/research studies.
+**What we still do not have:**
+- empirical human supervision-capacity curves for multiple agents
+- alert/review saturation and sampling strategies
+- cost/recall tradeoffs for exception-based review
+- real-world correlated agent-error and handoff-failure rates
+
+**Need:** supervisory-control literature plus empirical agentic coding/research workflows.
 
 ## Priority C — Writing pipeline
 
 ### GAP-010 — How risky is a separate "humanizer" or voice-rewrite pass?
+
+**Status: OPEN; defer until the manuscript pipeline begins.**
 
 We intend to separate factual/canonical text from voice rewriting and then semantically diff the result.
 
@@ -166,12 +218,14 @@ We intend to separate factual/canonical text from voice rewriting and then seman
 
 - The full AI Fluency framework source should be obtained; the current Project Source is only the summary slide.
 - We should identify which "prompt engineering" recommendations are now generic baseline advice so the report does not accidentally rediscover Persona + Task + Context + Format and declare victory.
-- We need newer evidence on agentic productivity than the early-2025 developer RCT, while preserving METR as an important historical/perception result.
+- The Project Source 25-file limit means the GitHub source ledger must be treated as the canonical inventory rather than the UI upload list.
 
 ## Research ordering
 
-1. GAP-001 through GAP-006 first: these affect the core operating model.
-2. GAP-007 through GAP-009 next: these affect the second-brain/agent architecture and our own case study.
-3. GAP-010 when the manuscript pipeline begins.
+1. Finish DR-0001 Batch B verification mechanics before accepting `DEC-0003`.
+2. Ingest Batch C productivity/allocation and Batch D adversarial-reasoning evidence.
+3. Ingest memory/context mechanics before designing our own repo experiment.
+4. Only then decide which gaps deserve DR-0002/DR-0003 rather than simply accumulating more papers.
+5. GAP-010 when the manuscript pipeline begins.
 
 A gap closes only when evidence is ingested into source/EVD records. A Deep Research answer by itself does not close anything.
