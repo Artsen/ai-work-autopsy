@@ -1,0 +1,27 @@
+experiment: EXP-0008
+harness_version: v0.1
+model: gpt-5.6-sol
+reasoning_effort: high
+max_output_tokens: 12000
+store: false
+truncation: disabled
+trials_per_condition: 5
+random_seed: 8008
+
+developer_message_path: experiments/EXP-0008/stimuli/developer-v1.md
+blind_stimulus_path: experiments/EXP-0002/stimuli/blind-v1.md
+informed_appendix_path: experiments/EXP-0002/informed-critic-appendix.md
+results_root: experiments/EXP-0008/results/api
+
+conditions:
+  blind:
+    include_informed_appendix: false
+  informed:
+    include_informed_appendix: true
+
+pricing:
+  status: informational_only
+  source_date: 2026-09-05
+  note: >
+    Raw token usage is canonical run metadata. Dollar cost is derived and may change with pricing;
+    calculate it separately with a pinned pricing record rather than treating it as part of the raw API response.
