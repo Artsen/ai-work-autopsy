@@ -6,6 +6,8 @@ The old version of this file used a neat five-step verification ladder. The rese
 
 Verification is **routing**, not a staircase.
 
+That sentence is the project's **operating architecture**, not an empirical theorem that routing universally beats every possible fixed hierarchy. `CLM-0004` supports the narrower evidence-backed principle that verifier type alone does not determine verifier validity. The choices below about complementary checks, escalation destinations, residual risk, and cost of escape are engineering policy informed by that evidence.
+
 ## Start with the failure, not the tool
 
 Before choosing a verifier, ask:
@@ -17,6 +19,8 @@ Before choosing a verifier, ask:
 5. What is the cost if the failure escapes?
 
 A verifier is useful only for the part of reality it can validly inspect.
+
+Question 5 is a project risk-management choice, not a quantity directly validated by the verification studies currently in the ledger.
 
 ## Prefer objective checks when the oracle is valid
 
@@ -66,10 +70,10 @@ Current evidence gives us several guardrails:
 - critique/correction ability is not identical to generation ability (`EVD-0028`);
 - extra debating agents often fail to beat strong simple baselines (`EVD-0022`);
 - cross-model auditor effectiveness depends on the failure type (`EVD-0031`);
-- controlled code reviewers are useful but nowhere near unattended approval reliability (`EVD-0032`);
+- controlled code reviewers are useful but nowhere near unattended approval reliability against the study labels (`EVD-0032`);
 - a single LLM-judge verdict can be stochastic and prompt-sensitive (`EVD-0033`).
 
-So reviewer selection should be based on **functional diversity and observed effectiveness**, not model count, provider branding, or the comforting feeling that "another AI checked it."
+So this project selects reviewers by **functional diversity and observed effectiveness** where those properties are known, rather than by model count, provider branding, or the comforting feeling that "another AI checked it."
 
 A reviewer should ideally contribute at least one of:
 
@@ -78,6 +82,8 @@ A reviewer should ideally contribute at least one of:
 - a different failure sensitivity;
 - an adversarial incentive;
 - a genuinely different framing.
+
+Those are design heuristics, not a claim that every one has been independently validated as a universal source of error independence.
 
 The clean research hole is still critic-context contamination: sometimes the reviewer needs prior reasoning to find the mistake; sometimes that same context may anchor it into the mistake. Do not pretend we have solved that yet.
 
@@ -91,7 +97,7 @@ The general design lesson is narrower than the paper's specific guarantee:
 
 **uncertainty can be a routing decision.**
 
-Possible routes include:
+Possible routes in this project include:
 
 - stronger/different automated check;
 - primary-evidence comparison;
@@ -99,6 +105,8 @@ Possible routes include:
 - adversarial review;
 - targeted human inspection;
 - reject/hold until more evidence exists.
+
+The evidence does not establish one universally optimal escalation destination.
 
 ## Adversarial review challenges both sides
 
@@ -124,7 +132,7 @@ Humans are valuable for things that cannot be reduced to a valid automatic oracl
 - high-cost failures with unresolved uncertainty;
 - deciding whether the verification system itself is looking at the right thing.
 
-Human review is not automatically perfect either. The point is to reserve scarce judgment for the places where judgment is actually doing work.
+Human review is not automatically perfect either, and the current evidence does not establish humans as a universal final verifier. The project uses human attention where judgment is still doing work.
 
 ## Core rule
 

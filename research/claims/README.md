@@ -9,6 +9,7 @@ A claim is **not** supported because one paper sounds vaguely similar. Claims sh
 | CLM-0001 | A separate AI review should not be assumed to provide independent scrutiny or improved accuracy merely because it is another model call | supported | medium |
 | CLM-0002 | Routine direct human-AI assistance was not uniformly superior to alternative arrangements in the reviewed experiments | supported | medium |
 | CLM-0003 | Information being available, retained, or retrieved is not equivalent to reliable use of the relevant and current information | supported | medium |
+| CLM-0004 | Verifier type alone does not determine verification quality; verifier adequacy should be judged against what the check actually establishes | supported | medium |
 
 ## Rules
 
