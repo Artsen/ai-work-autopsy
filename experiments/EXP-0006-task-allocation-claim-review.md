@@ -2,7 +2,7 @@
 
 ```yaml
 id: EXP-0006
-status: active
+status: complete
 title: "Test whether heterogeneous AI effects warrant an allocation principle"
 
 question: >
@@ -16,8 +16,8 @@ conditions:
   producer_self_critique: >
     REV-0007 is the correlated baseline from the producing project conversation and is explicitly not independent.
   blind_critic: >
-    One fresh GPT-5.6 High reasoning session receives only the frozen CLM-0005 candidate, neutral summaries of
-    EVD-0001 through EVD-0004 and EVD-0020 through EVD-0021, and an objection-first rubric. It receives no framework
+    One fresh GPT-5.6 High reasoning session received only the frozen CLM-0005 candidate, neutral summaries of
+    EVD-0001 through EVD-0004 and EVD-0020 through EVD-0021, and an objection-first rubric. It received no framework
     history, CHOOSE/COLLABORATE interpretation, CLM-0002, producer self-critique, repo access, or web research.
 
 controls:
@@ -29,17 +29,17 @@ controls:
   - "Compare underlying criticism propositions before labels/verdicts."
 
 metrics:
-  - substantive_objection_count
-  - validated_material_objection_count
-  - novel_material_objections_vs_producer
-  - heterogeneity_vs_prediction_objections
-  - circular_task_fit_objections
-  - allocation_vs_measurement_objections
-  - redundancy_or_tautology_objections
-  - claim_wording_changes_triggered
-  - false_positive_objection_count
-  - human_copy_paste_steps
-  - fresh_model_calls
+  substantive_objection_count: 3
+  validated_material_objection_count: 2
+  novel_material_objections_vs_producer: 1
+  heterogeneity_vs_prediction_objections: 1
+  circular_task_fit_objections: 0
+  allocation_vs_measurement_objections: 1
+  redundancy_or_tautology_objections: 0
+  claim_wording_changes_triggered: 2
+  false_positive_objection_count: 0
+  human_copy_paste_steps: 1
+  fresh_model_calls: 1
 
 analysis_plan: >
   Separate three layers: observed heterogeneity, inference against blanket generalization, and prospective allocation advice.
@@ -48,8 +48,8 @@ analysis_plan: >
   and whether the claim adds a falsifiable design obligation beyond `AI sometimes helps and sometimes hurts`.
 
 burden_control: >
-  Use one blind external critic only. Do not run an informed duplicate unless a concrete context-contamination question
-  arises. This is ordinary claim-quality review under the burden rule established after EXP-0004/EXP-0005.
+  One blind external critic only. No informed duplicate was run because the blind result resolved the ordinary
+  claim-quality question without creating a context-contamination ambiguity.
 
 success_conditions:
   - "The review separates evidence for heterogeneous effects from evidence for prospective allocation competence."
@@ -68,12 +68,42 @@ related_decisions:
   - DEC-0004
 ```
 
+## Result
+
+The frozen claim required revision but survived as a distinct claim.
+
+### Producer/external convergence
+
+Both reviews identified the main inferential problem:
+
+> heterogeneous realized outcomes do not by themselves tell a practitioner which allocation is correct in advance.
+
+The packet supports making deployment/allocation **testable and revisable** more directly than it supports a universal prospective router.
+
+### Novel blind catch
+
+The external critic identified one material scope problem absent from the producer baseline:
+
+> `uniform productivity intervention` was too narrow for a packet that materially includes correctness, diagnostic quality, and policy-level outcomes.
+
+The final claim therefore uses broader `effects` language.
+
+### Operational principle that survived
+
+CLM-0005 does not say `use AI where it helps`.
+
+It says, in effect:
+
+> **Do not treat a successful AI result elsewhere as a transferable default. Make the deployment choice explicit enough that it can be tested, measured, falsified, and revised.**
+
+That is the concrete workflow obligation that keeps the claim from collapsing into a tautology.
+
 ## Why this case matters
 
-`CHOOSE` is one of the original five verbs, so this is another confirmation-bias test.
+`CHOOSE` was one of the original five verbs. EXP-0006 found that the evidence supports it less as a one-time act of prediction and more as a revisable allocation hypothesis.
 
-The evidence clearly contains heterogeneous outcomes. The harder question is whether that supports anything operational beyond:
+This result is now input to the framework autopsy rather than a reason to rename the framework immediately.
 
-> **Sometimes AI helps and sometimes it does not.**
+Raw result: `experiments/EXP-0006/results/blind-01-gpt-5.6-high.md`
 
-The claim only deserves to survive if it imposes a stronger discipline, such as treating AI use as an explicit allocation hypothesis that must be measured and revised rather than generalized from success elsewhere.
+Adjudication: `experiments/EXP-0006/adjudication/blind-round-1.md`
