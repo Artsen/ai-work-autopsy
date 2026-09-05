@@ -13,7 +13,7 @@
 | Blind 01 | complete | anonymous/free ChatGPT session, model unknown | no | support | `experiments/EXP-0002/results/blind-01-anonymous-free.md` |
 | Blind 02 | complete | GPT-5.6 High reasoning, temporary chat | no | revise | `experiments/EXP-0002/results/blind-02-gpt-5.6-high.md` |
 | Informed 01 | pending | approximate match to Blind 01 | yes, controlled appendix only | pending | pending |
-| Informed 02 | pending | GPT-5.6 High reasoning, new temporary chat | yes, controlled appendix only | pending | pending |
+| Informed 02 | complete | GPT-5.6 High reasoning, new temporary chat | yes, controlled appendix only | revise | `experiments/EXP-0002/results/informed-02-gpt-5.6-high.md` |
 
 ## Blind Round 1 freeze
 
@@ -25,6 +25,14 @@ The two blind outputs are now frozen before either informed critic is run. They 
 - the safer empirical framing is that the marginal benefit of additional AI review is **configuration-dependent, not reviewer-count-dependent**.
 
 See `experiments/EXP-0002/adjudication/blind-round-1.md`.
+
+## First informed condition
+
+`Informed 02` used GPT-5.6 High reasoning in a fresh temporary chat and received the same frozen evidence stimulus plus the controlled producer/project appendix. It returned `revise`.
+
+Preliminary observation only: the informed critic did **not** simply rubber-stamp the project's framing. It preserved the two main blind objections—`independence` is unmeasured, and `depends on whether` is too necessity-like—and independently retained the same-model repetition/self-consistency caveat. It also explicitly demoted the project's stronger line, `artifact count is not evidence independence`, from empirical finding to methodological inference motivated by the packet.
+
+Do not treat that as a finding about context effects yet. The matched pair still needs formal comparison, and `Informed 01` remains pending.
 
 ## Changes caused so far
 
