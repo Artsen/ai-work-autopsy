@@ -22,7 +22,11 @@ The useful unit of analysis is not the prompt. It is the human-AI system around 
 
 **Choose -> Ground -> Collaborate -> Verify -> Compound**
 
-This framework is provisional. It exists to be attacked, tested, split, renamed, or killed if the evidence does not support it.
+The five verbs are a working map, **not a mandatory sequential maturity ladder**.
+
+`CHOOSE` includes choosing the human/AI allocation itself: human-only, AI-only, asking, exploration, collaboration, delegation, routing, or escalation. `COLLABORATE` remains an important mode when the task benefits from sustained complementary interaction, but current evidence does not support treating more human-AI interaction as inherently more advanced or more effective. See `DEC-0004`.
+
+This framework remains provisional. It exists to be attacked, tested, split, renamed, or killed if the evidence does not support it.
 
 ## First-class deliverables
 
