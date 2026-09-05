@@ -12,23 +12,44 @@
 |---|---|---:|---|---|
 | Producer self-critique | complete | yes | revise | `reviews/REV-0004-clm-0002-producer-self-critique.md` |
 | Blind 01 | complete | no | revise | `experiments/EXP-0003/results/blind-01-gpt-5.6-high.md` |
-| Informed 01 | pending | yes, controlled appendix only | pending | pending |
+| Informed 01 | complete | yes, controlled appendix only | revise | `experiments/EXP-0003/results/informed-01-gpt-5.6-high.md` |
 
 ## Blind freeze
 
-Blind 01 is frozen before the informed condition.
+Blind 01 was frozen before the informed condition.
 
 Validated material objections:
 
 1. `UNMEASURED_CONSTRUCT`: the packet does not measure a common `interaction intensity` variable.
-2. `DIRECT_EVIDENCE_MISMATCH`: the claim's `the useful unit of design is...` wording overstates what the studies establish.
+2. the claim's `the useful unit of design is...` wording overstates what the studies establish.
 
 The blind critic did not surface a novel material problem absent from the producer self-critique. It did sharpen the evidence-role boundary for EVD-0011 and make the design-recommendation overreach easier to classify.
 
-See `experiments/EXP-0003/adjudication/blind-round-1.md`.
+## Informed result
+
+Informed 01 received the identical frozen candidate/evidence/rubric plus the controlled project appendix. It also returned `revise` and retained the central attack on the project's preferred framing.
+
+Its material objections were:
+
+1. `UNMEASURED_CONSTRUCT`: interaction intensity is not a common measured variable;
+2. `ALTERNATIVE_MECHANISM`: the fact-checking/radiology results are more directly about information structure and human integration behavior than interaction quantity;
+3. `SCOPE_OVERREACH`: `the useful unit of design is...` presents a practitioner synthesis as more singularly established than the evidence warrants.
+
+These are not novel underlying problems relative to `REV-0004`; they are different decompositions/severity assignments of concerns already on record.
+
+## Cross-condition lesson
+
+The matched pair makes one methodological point clearer than the verdict labels alone:
+
+- underlying criticisms were highly overlapping;
+- category labels and severity were not perfectly stable;
+- informed project context did not cause the critic to stop challenging the frozen claim;
+- two claim pilots are still nowhere near enough to infer a general context effect.
+
+See `experiments/EXP-0003/adjudication/final.md`.
 
 ## Experimental discipline
 
-Do not revise the frozen external stimulus before Informed 01. The canonical claim may be revised only after the matched pair is complete and adjudicated.
+The frozen external stimulus was not changed between conditions.
 
-Do not expose Informed 01 to the blind output.
+The canonical claim is revised only after both external responses were preserved and adjudicated.
