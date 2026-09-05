@@ -2,7 +2,7 @@
 
 ```yaml
 id: EXP-0002
-status: active
+status: complete
 title: "Compare blind and informed AI critics on the same evidence-backed claim"
 
 question: >
@@ -63,6 +63,13 @@ analysis_plan: >
   reviews, adjudicate each criticism against the underlying EVDs/primary sources and compare what each condition found.
   Repeat across multiple claims before making any claim about context contamination.
 
+pilot_result: >
+  The protocol produced usable, adjudicable criticism and is worth repeating. In the matched GPT-5.6 High pair, blind
+  and informed critics both returned revise and preserved the same central objections. The anonymous/free pair changed
+  from support to revise, but its backend/model configuration was not exposed and cannot support a context-effect claim.
+  Producer context did not obviously suppress the central criticism in either informed run, but this pilot does not
+  establish that context helps, harms, or is neutral.
+
 success_conditions:
   - "The protocol produces materially different, adjudicable review observations rather than two stylistic summaries."
   - "The same packet can be rerun by another person/model without requiring hidden chat history."
@@ -79,10 +86,48 @@ related_claims:
   - CLM-0001
 ```
 
-## Important: what this experiment is not
+## What happened
 
-This is not initially an RCT, and it is not proof that one review style is better.
+The pilot used one producer self-critique and two blind/informed pairs.
 
-The first run is a **protocol shakedown** on a real project claim. Its value is that it forces us to preserve the input conditions, critic outputs, and adjudication instead of saying "I asked another AI and it agreed."
+- Anonymous/free pair: blind `support`, informed `revise`; model identity/reasoning effort were not exposed, so this is only an approximate pair.
+- GPT-5.6 High pair: blind `revise`, informed `revise`; both retained the same core objections to the tested wording.
 
-If the protocol survives, repeat it across several claim types and model pairings before drawing broader conclusions.
+All fresh critics converged on the same substantive issue even when their verdict label differed: the packet did not directly measure reviewer `independence`, and the original `review value depends on whether...` wording overreached into a necessity-like theory.
+
+That criticism changed `CLM-0001`.
+
+## What the pilot did not show
+
+This is not an RCT and it does not prove that informed context is better, worse, or harmless.
+
+The matched pair had no external ground truth for critic quality. Similar outputs could mean the context had little effect, that the evidence mismatch was simply obvious, or that both conditions shared unseen priors. The anonymous pair is additionally confounded by unobserved backend/model configuration.
+
+The strongest safe observation is narrower:
+
+> **Supplying the project's preferred framing did not make either informed critic stop surfacing the central evidence mismatch in this pilot.**
+
+Anything beyond that needs repetition.
+
+## Protocol lesson
+
+The pilot also sharpened the variable we should care about.
+
+`Independence` is philosophically tempting but slippery. A more measurable future target is **marginal error-detection value**:
+
+- what errors reviewer B catches that reviewer A misses;
+- what errors they both miss;
+- what false positives reviewer B adds;
+- how those sets change when B sees the producer's reasoning;
+- how those sets change across same-model, same-family, cross-family, and human reviewers.
+
+That gives a later experiment something real to count instead of judging which critic essay sounds more insightful.
+
+## Artifacts
+
+- frozen blind stimulus: `experiments/EXP-0002/stimuli/blind-v1.md`
+- informed appendix: `experiments/EXP-0002/informed-critic-appendix.md`
+- run log: `experiments/EXP-0002/run-log.md`
+- raw blind/informed results: `experiments/EXP-0002/results/`
+- blind adjudication: `experiments/EXP-0002/adjudication/blind-round-1.md`
+- final adjudication: `experiments/EXP-0002/adjudication/final-pilot.md`
