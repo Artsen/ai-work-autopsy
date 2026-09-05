@@ -1,0 +1,41 @@
+# EXP-0001 Run — CLM-0002 synthesis cost
+
+```yaml
+experiment: EXP-0001
+target: CLM-0002
+status: active
+started_at: "2026-09-05T14:10:00-04:00"
+ended_at: null
+
+cost_observations:
+  source_discovery_time: "not applicable for initial pass; using already-ingested EVDs"
+  primary_source_review_time: "already incurred before this run; do not double-count"
+  source_record_time: "already incurred before this run; do not double-count"
+  evidence_extraction_time: "already incurred before this run; do not double-count"
+  claim_synthesis_time: pending
+  independent_review_time: pending
+  maintenance_synchronization_time: pending
+  human_copy_paste_steps: 0
+  fresh_model_calls_requested_from_user: 0
+  model_calls_or_token_cost: "not available from product instrumentation"
+
+outcome_observations:
+  unsupported_claims_caught: 0
+  materially_overstated_claims_caught: 0
+  omitted_counterevidence_caught: 0
+  stale_state_incidents: 0
+  serious_errors_prevented: []
+
+notes:
+  - "Prospective log started before CLM-0002 synthesis, unlike CLM-0001 where timing was reconstructed too late."
+  - "Wall-clock time will be approximate because repository/tool execution and user pauses are mixed into the same conversation. Do not pretend that elapsed chat time equals focused labor time."
+```
+
+## Rude questions for this run
+
+1. What meaningful error did the claim/review machinery catch?
+2. Did the structured critic protocol catch anything the producer self-critique did not?
+3. How many user copy/paste steps did the process demand?
+4. Did any bookkeeping exist only to keep bookkeeping synchronized?
+
+If the answer to #1 and #2 is basically "nothing," this run counts against the elaborate method rather than being explained away.
