@@ -58,12 +58,20 @@ synthesis_provenance:
   context_pack: "EVD-0019, EVD-0030, EVD-0031, EVD-0032, EVD-0033; DEC-0003; workflow/VERIFICATION.md"
   synthesized_at: "2026-09-05"
 
-reviews: []
+reviews:
+  - actor: model
+    model: "GPT-5.6 Sol"
+    run_id: "current producing project conversation"
+    blind_to_prior_reasoning: false
+    criteria: "producer self-critique against EVD scope, routing dimensions, architecture overreach, and framework confirmation bias"
+    result: revise
+    reviewed_at: "2026-09-05"
 used_in: []
 last_reviewed: "2026-09-05"
 notes:
   - "Fourth claim-synthesis pilot."
   - "This candidate intentionally tests whether the accepted verification architecture is empirically earned or whether the project has converted several verifier limitations into a framework-shaped normative rule."
+  - "REV-0006 preserves the frozen wording but records that the evidence supports verifier-scope matching more directly than the project's full routing architecture."
 ```
 
 ## Why this claim matters
