@@ -16,21 +16,24 @@ cost_observations:
   independent_review_time: pending
   maintenance_synchronization_time: pending
   human_copy_paste_steps: 0
-  fresh_model_calls_requested_from_user: 0
+  fresh_model_calls_requested_from_user: 1
   model_calls_or_token_cost: "not available from product instrumentation"
 
 outcome_observations:
   unsupported_claims_caught: 0
-  materially_overstated_claims_caught: 0
+  materially_overstated_claims_caught: 1
   omitted_counterevidence_caught: 0
   stale_state_incidents: 0
   novel_material_errors_found_by_external_review: 0
-  serious_errors_prevented: []
+  serious_errors_prevented:
+    - "Producer self-critique caught the gap between heterogeneous observed outcomes and a generally reliable prospective allocation method. The frozen claim risks turning `task fit` into hindsight and `competent use` into `use AI where it works` unless allocation remains a testable, revisable hypothesis."
 
 notes:
   - "Prospective log opened before producer self-critique and external review."
+  - "REV-0007 returned revise and identified heterogeneity-not-a-router, circular task-fit, CLM-0002 duplication, and measurement-versus-allocation issues."
   - "This claim risks duplicating CLM-0002 and turning observed heterogeneity into a post-hoc `choose wisely` tautology."
   - "Per EXP-0005, ordinary claim-quality review continues with one fresh blind external critic unless a concrete reason justifies more."
+  - "One blind external review is now requested; human_copy_paste_steps remains zero until the user actually performs it."
   - "Focused labor time remains unavailable; elapsed conversation time is not treated as work time."
 ```
 
