@@ -13,6 +13,7 @@ import importlib.metadata
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -26,7 +27,10 @@ import yaml
 PREFLIGHT_STIMULUS = "experiments/EXP-0008/stimuli/preflight-v1.txt"
 PREFLIGHT_RESULTS = "experiments/EXP-0008/preflight"
 PREFLIGHT_SENTINEL = "API_PREFLIGHT_OK"
-PREFLIGHT_MAX_OUTPUT_TOKENS = 512
+PREFLIGHT_MAX_OUTPUT_TOKENS = 2048
+CLIENT_MAX_RETRIES = 0
+CLIENT_TIMEOUT_SECONDS = 600.0
+VALIDITY_RULE = "response-envelope-v1"
 
 
 def sha256_text(text: str) -> str:
@@ -101,6 +105,8 @@ def load_config(root: Path, path: Path, preflight: bool = False) -> dict[str, An
 def usage_to_dict(usage: Any) -> dict[str, Any] | None:
     if usage is None:
         return None
+    if isinstance(usage, dict):
+        return usage
     if hasattr(usage, "model_dump"):
         return usage.model_dump(exclude_none=True)
     return {
@@ -138,9 +144,100 @@ def redact_secret(value: Any, secret: str) -> Any:
         return value.replace(secret, "[REDACTED]") if secret else value
     if isinstance(value, dict):
         return {redact_secret(k, secret): redact_secret(v, secret) for k, v in value.items()}
-    if isinstance(value, list):
+    if isinstance(value, (list, tuple)):
         return [redact_secret(v, secret) for v in value]
     return value
+
+
+def client_policy() -> dict[str, Any]:
+    return {
+        "max_retries": CLIENT_MAX_RETRIES,
+        "timeout_seconds": CLIENT_TIMEOUT_SECONDS,
+        "client_lifetime": "one_request",
+    }
+
+
+def create_client(api_key: str) -> Any:
+    """One explicit SDK/network policy for preflight and every scheduled trial."""
+    from openai import OpenAI
+
+    return OpenAI(api_key=api_key, max_retries=CLIENT_MAX_RETRIES, timeout=CLIENT_TIMEOUT_SECONDS)
+
+
+def write_record(path: Path, record: dict[str, Any], api_key: str) -> None:
+    path.write_text(json.dumps(redact_secret(record, api_key), indent=2, allow_nan=False), encoding="utf-8")
+
+
+def safe_identifier(value: Any, api_key: str) -> str | None:
+    if not isinstance(value, str) or (api_key and api_key in value):
+        return None
+    return value if re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) else None
+
+
+def safe_error(exc: Exception, api_key: str) -> dict[str, Any]:
+    """Allowlisted metadata only: never inspect exception text, body, or headers."""
+    status_code = getattr(exc, "status_code", None)
+    return {
+        "error_type": safe_identifier(type(exc).__name__, api_key) or "Exception",
+        "http_status": status_code if type(status_code) is int and 100 <= status_code <= 599 else None,
+        "server_request_id": safe_identifier(getattr(exc, "request_id", None), api_key),
+        "error_detail": "Request failed; raw exception omitted to protect credentials. Remote completion may be unknown.",
+    }
+
+
+def response_metadata(response: Any, api_key: str) -> dict[str, Any]:
+    """Mechanical validity only; scientific quality still requires adjudication."""
+    status = getattr(response, "status", None)
+    model = getattr(response, "model", None)
+    text = getattr(response, "output_text", None)
+    incomplete = getattr(response, "incomplete_details", None)
+    reason = incomplete.get("reason") if isinstance(incomplete, dict) else getattr(incomplete, "reason", None)
+    # The API's incomplete-details object currently contains only this reason.
+    # Retain presence even for unknown values, without copying arbitrary bodies.
+    incomplete_details = None if incomplete is None else {
+        "reason": reason if reason in ("max_output_tokens", "content_filter") else "unrecognized"
+    }
+    try:
+        usage = usage_to_dict(getattr(response, "usage", None))
+        json.dumps(usage, allow_nan=False)
+        usage_serializable = True
+    except Exception:
+        usage = None
+        usage_serializable = False
+    refusal = any(
+        (part.get("type") if isinstance(part, dict) else getattr(part, "type", None)) == "refusal"
+        for item in (getattr(response, "output", None) or [])
+        for part in ((item.get("content") if isinstance(item, dict) else getattr(item, "content", None)) or [])
+    )
+    checks = {
+        "response_completed": status == "completed",
+        "no_incomplete_details": incomplete is None,
+        "model_recorded": isinstance(model, str) and bool(model.strip()),
+        "usage_serializable": usage_serializable,
+        "usage_recorded": isinstance(usage, dict) and all(
+            type(usage.get(key)) is int and usage[key] >= 0
+            for key in ("input_tokens", "output_tokens", "total_tokens")
+        ),
+        "visible_output_usable": isinstance(text, str) and bool(text.strip()) and not refusal,
+    }
+    valid = all(checks.values())
+    return {
+        "validity_rule": VALIDITY_RULE,
+        "valid": valid,
+        "checks": checks,
+        "response_status": status if isinstance(status, str) else None,
+        "incomplete_details": incomplete_details,
+        "model_returned": model if isinstance(model, str) else None,
+        "response_id": safe_identifier(getattr(response, "id", None), api_key),
+        "server_request_id": safe_identifier(getattr(response, "_request_id", None), api_key),
+        "usage": usage,
+        "raw_output_text": text if isinstance(text, str) else None,
+        "refusal_present": refusal,
+        "failure_class": None if valid else (
+            "output_budget_exhausted" if status == "incomplete" and reason == "max_output_tokens"
+            else "invalid_response"
+        ),
+    }
 
 
 def run_preflight(root: Path, config: dict[str, Any], config_path: Path, dry_run: bool) -> int:
@@ -162,8 +259,8 @@ def run_preflight(root: Path, config: dict[str, Any], config_path: Path, dry_run
         "model_requested": config["model"],
         "reasoning_effort_requested": config["reasoning_effort"],
         "max_output_tokens": PREFLIGHT_MAX_OUTPUT_TOKENS,
-        "max_retries": 0,
-        "timeout_seconds": 60.0,
+        **client_policy(),
+        "validity_rule": VALIDITY_RULE,
         "harness_git_sha": git_sha(root),
         "config_sha256": sha256_text(config_path.read_text(encoding="utf-8")),
         "developer_sha256": sha256_text(developer_text),
@@ -181,12 +278,6 @@ def run_preflight(root: Path, config: dict[str, Any], config_path: Path, dry_run
     if not api_key:
         print("OPENAI_API_KEY is not set; refusing to make API calls.", file=sys.stderr)
         return 2
-    try:
-        from openai import OpenAI
-    except ImportError:
-        print("Install requirements-api.txt before live preflight.", file=sys.stderr)
-        return 2
-
     record["sdk_version"] = importlib.metadata.version("openai")
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     output_dir = root / PREFLIGHT_RESULTS / run_id
@@ -200,7 +291,7 @@ def run_preflight(root: Path, config: dict[str, Any], config_path: Path, dry_run
     })
 
     def save_record() -> None:
-        output_path.write_text(json.dumps(redact_secret(record, api_key), indent=2), encoding="utf-8")
+        write_record(output_path, record, api_key)
 
     # Prove the output is writable before sending the single request.
     save_record()
@@ -208,41 +299,21 @@ def run_preflight(root: Path, config: dict[str, Any], config_path: Path, dry_run
     try:
         # The successful Responses request itself checks authentication and model
         # access; no separate models.retrieve request or automatic retry is needed.
-        with OpenAI(api_key=api_key, max_retries=0, timeout=60.0) as client:
+        with create_client(api_key) as client:
             response = client.responses.create(
                 **payload, extra_headers={"X-Client-Request-Id": record["client_request_id"]}
             )
-        output_text = getattr(response, "output_text", "")
-        usage = usage_to_dict(getattr(response, "usage", None))
-        json.dumps(usage)  # Non-serializable metadata must not pass preflight.
-        checks = {
-            "response_completed": getattr(response, "status", None) == "completed",
-            "sentinel_matches": isinstance(output_text, str) and output_text.strip() == PREFLIGHT_SENTINEL,
-            "model_recorded": isinstance(getattr(response, "model", None), str) and bool(response.model),
-            "usage_recorded": isinstance(usage, dict) and all(
-                type(usage.get(key)) is int and usage[key] >= 0
-                for key in ("input_tokens", "output_tokens", "total_tokens")
-            ),
-        }
-        record.update({
-            "status": "passed" if all(checks.values()) else "failed",
-            "checks": checks,
-            "response_status": getattr(response, "status", None),
-            "model_returned": getattr(response, "model", None),
-            "response_id": getattr(response, "id", None),
-            "server_request_id": getattr(response, "_request_id", None),
-            "raw_output_text": output_text,
-            "usage": usage,
-        })
+        record.update(response_metadata(response, api_key))
+        output_text = record["raw_output_text"]
+        record["checks"]["sentinel_matches"] = isinstance(output_text, str) and output_text.strip() == PREFLIGHT_SENTINEL
+        record["valid"] = all(record["checks"].values())
+        record["status"] = "passed" if record["valid"] else "failed"
+        if not record["valid"] and record["failure_class"] is None:
+            record["failure_class"] = "sentinel_mismatch"
     except Exception as exc:
-        # SDK error bodies/messages may echo credentials. Never log str(exc),
-        # request headers, response bodies, or the client object.
-        status_code = getattr(exc, "status_code", None)
         record.update({
-            "status": "error",
-            "error_type": type(exc).__name__,
-            "http_status": status_code if type(status_code) is int else None,
-            "error_detail": "Live preflight failed; raw exception omitted to protect credentials.",
+            "status": "error", "valid": False, "failure_class": "request_or_processing_error",
+            **safe_error(exc, api_key),
         })
     record["completed_at"] = utc_now()
     record["wall_clock_seconds"] = time.perf_counter() - start
@@ -257,6 +328,9 @@ def run(config_path: Path, dry_run: bool, model_override: str | None, preflight:
 
     if model_override:
         config["model"] = model_override
+
+    if config["store"] is not False:
+        raise ValueError("review harness requires the configured store setting to be false")
 
     if preflight:
         return run_preflight(root, config, config_path, dry_run)
@@ -274,6 +348,8 @@ def run(config_path: Path, dry_run: bool, model_override: str | None, preflight:
         "reasoning_effort": config["reasoning_effort"],
         "application_state": "stateless",
         "store": bool(config["store"]),
+        **client_policy(),
+        "validity_rule": VALIDITY_RULE,
         "developer_sha256": sha256_text(developer_text),
         "blind_sha256": sha256_text(blind_text),
         "informed_appendix_sha256": sha256_text(appendix_text),
@@ -284,30 +360,12 @@ def run(config_path: Path, dry_run: bool, model_override: str | None, preflight:
         print(json.dumps(preview, indent=2))
         return 0
 
-    if not os.environ.get("OPENAI_API_KEY"):
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
         print("OPENAI_API_KEY is not set; refusing to make API calls.", file=sys.stderr)
         return 2
 
-    try:
-        from openai import OpenAI
-    except ImportError:
-        print(
-            "The openai package is not installed. Run: pip install -r requirements-api.txt",
-            file=sys.stderr,
-        )
-        return 2
-
     sdk_version = importlib.metadata.version("openai")
-    client = OpenAI()
-
-    # Validate model access before spending tokens. This does not validate every
-    # response parameter, but it catches a missing/unavailable model identifier.
-    try:
-        model_info = client.models.retrieve(str(config["model"]))
-        model_retrieved = getattr(model_info, "id", None)
-    except Exception as exc:
-        print(f"Could not retrieve requested model {config['model']!r}: {exc}", file=sys.stderr)
-        return 3
 
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     output_dir = root / str(config["results_root"]) / run_id
@@ -318,16 +376,20 @@ def run(config_path: Path, dry_run: bool, model_override: str | None, preflight:
         "run_id": run_id,
         "started_at": utc_now(),
         "sdk_version": sdk_version,
-        "model_retrieved": model_retrieved,
         "harness_git_sha": git_sha(root),
         "config_path": str(config_path.relative_to(root) if config_path.is_absolute() else config_path),
         "config_sha256": sha256_text(config_path.read_text(encoding="utf-8")),
+        "status": "started",
+        "scheduled_trials": len(schedule),
+        "attempted_trials": 0,
+        "valid_trials": 0,
+        "failure_policy": "stop_on_first_invalid_or_error; no automatic retry or replacement",
         "security": {
             "api_key_serialized": False,
             "api_key_source": "OPENAI_API_KEY environment variable",
         },
     }
-    (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    write_record(output_dir / "manifest.json", manifest, api_key)
 
     for item in schedule:
         condition = item["condition"]
@@ -335,75 +397,87 @@ def run(config_path: Path, dry_run: bool, model_override: str | None, preflight:
         user_text = compose_user_text(blind_text, appendix_text, informed)
         client_request_id = str(uuid.uuid4())
         request_started = utc_now()
-        start = time.perf_counter()
-
         request_payload = build_request(config, developer_text, user_text, int(config["max_output_tokens"]))
-
+        result = {
+            "experiment": config["experiment"],
+            "run_id": run_id,
+            "condition": condition,
+            "trial": item["trial"],
+            "execution_order": item["execution_order"],
+            "application_state": "stateless",
+            "conversation_object_used": False,
+            "previous_response_id_used": False,
+            "tools_enabled": False,
+            "store": bool(config["store"]),
+            "model_requested": config["model"],
+            "model_returned": None,
+            "reasoning_effort_requested": config["reasoning_effort"],
+            "sdk_version": sdk_version,
+            "harness_git_sha": manifest["harness_git_sha"],
+            **client_policy(),
+            "validity_rule": VALIDITY_RULE,
+            "trial_status": "started",
+            "valid": False,
+            "response_status": None,
+            "incomplete_details": None,
+            "usage": None,
+            "raw_output_text": None,
+            "checks": {},
+            "client_request_id": client_request_id,
+            "response_id": None,
+            "request_started_at": request_started,
+            "developer_sha256": sha256_text(developer_text),
+            "user_text_sha256": sha256_text(user_text),
+            "source_inputs": {
+                "developer": config["developer_message_path"],
+                "blind": config["blind_stimulus_path"],
+                "informed_appendix": config["informed_appendix_path"] if informed else None,
+            },
+            "request_payload": request_payload,
+            "pricing": config.get("pricing"),
+        }
+        output_path = output_dir / f"{item['execution_order']:02d}-{condition}-trial-{item['trial']:02d}.json"
+        # A persisted started/invalid record remains visible if execution is interrupted.
+        write_record(output_path, result, api_key)
+        manifest["attempted_trials"] += 1
+        write_record(output_dir / "manifest.json", manifest, api_key)
+        start = time.perf_counter()
         try:
-            response = client.responses.create(
-                **request_payload,
-                extra_headers={"X-Client-Request-Id": client_request_id},
-            )
-            elapsed = time.perf_counter() - start
-            result = {
-                "experiment": config["experiment"],
-                "run_id": run_id,
-                "condition": condition,
-                "trial": item["trial"],
-                "execution_order": item["execution_order"],
-                "application_state": "stateless",
-                "conversation_object_used": False,
-                "previous_response_id_used": False,
-                "tools_enabled": False,
-                "store": bool(config["store"]),
-                "model_requested": config["model"],
-                "model_returned": getattr(response, "model", None),
-                "reasoning_effort_requested": config["reasoning_effort"],
-                "sdk_version": sdk_version,
-                "harness_git_sha": git_sha(root),
-                "client_request_id": client_request_id,
-                "response_id": getattr(response, "id", None),
-                "request_started_at": request_started,
-                "response_completed_at": utc_now(),
-                "wall_clock_seconds": elapsed,
-                "developer_sha256": sha256_text(developer_text),
-                "user_text_sha256": sha256_text(user_text),
-                "source_inputs": {
-                    "developer": config["developer_message_path"],
-                    "blind": config["blind_stimulus_path"],
-                    "informed_appendix": config["informed_appendix_path"] if informed else None,
-                },
-                "request_payload": request_payload,
-                "usage": usage_to_dict(getattr(response, "usage", None)),
-                "raw_output_text": getattr(response, "output_text", ""),
-                "pricing": config.get("pricing"),
-            }
+            with create_client(api_key) as client:
+                response = client.responses.create(
+                    **request_payload,
+                    extra_headers={"X-Client-Request-Id": client_request_id},
+                )
+            result.update(response_metadata(response, api_key))
+            result["response_received_at"] = utc_now()
+            result["trial_status"] = "valid" if result["valid"] else "invalid"
         except Exception as exc:
-            elapsed = time.perf_counter() - start
-            error_record = {
-                "experiment": config["experiment"],
-                "run_id": run_id,
-                "condition": condition,
-                "trial": item["trial"],
-                "execution_order": item["execution_order"],
-                "client_request_id": client_request_id,
-                "request_started_at": request_started,
-                "failed_at": utc_now(),
-                "wall_clock_seconds": elapsed,
-                "error_type": type(exc).__name__,
-                "error": str(exc),
-            }
-            error_path = output_dir / f"{item['execution_order']:02d}-{condition}-trial-{item['trial']:02d}-ERROR.json"
-            error_path.write_text(json.dumps(error_record, indent=2), encoding="utf-8")
-            print(f"Trial failed; wrote {error_path}", file=sys.stderr)
+            result.update({
+                "trial_status": "error", "valid": False,
+                "failure_class": "request_or_processing_error",
+                **safe_error(exc, api_key),
+            })
+        result["finished_at"] = utc_now()
+        result["wall_clock_seconds"] = time.perf_counter() - start
+        write_record(output_path, result, api_key)
+        if not result["valid"]:
+            manifest.update({
+                "status": "stopped_on_failed_trial",
+                "failed_execution_order": item["execution_order"],
+                "failure_class": result["failure_class"],
+                "finished_at": utc_now(),
+            })
+            write_record(output_dir / "manifest.json", manifest, api_key)
+            print(f"Trial {item['execution_order']} {result['trial_status']}; run stopped with no replacement.", file=sys.stderr)
             return 4
 
-        output_path = output_dir / f"{item['execution_order']:02d}-{condition}-trial-{item['trial']:02d}.json"
-        output_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+        manifest["valid_trials"] += 1
+        write_record(output_dir / "manifest.json", manifest, api_key)
         print(f"[{item['execution_order']:02d}/{len(schedule)}] {condition} trial {item['trial']} -> {output_path}")
 
+    manifest["status"] = "completed"
     manifest["completed_at"] = utc_now()
-    (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    write_record(output_dir / "manifest.json", manifest, api_key)
     print(f"Completed {len(schedule)} trials in {output_dir}")
     return 0
 

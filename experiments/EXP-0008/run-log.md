@@ -47,3 +47,54 @@ No live preflight or experiment call has been executed. See
 DEC-0010 remains `proposed`; EXP-0008 remains `proposed` and is not declared
 successful. PR #16 remains a draft and unmerged. Live compatibility and calibration
 require the next explicit execution instruction.
+
+## 2026-09-05 — REV-0009 producer code-review corrections (offline)
+
+Current producer review:
+[REV-0009 API harness code review](../../reviews/REV-0009-api-review-harness-producer-code-review.md),
+pulled at `414e7c29dd039ae30feb0781e999917d26bc6ca3`. This is a correlated
+producer/orchestrator review, not an independent audit. Its O1–O6 corrections are
+implemented in this cycle:
+
+- **O1/O2:** both paths use the shared `create_client()` policy:
+  `max_retries=0`, `timeout=600.0`, one fresh client per request. Retry policy,
+  timeout, and client lifetime appear in preview/manifest/trial/preflight metadata.
+  The shared network timeout accommodates full reviewer responses; it is not a
+  total wall-clock deadline.
+- **O3:** removed the experiment's separate `models.retrieve()` request. Each
+  scheduled attempt makes only its Responses request; requested/returned model
+  identity comes from that observation.
+- **O4:** experiment and preflight use the same allowlisted error metadata and
+  recursive credential redaction. Raw exception text, body, and headers are not
+  read or serialized. The regression exception contains a placeholder credential
+  and raises if its string/body/header accessors are touched.
+- **O5:** [response-envelope-v1](trial-validity.md) prospectively requires completed
+  status, no incomplete details, a nonblank returned model, strict JSON usage with
+  nonnegative integer token counts, and nonblank text with no structured refusal.
+  Invalid/error trials remain explicitly failed; the run stops without retry or
+  replacement and records attempted/valid counts and the failed schedule position.
+- **O6:** increased preflight output budget from 512 to 2,048 while retaining high
+  reasoning, and separately classifies `max_output_tokens` incompleteness as
+  `output_budget_exhausted`. It is not presented as structural incompatibility.
+
+The mocked full-experiment tests also exposed a pre-existing serialization bug:
+the unquoted pricing date was parsed by YAML as a Python date, which JSON cannot
+serialize. Quoting `pricing.source_date` preserves `2026-09-05` as a string.
+Frozen developer/blind/informed input hashes and the seeded schedule are unchanged.
+
+Windows validation: **34/34 tests passed**. Coverage includes ten scheduled mocked
+requests, identical constructor policy in both paths, no model lookup, stop after
+an invalid second trial, response/usage/refusal validity, budget exhaustion, safe
+errors/identifiers, nested credential redaction, missing keys, and both dry runs.
+Tests use only placeholder credentials and fake SDK clients with sockets forbidden.
+Research Integrity: **0 errors, 23 warnings, 67 informational findings**; claim
+index synchronized (five claims). Both CLI dry runs passed without reading a key.
+
+No live preflight or EXP-0008 trial has occurred. No real API key was read or used.
+DEC-0010 and EXP-0008 remain proposed; PR #16 remains draft/unmerged. CI for the
+pushed correction commit is checked separately and reported with the handoff.
+
+O7 remains a prospective execution requirement: after reviewing a later live
+preflight, pin the exact final harness commit in this log before calibration.
+Any intervening code change requires fresh offline checks/CI and a clean live
+checkout. No live execution is authorized by this implementation record.

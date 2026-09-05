@@ -134,3 +134,7 @@ checks do not establish live model/API compatibility or experiment success.
 A separate [one-call preflight](EXP-0008/preflight/README.md) is implemented using a
 trivial committed stimulus. It has not been executed live and never counts as an
 EXP-0008 trial. DEC-0010 and this experiment remain proposed.
+
+The [prospective trial-validity protocol](EXP-0008/trial-validity.md) defines shared
+client settings, explicit zero retries, response validity, credential-safe records,
+and stopping on the first failed observation without automatic replacement.

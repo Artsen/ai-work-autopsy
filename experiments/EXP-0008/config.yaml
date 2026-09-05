@@ -21,7 +21,7 @@ conditions:
 
 pricing:
   status: informational_only
-  source_date: 2026-09-05
+  source_date: "2026-09-05"
   note: >
     Raw token usage is canonical run metadata. Dollar cost is derived and may change with pricing;
     calculate it separately with a pinned pricing record rather than treating it as part of the raw API response.

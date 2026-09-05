@@ -34,7 +34,7 @@ class ApiReviewHarnessTests(unittest.TestCase):
         self.assertNotEqual(sha256_text("same"), sha256_text("different"))
 
 
-class PreflightTests(unittest.TestCase):
+class HarnessFixture(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -64,6 +64,8 @@ class PreflightTests(unittest.TestCase):
         self.client.responses.create.return_value = self.response
         self.secret = "unit-test-placeholder-credential"
 
+
+class PreflightTests(HarnessFixture):
     def execute(self, dry_run=False, key_present=True):
         self.console = io.StringIO()
         with (
@@ -103,7 +105,7 @@ class PreflightTests(unittest.TestCase):
 
     def test_one_request_preserves_settings_and_records_separate_metadata(self):
         self.assertEqual(0, self.execute())
-        self.fake_sdk.OpenAI.assert_called_once_with(api_key=self.secret, max_retries=0, timeout=60.0)
+        self.fake_sdk.OpenAI.assert_called_once_with(api_key=self.secret, max_retries=0, timeout=600.0)
         self.client.responses.create.assert_called_once()
         self.client.models.retrieve.assert_not_called()
         request = self.client.responses.create.call_args.kwargs
@@ -112,7 +114,7 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual([], request["tools"])
         self.assertIs(False, request["store"])
         self.assertEqual("disabled", request["truncation"])
-        self.assertEqual(512, request["max_output_tokens"])
+        self.assertEqual(2048, request["max_output_tokens"])
         self.assertNotIn("conversation", request)
         self.assertNotIn("previous_response_id", request)
         self.assertEqual(["developer", "user"], [item["role"] for item in request["input"]])
@@ -145,10 +147,11 @@ class PreflightTests(unittest.TestCase):
         self.assertFalse(self.result()["checks"]["usage_recorded"])
         self.assertFalse(self.result()["checks"]["model_recorded"])
 
-    def test_unserializable_usage_is_a_recorded_error(self):
+    def test_unserializable_usage_is_a_recorded_failure(self):
         self.usage["bad"] = object()
         self.assertEqual(4, self.execute())
-        self.assertEqual("error", self.result()["status"])
+        self.assertEqual("failed", self.result()["status"])
+        self.assertFalse(self.result()["checks"]["usage_serializable"])
 
     def test_api_error_is_not_retried_or_serialized_with_credentials(self):
         error = RuntimeError(f"Authorization: Bearer {self.secret}")
@@ -175,6 +178,198 @@ class PreflightTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "store"):
             self.execute()
         self.fake_sdk.OpenAI.assert_not_called()
+
+
+    def test_budget_exhaustion_is_distinct_from_compatibility_failure(self):
+        self.response.status = "incomplete"
+        self.response.incomplete_details = SimpleNamespace(reason="max_output_tokens")
+        self.assertEqual(4, self.execute())
+        result = self.result()
+        self.assertEqual("output_budget_exhausted", result["failure_class"])
+        self.assertEqual({"reason": "max_output_tokens"}, result["incomplete_details"])
+        self.client.responses.create.assert_called_once()
+
+
+class ExperimentTests(HarnessFixture):
+    def setUp(self):
+        super().setUp()
+        for field, content in (("blind_stimulus_path", "Frozen blind review packet\n"),
+                               ("informed_appendix_path", "Frozen informed appendix\n")):
+            path = self.root / self.config[field]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        self.response.output_text = "A usable reviewer observation."
+
+    def execute(self, dry_run=False, key_present=True):
+        self.console = io.StringIO()
+        results_root = self.root / self.config["results_root"]
+        before = set(results_root.glob("*"))
+        with (
+            patch.object(harness, "__file__", str(self.root / "tools/run_api_review.py")),
+            patch.object(harness, "git_sha", return_value="test-commit"),
+            patch.object(harness.importlib.metadata, "version", return_value="3.8.0"),
+            patch.dict("os.environ", {"OPENAI_API_KEY": self.secret} if key_present else {}, clear=True),
+            patch.dict("sys.modules", {"openai": self.fake_sdk}),
+            patch("socket.socket", side_effect=AssertionError("Network forbidden in unit tests")),
+            contextlib.redirect_stdout(self.console), contextlib.redirect_stderr(self.console),
+        ):
+            code = harness.run(self.config_path, dry_run, None)
+        self.assertFalse((self.root / harness.PREFLIGHT_RESULTS).exists())
+        self.assertNotIn(self.secret, self.console.getvalue())
+        new_dirs = set(results_root.glob("*")) - before
+        self.run_dir = next(iter(new_dirs)) if new_dirs else None
+        self.assertLessEqual(len(new_dirs), 1)
+        if self.run_dir:
+            for path in self.run_dir.glob("*.json"):
+                self.assertNotIn(self.secret, path.read_text(encoding="utf-8"))
+        return code
+
+    def records(self):
+        manifest = json.loads((self.run_dir / "manifest.json").read_text(encoding="utf-8"))
+        trials = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.run_dir.glob("*.json"))
+                  if p.name != "manifest.json"]
+        return manifest, trials
+
+    def test_ten_trials_use_shared_client_policy_and_only_scheduled_requests(self):
+        self.assertEqual(0, self.execute())
+        self.assertEqual(10, self.fake_sdk.OpenAI.call_count)
+        for call in self.fake_sdk.OpenAI.call_args_list:
+            self.assertEqual({"api_key": self.secret, "max_retries": 0, "timeout": 600.0}, call.kwargs)
+        self.assertEqual(10, self.client.responses.create.call_count)
+        self.client.models.retrieve.assert_not_called()
+        self.assertEqual({"responses"}, {call[0].split(".")[0] for call in self.client.method_calls})
+        manifest, trials = self.records()
+        self.assertEqual("completed", manifest["status"])
+        self.assertEqual(10, manifest["attempted_trials"])
+        self.assertEqual(10, manifest["valid_trials"])
+        self.assertEqual(10, len(trials))
+        self.assertEqual(10, len({r["client_request_id"] for r in trials}))
+        for item, record, call in zip(manifest["schedule"], trials, self.client.responses.create.call_args_list):
+            self.assertEqual(item["condition"], record["condition"])
+            self.assertEqual(item["trial"], record["trial"])
+            self.assertEqual("valid", record["trial_status"])
+            self.assertTrue(record["valid"])
+            self.assertEqual("completed", record["response_status"])
+            self.assertIsNone(record["incomplete_details"])
+            self.assertEqual(self.usage, record["usage"])
+            self.assertEqual("2026-09-05", record["pricing"]["source_date"])
+            self.assertEqual("returned-model-id", record["model_returned"])
+            self.assertEqual("req_fake", record["server_request_id"])
+            for key, value in harness.client_policy().items():
+                self.assertEqual(value, manifest[key])
+                self.assertEqual(value, record[key])
+            request = call.kwargs
+            self.assertEqual(self.config["model"], request["model"])
+            self.assertEqual({"effort": "high"}, request["reasoning"])
+            self.assertEqual(12000, request["max_output_tokens"])
+            self.assertEqual([], request["tools"])
+            self.assertIs(False, request["store"])
+            self.assertEqual("disabled", request["truncation"])
+            self.assertNotIn("previous_response_id", request)
+            self.assertNotIn("conversation", request)
+            self.assertNotIn("API_PREFLIGHT_OK", json.dumps(request))
+            self.assertEqual(item["condition"] == "informed", "Frozen informed appendix" in request["input"][1]["content"])
+
+    def test_raw_credential_exception_is_never_read_serialized_or_retried(self):
+        class CredentialError(Exception):
+            def __str__(self):
+                raise AssertionError("Raw exception text must never be inspected")
+
+            @property
+            def body(self):
+                raise AssertionError("Raw body must never be inspected")
+
+            @property
+            def headers(self):
+                raise AssertionError("Headers must never be inspected")
+
+        exc = CredentialError(f"Authorization: Bearer {self.secret}")
+        exc.status_code = 401
+        exc.request_id = "req_safe_123"
+        self.client.responses.create.side_effect = exc
+        self.assertEqual(4, self.execute())
+        self.client.responses.create.assert_called_once()
+        manifest, trials = self.records()
+        self.assertEqual(1, len(trials))
+        self.assertEqual("error", trials[0]["trial_status"])
+        self.assertFalse(trials[0]["valid"])
+        self.assertEqual("CredentialError", trials[0]["error_type"])
+        self.assertEqual(401, trials[0]["http_status"])
+        self.assertEqual("req_safe_123", trials[0]["server_request_id"])
+        self.assertEqual("stopped_on_failed_trial", manifest["status"])
+        self.assertEqual(0, manifest["valid_trials"])
+        self.assertNotIn("completed_at", manifest)
+        self.assertNotIn("Authorization", json.dumps(trials))
+
+    def test_budget_exhaustion_after_valid_trial_stops_without_replacement(self):
+        incomplete = SimpleNamespace(**vars(self.response))
+        incomplete.status = "incomplete"
+        incomplete.incomplete_details = SimpleNamespace(reason="max_output_tokens")
+        self.client.responses.create.side_effect = [self.response, incomplete]
+        self.assertEqual(4, self.execute())
+        self.assertEqual(2, self.client.responses.create.call_count)
+        manifest, trials = self.records()
+        self.assertEqual(10, manifest["scheduled_trials"])
+        self.assertEqual(2, manifest["attempted_trials"])
+        self.assertEqual(1, manifest["valid_trials"])
+        self.assertEqual(2, manifest["failed_execution_order"])
+        self.assertEqual("invalid", trials[1]["trial_status"])
+        self.assertEqual("output_budget_exhausted", trials[1]["failure_class"])
+        self.assertEqual({"reason": "max_output_tokens"}, trials[1]["incomplete_details"])
+        self.assertEqual(self.usage, trials[1]["usage"])
+
+    def test_invalid_response_fields_fail_even_when_sdk_returns_successfully(self):
+        cases = [
+            {"status": "failed"}, {"status": "in_progress"}, {"model": " "},
+            {"model": None}, {"output_text": "\n\t "}, {"output_text": None},
+            {"usage": None}, {"usage": {"input_tokens": -1, "output_tokens": 1, "total_tokens": 0}},
+            {"usage": {"input_tokens": True, "output_tokens": 1, "total_tokens": 2}},
+            {"usage": {"input_tokens": 1, "output_tokens": 1, "total_tokens": 2, "bad": object()}},
+            {"usage": {"input_tokens": 1, "output_tokens": 1, "total_tokens": 2, "bad": float("nan")}},
+            {"incomplete_details": {"reason": "content_filter"}},
+            {"output": [{"content": [{"type": "refusal"}]}]},
+        ]
+        for fields in cases:
+            with self.subTest(fields=list(fields)):
+                self.client.responses.create.reset_mock()
+                self.client.responses.create.return_value = SimpleNamespace(**(vars(self.response) | fields))
+                self.assertEqual(4, self.execute())
+                self.client.responses.create.assert_called_once()
+                manifest, trials = self.records()
+                self.assertEqual("invalid", trials[0]["trial_status"])
+                self.assertEqual("invalid_response", trials[0]["failure_class"])
+                self.assertEqual(0, manifest["valid_trials"])
+
+    def test_credential_echo_in_response_metadata_is_redacted(self):
+        self.response.output_text = "A review containing " + self.secret
+        self.response._request_id = "req_" + self.secret
+        self.usage["extra"] = (self.secret,)
+        self.assertEqual(0, self.execute())
+        _, trials = self.records()
+        self.assertIn("[REDACTED]", trials[0]["raw_output_text"])
+        self.assertIsNone(trials[0]["server_request_id"])
+        self.assertEqual(["[REDACTED]"], trials[0]["usage"]["extra"])
+
+    def test_unsafe_error_request_identifier_is_omitted(self):
+        exc = RuntimeError(self.secret)
+        exc.request_id = "req_" + self.secret
+        self.client.responses.create.side_effect = exc
+        self.assertEqual(4, self.execute())
+        _, trials = self.records()
+        self.assertIsNone(trials[0]["server_request_id"])
+
+    def test_dry_run_records_policy_without_key_or_client(self):
+        self.assertEqual(0, self.execute(dry_run=True, key_present=False))
+        self.fake_sdk.OpenAI.assert_not_called()
+        self.assertIsNone(self.run_dir)
+        plan = json.loads(self.console.getvalue())
+        self.assertEqual(0, plan["max_retries"])
+        self.assertEqual(600.0, plan["timeout_seconds"])
+
+    def test_missing_key_refuses_all_trial_requests(self):
+        self.assertEqual(2, self.execute(key_present=False))
+        self.fake_sdk.OpenAI.assert_not_called()
+        self.assertIsNone(self.run_dir)
 
 
 if __name__ == "__main__":

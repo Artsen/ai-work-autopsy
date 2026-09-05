@@ -16,7 +16,10 @@ py -B tools/run_api_review.py --preflight
 ```
 
 The live mode requires `OPENAI_API_KEY` in the local environment. It makes at most
-one Responses request with SDK retries disabled and a 60-second timeout. There is
+one Responses request with SDK retries disabled and an explicit 600-second SDK
+network timeout. Both execution paths use `create_client()` with the same settings
+and a fresh client per request. The longer timeout accommodates full reviewer
+outputs; it is a network timeout, not a total wall-clock deadline. There is
 no separate model-retrieval call: a successful Responses request tests access to
 the requested model and acceptance of the supplied parameters together.
 
@@ -24,11 +27,15 @@ It uses the configured model, reasoning effort, invariant developer message,
 `tools=[]`, `store=false`, and truncation setting. It supplies neither conversation
 state nor a previous response ID. Only the dedicated committed
 `../stimuli/preflight-v1.txt` user stimulus is read; the EXP-0002 blind and informed
-stimuli are not loaded. The token cap is 512, versus 12,000 for a reviewer trial.
+stimuli are not loaded. The token cap is 2,048, versus 12,000 for a reviewer trial.
 
 The cap includes reasoning tokens as well as visible output. An incomplete
 response, a missing/wrong sentinel, a missing model ID, or missing/unserializable
-usage fails the preflight. A failure never triggers an automatic rerun or the
+usage fails the preflight. A response with `status=incomplete` and
+`incomplete_details.reason=max_output_tokens` is classified separately as
+`output_budget_exhausted`, not evidence of API incompatibility. Other invalid
+responses are classified as `invalid_response`; a completed usable response with
+the wrong sentinel is `sentinel_mismatch`. A failure never triggers an automatic rerun or the
 ten-trial calibration. A timeout can leave remote completion unknown; inspect the
 record before deciding whether another paid request is warranted.
 
@@ -40,6 +47,12 @@ Raw exception messages and HTTP headers are omitted; any exact credential echoed
 in response metadata is redacted before serialization. Console output reports only
 the result status and relative artifact location. Tests use a placeholder credential
 and a fake client, with socket creation forbidden.
+
+The shared [trial-validity protocol](../trial-validity.md) applies to both paths;
+preflight additionally requires the exact sentinel. Request errors retain only an
+allowlisted exception class, integer HTTP status, safe request identifier, timing,
+and generic detail. No raw exception text, body, or headers are read by the error
+serializer. The experiment uses the same error and redaction helpers.
 
 A passing preflight establishes compatibility of this small request at that time.
 It does not validate the full experimental prompt, scientific results, provider
