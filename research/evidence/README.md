@@ -22,9 +22,23 @@ These are intentionally smaller than source records and narrower than manuscript
 | EVD-0010 | Long context can be used unevenly | Lost in the Middle | GROUND / context curation |
 | EVD-0011 | AI reproduced some benefits of a human teammate | Cybernetic Teammate | COLLABORATE |
 | EVD-0012 | Four task-dependent AI interaction modes | 2026 Work Trend Index | CHOOSE / taxonomy |
+| EVD-0013 | Successful-deployment sample is explicitly selection-biased | Enterprise AI Playbook | evidence quality |
+| EVD-0014 | Escalation oversight correlates with higher gains, but task selection confounds it | Enterprise AI Playbook | VERIFY / risk tiering |
+| EVD-0015 | Antagonistic/provocative AI is an active research direction | Tools for Thought | VERIFY / research gap |
+| EVD-0016 | Context + iteration + review are already mainstream prompting advice | Gemini Prompting Guide | differentiation |
+| EVD-0017 | Mainstream vendor guidance already says to establish measurable outcomes | AI Skills Playbook | measurement baseline |
+| EVD-0018 | Delegation, description, discernment, and diligence already exist as an AI-fluency framework | AI Fluency summary | differentiation |
 
-## What is not ingested yet
+## Current state
 
-The ChatGPT Project source library contains additional useful reports and guides that still need formal source/evidence records, including the Enterprise AI Playbook, Tools for Thought workshop paper, AI Fluency material, Google's Gemini Prompting Guide, and Google's AI Skills Playbook.
+The first pass deliberately mixes empirical findings, limitations, reviews, research agendas, and vendor-framework baselines—but their `type` fields keep those categories separate.
 
-Those are not being ignored. We are deliberately not pretending that "present in Project Sources" means "reviewed into the ledger."
+The next ingestion pass should add more granular evidence from the existing sources where it matters, especially:
+
+- the specific slowdown mechanisms in the METR developer study;
+- quantitative teamwork/time effects from *The Cybernetic Teammate*;
+- the Work Trend Index findings on quality control, critical thinking, documented workflows, and organizational learning;
+- the Enterprise AI Playbook's prior-failure, process-redesign, and agentic-workflow observations;
+- specific referenced empirical studies behind the *Tools for Thought* research agenda.
+
+The full AI Fluency framework remains a source gap: the current Project Source is only a one-slide summary, so we should not pretend we have reviewed the underlying framework evidence yet.
