@@ -31,3 +31,6 @@ jobs:
 
       - name: Check research ledger
         run: python tools/research_integrity.py
+
+      - name: Check claim ledger index
+        run: python tools/claim_index_check.py
