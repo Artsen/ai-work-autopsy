@@ -124,3 +124,13 @@ new process invocation / fresh request
 The runner should write an append-only result artifact containing configuration, hashes, usage, timing, and raw output.
 
 The secret itself must never be serialized.
+
+## Local validation and compatibility preflight
+
+The [run log](EXP-0008/run-log.md) records the successful Windows dry run, initial
+CI result, and correction of a Windows test path-comparison defect. These offline
+checks do not establish live model/API compatibility or experiment success.
+
+A separate [one-call preflight](EXP-0008/preflight/README.md) is implemented using a
+trivial committed stimulus. It has not been executed live and never counts as an
+EXP-0008 trial. DEC-0010 and this experiment remain proposed.
