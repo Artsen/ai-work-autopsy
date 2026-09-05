@@ -9,7 +9,7 @@ authors:
   - Anthropic
 published: "2025"
 type: framework
-status: partial
+status: reviewed
 
 provenance:
   canonical_url: ""
@@ -43,5 +43,6 @@ what_it_does_not_establish:
 
 used_in: []
 notes:
+  - "This is a reviewed partial artifact, not the full framework source."
   - "Research gap: obtain and review the full framework source before relying on it substantively."
 ```

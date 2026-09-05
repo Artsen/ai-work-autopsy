@@ -45,10 +45,10 @@ decision: >
   more EVD records; EVD records point back to exactly one source and locator.
 
 why:
-  - "The paper says something like this" is not good enough for a project whose whole gimmick is receipts.
-  - Small evidence units let future agents receive only the pieces relevant to the current job.
-  - The extra bookkeeping is itself a test of whether our proposed second-brain workflow is actually usable.
-  - It creates an explicit place to separate what was observed, what the authors concluded, and what we infer.
+  - '"The paper says something like this" is not good enough for a project whose whole gimmick is receipts.'
+  - "Small evidence units let future agents receive only the pieces relevant to the current job."
+  - "The extra bookkeeping is itself a test of whether our proposed second-brain workflow is actually usable."
+  - "It creates an explicit place to separate what was observed, what the authors concluded, and what we infer."
 
 rejected_because: []
 

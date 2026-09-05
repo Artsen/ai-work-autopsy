@@ -31,7 +31,7 @@ options_considered:
       - preserves the original goal of reducing human review burden
       - optimization-oriented
     problems:
-      - 'reliable' is underspecified
+      - "'reliable' is underspecified"
       - a cheap verifier can be reliably wrong when its oracle is incomplete
       - encourages premature cost optimization before validity is established
   - option: "Use the most objective valid layer available, then add complementary checks and escalate by residual risk"
