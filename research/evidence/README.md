@@ -28,17 +28,28 @@ These are intentionally smaller than source records and narrower than manuscript
 | EVD-0016 | Context + iteration + review are already mainstream prompting advice | Gemini Prompting Guide | differentiation |
 | EVD-0017 | Mainstream vendor guidance already says to establish measurable outcomes | AI Skills Playbook | measurement baseline |
 | EVD-0018 | Delegation, description, discernment, and diligence already exist as an AI-fluency framework | AI Fluency summary | differentiation |
+| EVD-0019 | Deterministic tests can certify bad patches when the oracle is incomplete | UTBoost | VERIFY / oracle validity |
+| EVD-0020 | Selective automation nearly captured the best collaboration policy | Designing Human-AI Collaboration | CHOOSE / allocation |
+| EVD-0021 | AI predictions did not improve average radiologist performance | Radiology experiment | CHOOSE / COLLABORATE |
+| EVD-0022 | Multi-agent debate often fails to beat strong simple baselines | Stop Overvaluing MAD | VERIFY / agents |
+| EVD-0023 | Long delegated editing can silently corrupt the working artifact | DELEGATE-52 | CHOOSE / VERIFY / COMPOUND |
+| EVD-0024 | Plausible distractors can sharply degrade modern reasoning models | NoisyBench | GROUND |
+| EVD-0025 | Agentic workflows can amplify noisy-context errors | NoisyBench | GROUND / VERIFY / agents |
+| EVD-0026 | Updated evidence can be retrieved while stale state still controls behavior | STALE | COMPOUND / memory |
 
 ## Current state
 
-The first pass deliberately mixes empirical findings, limitations, reviews, research agendas, and vendor-framework baselines—but their `type` fields keep those categories separate.
+DR-0001 has begun producing genuinely framework-changing evidence rather than just a longer bibliography.
 
-The next ingestion pass should add more granular evidence from the existing sources where it matters, especially:
+The first post-DR ingestion batch now gives us source-bounded support for four corrections:
 
-- the specific slowdown mechanisms in the METR developer study;
-- quantitative teamwork/time effects from *The Cybernetic Teammate*;
-- the Work Trend Index findings on quality control, critical thinking, documented workflows, and organizational learning;
-- the Enterprise AI Playbook's prior-failure, process-redesign, and agentic-workflow observations;
-- specific referenced empirical studies behind the *Tools for Thought* research agenda.
+- **VERIFY:** objective checks are only as trustworthy as the oracle/specification they actually cover (`EVD-0019`).
+- **CHOOSE/COLLABORATE:** human+AI interaction is one allocation strategy, not an automatic optimum (`EVD-0020`, `EVD-0021`).
+- **GROUND:** modern reasoning/agent systems can be actively misled by plausible context noise (`EVD-0024`, `EVD-0025`).
+- **COMPOUND:** long-running work needs artifact integrity and memory invalidation, not merely accumulated history (`EVD-0023`, `EVD-0026`).
+
+Important: these do not yet justify universal manuscript rules. The next batch should ingest the verification mechanics around self-bias, critique/correction, debate, selective escalation, cross-model auditing, and LLM judge instability before DEC-0003 or DEC-0004 is accepted.
+
+The older-source backlog still includes useful granular extraction from METR, *The Cybernetic Teammate*, Work Trend Index, Enterprise AI Playbook, and the empirical references behind *Tools for Thought*.
 
 The full AI Fluency framework remains a source gap: the current Project Source is only a one-slide summary, so we should not pretend we have reviewed the underlying framework evidence yet.
