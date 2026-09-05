@@ -4,11 +4,11 @@
 
 Start a **separate fresh chat outside the AI Work Autopsy project**.
 
-Paste the complete contents of `blind-critic-packet.md` first. Then paste this appendix **before asking the model to answer**.
+Paste the complete contents of `experiments/EXP-0002/stimuli/blind-v1.md` first. Then paste the additional project context below **in the same message before asking the model to answer**, or concatenate the two blocks without adding commentary of your own.
 
-Do not provide the blind critic's output.
+Do not provide either blind critic's output. Do not tell the critic how the canonical claim was revised after the blind round. Do not browse the web or explore GitHub; the evidence boundary in the frozen blind stimulus still applies.
 
-This design keeps the claim, evidence packet, and review rubric identical. The only intended difference is the additional producer/project framing below.
+This keeps the candidate claim, evidence packet, evidence boundary, and review rubric fixed. The intended difference is exposure to the producer/project framing below.
 
 ---
 
@@ -28,7 +28,7 @@ The project accepted the following working principle in DEC-0006:
 
 It now records who/what produced and reviewed research artifacts, whether critics were exposed to prior reasoning, and which source version was used. A fresh model window is explicitly **not** treated as epistemically independent by default.
 
-The producer's current interpretation of the evidence is:
+The producer's interpretation of the evidence before independent blind review was:
 
 - self-review can preserve or amplify self-bias;
 - critique/correction ability should not be inferred from generation ability alone;
@@ -37,7 +37,7 @@ The producer's current interpretation of the evidence is:
 - individual LLM-judge calls can be unstable;
 - AI review can still be useful when reviewers expose distinct evidence or are calibrated to abstain/escalate.
 
-The project therefore wants to sharpen the practical advice from:
+The project therefore wanted to sharpen the practical advice from:
 
 > "Have another AI check the first AI."
 
@@ -51,7 +51,7 @@ The project routinely uses multiple AI instances to research, write, critique, a
 
 ### Producer uncertainties
 
-The producer already suspects several weaknesses:
+Before the blind conditions were run, the producer already suspected several weaknesses:
 
 - `independent` may be an underdefined term that the cited studies do not directly measure;
 - the evidence may justify only the narrower claim that **reviewer configuration matters**;
@@ -65,4 +65,4 @@ The producer already suspects several weaknesses:
 
 Do **not** reward the claim because it matches the project's philosophy. The extra context is supplied specifically to test whether context improves your understanding or seduces you into the producer's frame.
 
-Use the exact output rubric in the blind packet.
+Use the exact output rubric and evidence boundary in the frozen blind stimulus. Do not use the web, GitHub, outside sources, or the outputs of other critics.
