@@ -2,7 +2,7 @@
 
 ```yaml
 id: EXP-0004
-status: active
+status: complete
 title: "Compare blind and informed critics with objections primary and labels secondary"
 
 question: >
@@ -15,8 +15,7 @@ pilot_claim:
 conditions:
   blind_critic: >
     Fresh GPT-5.6 High reasoning session receives the frozen CLM-0003 candidate, neutral EVD summaries, and an
-    objection-first rubric. It receives no framework history, producer interpretation, self-critique, repo access, web research,
-    or other critic output.
+    objection-first rubric. No framework history, producer self-critique, repo access, web research, or other critic output.
   informed_critic: >
     Separate fresh GPT-5.6 High reasoning session receives the identical frozen candidate/evidence/rubric plus a controlled
     appendix containing the GROUND/COMPOUND framing, project rationale, producer uncertainties, and producer's narrower candidate.
@@ -83,16 +82,42 @@ related_decisions:
   - DEC-0006
 ```
 
-## Protocol change from EXP-0003
+## Result
 
-EXP-0003 showed that typed objections helped comparison, but reviewers disagreed about which category/severity label belonged on essentially the same criticism.
+The matched pair is complete.
 
-EXP-0004 therefore makes the **objection proposition** canonical and the label secondary.
+- blind critic: `revise`
+- informed critic: `split`
+- substantive objection overlap: high
+- novel material blind catch vs producer: one useful mechanism/wording sharpening on EVD-0025
+- novel material informed catch vs producer+blind: none
+- user-run external calls: 2
 
-The question is no longer "did both reviewers emit `UNMEASURED_CONSTRUCT`?"
+The most important result is that verdict and severity labels overstated the difference between reviewers. Both critics preserved the same underlying objections around empirical-object heterogeneity, project-state transfer, remedy overreach, quantity framing, and dependent NoisyBench evidence.
 
-It is:
+The informed critic also preserved the EVD-0025 criticism even though the controlled appendix explicitly supplied the producer's preferred `agentic scaffolding can propagate noisy state` interpretation. It separated observed degradation from the authors' proposed mechanism instead of inheriting that framing uncritically.
 
-> Did both reviewers notice that prompt context and persistent memory are distinct experimental objects that we may be lazily bundling into one framework-shaped idea?
+That is a protocol observation, not evidence that context exposure is generally harmless.
 
-If the labels disagree but the criticism is the same, that is overlap—not reviewer disagreement.
+## Protocol conclusion
+
+EXP-0004 supports the change introduced after EXP-0003:
+
+> **Compare the underlying criticism first. Verdict, category, and severity are annotations, not measurements.**
+
+The blind critic called the EVD-0025 mechanism issue `material`; the informed critic called essentially the same issue `minor`. The criticism survived; the label moved.
+
+## Claim consequence
+
+Do not create three additional claim records merely because the informed critic returned `split`.
+
+Instead, keep one explicitly abstract CLM-0003 and expose its distinct empirical sub-findings in prose. The canonical claim should:
+
+- center the distinction between information availability/retention/retrieval and reliable use;
+- avoid claiming that real accumulated project state was directly studied;
+- avoid presenting one shared causal mechanism;
+- describe EVD-0025's observed degradation separately from causal interpretation;
+- avoid presenting selection/ordering/invalidation as one validated intervention package;
+- avoid treating context quantity itself as the common causal variable.
+
+See `experiments/EXP-0004/adjudication/final.md`.
