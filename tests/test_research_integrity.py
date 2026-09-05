@@ -156,8 +156,8 @@ field_evidence: []
             write_evidence_index(root, ["EVD-0001"])
 
             _, issues = run_check(root)
-            orphan_paths = {i.path for i in issues if i.code == "ORPHAN_EVIDENCE"}
-            self.assertNotIn("research/evidence/EVD-0001-test.md", orphan_paths)
+            orphan_paths = {Path(i.path) for i in issues if i.code == "ORPHAN_EVIDENCE"}
+            self.assertNotIn(Path("research/evidence/EVD-0001-test.md"), orphan_paths)
 
     def test_unreferenced_evidence_remains_orphan_even_with_empty_legacy_backlink(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -189,8 +189,8 @@ related_claims: []
             write_evidence_index(root, ["EVD-0001"])
 
             _, issues = run_check(root)
-            orphan_paths = {i.path for i in issues if i.code == "ORPHAN_EVIDENCE"}
-            self.assertIn("research/evidence/EVD-0001-test.md", orphan_paths)
+            orphan_paths = {Path(i.path) for i in issues if i.code == "ORPHAN_EVIDENCE"}
+            self.assertIn(Path("research/evidence/EVD-0001-test.md"), orphan_paths)
 
     def test_field_evidence_is_validated_and_counts_as_backreference(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -235,8 +235,8 @@ field_evidence:
             write_evidence_index(root, ["EVD-0001"])
 
             _, issues = run_check(root)
-            orphan_paths = {i.path for i in issues if i.code == "ORPHAN_EVIDENCE"}
-            self.assertNotIn("research/evidence/EVD-0001-test.md", orphan_paths)
+            orphan_paths = {Path(i.path) for i in issues if i.code == "ORPHAN_EVIDENCE"}
+            self.assertNotIn(Path("research/evidence/EVD-0001-test.md"), orphan_paths)
             broken_refs = [i for i in issues if i.code == "BROKEN_EVIDENCE_REFERENCE"]
             self.assertEqual([], broken_refs)
 
