@@ -11,6 +11,7 @@ blind_result_visible: false
 external_research_allowed: false
 reported_verdict: revise
 captured_at: "2026-09-05"
+status: frozen
 ```
 
 ## Raw first response
