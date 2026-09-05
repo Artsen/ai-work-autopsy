@@ -113,6 +113,133 @@ related_claims: []
             codes = {(i.severity, i.code) for i in issues}
             self.assertIn(("ERROR", "INDEX_OUT_OF_SYNC"), codes)
 
+    def test_claim_reference_prevents_orphan_without_manual_backlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_record(
+                root,
+                "research/sources/example-source.md",
+                """
+id: example-source
+title: Example
+status: reviewed
+provenance:
+  canonical_url: https://example.com
+  retrieved_at: 2026-09-05
+""",
+            )
+            write_record(
+                root,
+                "research/evidence/EVD-0001-test.md",
+                """
+id: EVD-0001
+source_id: example-source
+status: reviewed
+title: Test evidence
+source_statement: Something happened.
+related_claims: []
+""",
+            )
+            write_record(
+                root,
+                "research/claims/CLM-0001-test.md",
+                """
+id: CLM-0001
+claim: The evidence supports a claim.
+status: proposed
+supporting_evidence:
+  - EVD-0001
+counterevidence: []
+field_evidence: []
+""",
+            )
+            write_evidence_index(root, ["EVD-0001"])
+
+            _, issues = run_check(root)
+            orphan_paths = {i.path for i in issues if i.code == "ORPHAN_EVIDENCE"}
+            self.assertNotIn("research/evidence/EVD-0001-test.md", orphan_paths)
+
+    def test_unreferenced_evidence_remains_orphan_even_with_empty_legacy_backlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_record(
+                root,
+                "research/sources/example-source.md",
+                """
+id: example-source
+title: Example
+status: reviewed
+provenance:
+  canonical_url: https://example.com
+  retrieved_at: 2026-09-05
+""",
+            )
+            write_record(
+                root,
+                "research/evidence/EVD-0001-test.md",
+                """
+id: EVD-0001
+source_id: example-source
+status: reviewed
+title: Test evidence
+source_statement: Something happened.
+related_claims: []
+""",
+            )
+            write_evidence_index(root, ["EVD-0001"])
+
+            _, issues = run_check(root)
+            orphan_paths = {i.path for i in issues if i.code == "ORPHAN_EVIDENCE"}
+            self.assertIn("research/evidence/EVD-0001-test.md", orphan_paths)
+
+    def test_field_evidence_is_validated_and_counts_as_backreference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_record(
+                root,
+                "research/sources/example-source.md",
+                """
+id: example-source
+title: Example
+status: reviewed
+provenance:
+  canonical_url: https://example.com
+  retrieved_at: 2026-09-05
+""",
+            )
+            write_record(
+                root,
+                "research/evidence/EVD-0001-test.md",
+                """
+id: EVD-0001
+source_id: example-source
+status: reviewed
+title: Field evidence
+source_statement: Something happened.
+related_claims: []
+""",
+            )
+            write_record(
+                root,
+                "research/claims/CLM-0001-test.md",
+                """
+id: CLM-0001
+claim: Field observations inform the claim.
+status: proposed
+supporting_evidence: []
+counterevidence: []
+field_evidence:
+  - EVD-0001
+""",
+            )
+            write_evidence_index(root, ["EVD-0001"])
+
+            _, issues = run_check(root)
+            orphan_paths = {i.path for i in issues if i.code == "ORPHAN_EVIDENCE"}
+            self.assertNotIn("research/evidence/EVD-0001-test.md", orphan_paths)
+            broken_refs = [i for i in issues if i.code == "BROKEN_EVIDENCE_REFERENCE"]
+            self.assertEqual([], broken_refs)
+
     def test_valid_minimal_ledger_has_no_errors(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
