@@ -18,15 +18,34 @@ Prompting is an interface skill. AI fluency is a workflow skill.
 
 The useful unit of analysis is not the prompt. It is the human-AI system around the task: how work is selected, grounded, constrained, delegated, challenged, verified, measured, remembered, and improved.
 
-## Current working model
+## Current organizing status
+
+The project's original research scaffold was:
 
 **Choose -> Ground -> Collaborate -> Verify -> Compound**
 
-The five verbs are a working map, **not a mandatory sequential maturity ladder**.
+After the first five supported claim syntheses, Framework Autopsy V1 applied the project's explicit kill criteria and compared a producer synthesis against a blind external critique.
 
-`CHOOSE` includes choosing the human/AI allocation itself: human-only, AI-only, asking, exploration, collaboration, delegation, routing, or escalation. `COLLABORATE` remains an important mode when the task benefits from sustained complementary interaction, but current evidence does not support treating more human-AI interaction as inherently more advanced or more effective. See `DEC-0004`.
+`DEC-0009` retires that five-verb chain as the project's **current organizing model**.
 
-This framework remains provisional. It exists to be attacked, tested, split, renamed, or killed if the evidence does not support it.
+The underlying concerns did not all fail. Their boundaries changed enough that the original ontology no longer earned five peer boxes or arrow notation:
+
+- collaboration is one possible allocation mode rather than a mandatory/top-level stage;
+- allocation is a revisable hypothesis rather than a one-time correct choice;
+- prompt context, intermediate state, and persistent memory cross the old GROUND/COMPOUND boundary;
+- verifier adequacy is a cross-cutting evaluation problem rather than a late pipeline stage;
+- deployment measurement/revision emerged as a feedback function the old framework handled poorly.
+
+Current provisional control problems are:
+
+- allocation/configuration;
+- information/context/state conditioning;
+- artifact evaluation/assurance;
+- deployment measurement/feedback.
+
+These are **not yet a settled replacement framework**. The project is intentionally leaving the final three-vs-four concern ontology open until framework-blind evidence clustering and upstream evidence-selection stress testing are completed.
+
+The old five verbs remain in project history because they were useful research bait. The project does not get to preserve the diagram merely because it generated productive questions.
 
 ## First-class deliverables
 
@@ -42,6 +61,8 @@ The finished report is not the only artifact that matters.
 This repository should eventually let a reader inspect how ideas were formed, challenged, revised, sourced, tested, rejected, and rewritten. Commits, decision records, experiments, review notes, and selected transcripts are evidence.
 
 If the report argues that AI-assisted work should be grounded, inspectable, adversarial, iterative, and verifiable, this repository should demonstrate those principles rather than merely describe them.
+
+The repo should also preserve where its own proposed methodology failed, was narrowed, or was killed. A framework component losing top-level status is a result, not an embarrassment to hide.
 
 ## Publication assumption
 
@@ -68,6 +89,8 @@ Important claims should record:
 - scope and limitations;
 - what the evidence does **not** establish;
 - where the claim appears in the manuscript.
+
+`Supported` should be read as supported at the claim's current wording and scope by the currently reviewed corpus—not as a synonym for universally established fact.
 
 ## Editorial standard
 

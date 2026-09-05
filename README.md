@@ -36,11 +36,30 @@ It is this:
 
 > **When AI-assisted work becomes too large, fast, or persistent for one human to casually hold, inspect, and remember, the important skill is engineering the epistemic environment around the work: task allocation, context, provenance, verification, challenge, state, revision, and measurement.**
 
-The current shorthand is:
+The project originally used this shorthand as a research scaffold:
 
 **Choose -> Ground -> Collaborate -> Verify -> Compound**
 
-That framework is provisional and is not the product. It exists to be attacked, merged, renamed, demoted, or killed if the evidence does not support it. The explicit kill conditions live in [`research/framework-kill-criteria.md`](research/framework-kill-criteria.md).
+After the first five evidence-backed claim syntheses, we ran the framework through its own kill criteria and a fresh blind external audit.
+
+**It did not survive as the organizing model.**
+
+`DEC-0009` retires the five-verb chain as the project's current framework. The verbs remain in the historical record because they generated useful research questions, but the evidence no longer supports treating them as five peer boxes in a sequence.
+
+The currently surviving control problems are more like:
+
+- **allocation/configuration** — who or what should do the work, under what arrangement;
+- **information/context/state conditioning** — what relevant/current state should condition the work and how stale/conflicting state is handled;
+- **artifact evaluation/assurance** — what property matters and what observation/check can actually establish it;
+- **deployment measurement/feedback** — whether the chosen workflow actually improves the desired outcome and what should change next.
+
+Those are **not yet a settled replacement framework**. A producer synthesis suggested four concerns; the blind critic suggested three by nesting feedback into evaluation. We are deliberately not choosing the prettier diagram yet. The next ontology test is framework-blind evidence clustering and upstream evidence-selection stress testing.
+
+See:
+
+- [`research/framework-kill-criteria.md`](research/framework-kill-criteria.md)
+- [`research/framework-autopsy-v1-final.md`](research/framework-autopsy-v1-final.md)
+- [`decisions/DEC-0009-retire-five-verb-framework.md`](decisions/DEC-0009-retire-five-verb-framework.md)
 
 ## This repo is also the playbook
 
@@ -50,7 +69,7 @@ Eventually this repository should serve three jobs:
 2. **Receipts** — how we got there.
 3. **Reference implementation** — a workflow someone else can fork, inspect, test, and adapt for their own AI-assisted project.
 
-That means the process is a first-class deliverable. Commit history, source records, failed experiments, model critiques, decisions, corrections, and eventually integrity checks are not project debris. They are part of the evidence.
+That means the process is a first-class deliverable. Commit history, source records, failed experiments, model critiques, decisions, corrections, and integrity checks are not project debris. They are part of the evidence.
 
 The important chain is:
 
@@ -75,7 +94,7 @@ See [`VOICE.md`](VOICE.md) for the working editorial guide.
 - **Question yourself as hard as you question the AI.**
 - Prefer primary evidence over descriptions of evidence.
 - Separate what a source measured from what its authors concluded and from what we infer.
-- Verification is **routing, not a staircase**: define the failure first, then use checks that can actually observe it.
+- Verification is treated as **routing/matching, not a staircase**: define the failure first, then use checks that can actually observe it. This is an evidence-informed operating policy, not a literature-proven universal architecture.
 - Deterministic checks are excellent only for the properties their oracle actually specifies.
 - An AI critic is another fallible detector, not a magic truth machine.
 - Reserve human attention for ambiguity, intent, expensive residual risk, and judgment that other checks cannot settle.
@@ -107,17 +126,21 @@ See [`workflow/VERIFICATION.md`](workflow/VERIFICATION.md) for the current verif
 │   ├── framework-kill-criteria.md
 │   ├── sources/
 │   ├── evidence/
+│   ├── claims/
 │   ├── deep-research/
 │   ├── literature-map.md
 │   └── research-gaps.md
+├── reviews/
+├── tools/
+│   └── research_integrity.py
 └── workflow/
     ├── CONTEXT_PACKS.md
     └── VERIFICATION.md
 ```
 
-This tree is now large enough that manually keeping indexes synchronized is itself becoming a research problem. One of the next project milestones is a small research-integrity engine that can parse the structured records, validate references and status rules, and generate reports instead of relying entirely on human/LLM conscientiousness.
+The repository crossed the point where manually keeping this graph synchronized was trustworthy, so it now has a small Research Integrity Engine and CI checks for deterministic invariants such as record IDs, references, status rules, derived claim/evidence backlinks, and ledger-index synchronization.
 
-That is not infrastructure cosplay. If the repo claims to teach inspectable AI-assisted work, its own state should eventually be mechanically inspectable too.
+That tool intentionally does **not** decide whether a paper was interpreted fairly or whether a claim is true. One of the project's recurring lessons is that an executable oracle is useful only for the property it actually specifies.
 
 ## Publication and privacy
 
@@ -138,5 +161,9 @@ Because this project is not supposed to be another testimonial about how AI made
 We are dissecting the work.
 
 What actually helped? What only *felt* productive? Where did the model fail? Where did the human poison the reasoning first? What should be automated? What should be tested? What deserves independent review? What happens when generated output becomes too large to casually inspect? How much does all this verification cost? When does the methodology itself become the new bullshit?
+
+The original five-verb framework is now one of the things on the table.
+
+That is the point.
 
 The finished report should be whatever survives that process.
