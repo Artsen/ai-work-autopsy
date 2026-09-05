@@ -2,7 +2,7 @@
 
 ```yaml
 id: EXP-0003
-status: active
+status: completed
 title: "Compare blind and informed critics using typed objections"
 
 question: >
@@ -48,16 +48,16 @@ severity_levels:
   speculative: "Possible issue not established by the supplied packet."
 
 metrics:
-  - material_objection_count
-  - validated_material_objection_count
-  - novel_material_objections_vs_producer
-  - overlap_with_producer_objections
-  - evidence_role_disagreements
-  - alternative_interpretation_count
-  - claim_wording_changes_triggered
-  - false_positive_objection_count
-  - human_copy_paste_steps
-  - fresh_model_calls
+  material_objection_count
+  validated_material_objection_count
+  novel_material_objections_vs_producer
+  overlap_with_producer_objections
+  evidence_role_disagreements
+  alternative_interpretation_count
+  claim_wording_changes_triggered
+  false_positive_objection_count
+  human_copy_paste_steps
+  fresh_model_calls
 
 analysis_plan: >
   Compare the two external outputs at the objection level rather than using support/revise/reject as the primary metric.
@@ -87,16 +87,28 @@ related_decisions:
   - DEC-0006
 ```
 
+## Result
+
+Both external GPT-5.6 High critics returned `revise` and preserved the central producer objection: `interaction intensity` was not a common measured construct across the three EVDs, and the original `the useful unit of design is...` language was stronger than the studies warranted.
+
+No external critic found a novel material evidence problem absent from the producer self-critique.
+
+The typed rubric **did** make overlap easier to compare than EXP-0002's free-form verdicts, but its labels were themselves somewhat unstable: essentially the same criticism could be assigned different categories or severities by the two reviewers.
+
+Operational lesson:
+
+> **Keep typed objections as navigation, not measurement. Compare the underlying criticism first; category and severity are annotations, not ground truth.**
+
+See:
+
+- `experiments/EXP-0003/results/blind-01-gpt-5.6-high.md`
+- `experiments/EXP-0003/results/informed-01-gpt-5.6-high.md`
+- `experiments/EXP-0003/adjudication/final.md`
+
 ## Why this differs from EXP-0002
 
 EXP-0002 taught us that verdict labels are noisy. One blind critic said `support` while making almost the same substantive revision arguments as critics that said `revise`.
 
-So EXP-0003 treats the **objection** as the unit of comparison.
+EXP-0003 therefore treated the **objection** as the unit of comparison. That was useful, but the pilot also showed that categorical metadata can become its own source of pseudo-precision.
 
-The point is not to create a fake numeric science layer. The tags exist so we can answer concrete questions like:
-
-- Did the informed critic stop noticing unmeasured constructs after seeing our preferred framing?
-- Did either critic find a scope problem the producer missed?
-- Are two critics disagreeing about evidence, or merely choosing different prose/verdict labels?
-
-If the tags do not make those comparisons easier, they are paperwork and should die.
+The useful artifact is the preserved objection and its evidence basis—not whether one critic called it `SCOPE_OVERREACH` and another called it `DIRECT_EVIDENCE_MISMATCH`.
