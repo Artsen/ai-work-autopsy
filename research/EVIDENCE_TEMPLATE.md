@@ -14,6 +14,8 @@ locator:
   section: ""
   figure_or_table: ""
 
+source_fingerprint: ""
+
 source_statement: >
   A tight paraphrase of what the source reports. Keep this inside the source's actual scope.
 
@@ -36,6 +38,23 @@ caveats: []
 
 does_not_show: []
 
+extraction:
+  actor: human | model | mixed | unknown
+  model: ""
+  run_id: ""
+  source_fingerprint: ""
+  extracted_at: ""
+
+reviews:
+  - actor: human | model | mixed | unknown
+    model: ""
+    run_id: ""
+    blind_to_prior_reasoning: true | false | unknown
+    source_fingerprint: ""
+    criteria: ""
+    result: pass | revise | dispute | unknown
+    reviewed_at: ""
+
 related_claims: []
 tags: []
 ```
@@ -54,3 +73,9 @@ Keep these layers separate:
 Do not make an EVD record broader than its source. Do not silently convert correlation into causation, self-report into objective behavior, one occupation into all knowledge work, or one model generation into AI forever.
 
 If a claim needs multiple evidence records to be defensible, good. That is the point.
+
+## Review provenance
+
+Artifact count is not evidence independence.
+
+When known, record who/what extracted the EVD, the source version/fingerprint used, and how later review was configured. A fresh model window is not automatically an independent reviewer. If historical provenance is unknown, write `unknown`; do not invent precision because the schema looks lonely.
