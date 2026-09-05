@@ -12,23 +12,26 @@ cost_observations:
   primary_source_review_time: "already incurred before this run; do not double-count"
   source_record_time: "already incurred before this run; do not double-count"
   evidence_extraction_time: "already incurred before this run; do not double-count"
-  claim_synthesis_time: pending
+  claim_synthesis_time: "in progress; exact focused minutes unavailable"
   independent_review_time: pending
   maintenance_synchronization_time: pending
   human_copy_paste_steps: 0
-  fresh_model_calls_requested_from_user: 0
+  fresh_model_calls_requested_from_user: 1
   model_calls_or_token_cost: "not available from product instrumentation"
 
 outcome_observations:
   unsupported_claims_caught: 0
-  materially_overstated_claims_caught: 0
+  materially_overstated_claims_caught: 1
   omitted_counterevidence_caught: 0
   stale_state_incidents: 0
-  serious_errors_prevented: []
+  serious_errors_prevented:
+    - "Producer self-critique flagged `interaction intensity` as an unmeasured cross-study construct before external review."
 
 notes:
   - "Prospective log started before CLM-0002 synthesis, unlike CLM-0001 where timing was reconstructed too late."
   - "Wall-clock time will be approximate because repository/tool execution and user pauses are mixed into the same conversation. Do not pretend that elapsed chat time equals focused labor time."
+  - "EXP-0003 deliberately requests one matched GPT-5.6 High blind/informed pair by default instead of duplicating the anonymous/free pair from CLM-0001."
+  - "The first external blind review has now been requested; increment human_copy_paste_steps only after the user actually performs it."
 ```
 
 ## Rude questions for this run
