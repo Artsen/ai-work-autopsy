@@ -2,7 +2,7 @@
 
 ```yaml
 id: EXP-0005
-status: active
+status: complete
 title: "Test whether verifier limitations warrant a routing architecture"
 
 question: >
@@ -17,49 +17,38 @@ conditions:
     REV-0006 is the correlated baseline from the producing project conversation. It can see DEC-0003 and the project's
     existing verification philosophy and is explicitly not independent.
   blind_critic: >
-    One fresh GPT-5.6 High reasoning session receives only the frozen CLM-0004 candidate, neutral summaries of
-    EVD-0019 and EVD-0030 through EVD-0033, and an objection-first rubric. It receives no project framework, DEC-0003,
+    One fresh GPT-5.6 High reasoning session received only the frozen CLM-0004 candidate, neutral summaries of
+    EVD-0019 and EVD-0030 through EVD-0033, and an objection-first rubric. It received no project framework, DEC-0003,
     workflow/VERIFICATION.md, producer self-critique, repo access, or web research.
 
 controls:
-  - "Freeze candidate wording and evidence packet before the external review."
-  - "Run the critic in a separate temporary chat outside the project."
-  - "Use GPT-5.6 High reasoning when available."
-  - "Do not browse the web, search GitHub, retrieve papers, or supplement from memory."
-  - "Do not tell the critic that the project already accepted a verification-routing decision."
-  - "Compare underlying criticism propositions, not merely verdict/category labels."
+  - "Frozen candidate wording and evidence packet before the external review."
+  - "Critic run in a separate temporary chat outside the project."
+  - "GPT-5.6 High reasoning used as reported by the user."
+  - "No web, GitHub, paper retrieval, or outside evidence permitted."
+  - "Critic was not told that the project had already accepted a verification-routing decision."
+  - "Underlying criticism propositions compared before verdict/category labels."
 
 metrics:
-  - substantive_objection_count
-  - validated_material_objection_count
-  - novel_material_objections_vs_producer
-  - evidence_role_disagreements
-  - architecture_overreach_objections
-  - claim_wording_changes_triggered
-  - false_positive_objection_count
-  - human_copy_paste_steps
-  - fresh_model_calls
+  substantive_objection_count: 5
+  validated_material_objection_count: 3
+  novel_material_objections_vs_producer: 0
+  novel_minor_wording_sharpenings: 1
+  false_positive_objection_count: 0
+  human_copy_paste_steps: 1
+  fresh_model_calls: 1
 
-analysis_plan: >
-  Adjudicate the blind critic against the frozen packet and source/EVD records. Distinguish three layers: direct empirical
-  findings, cross-study synthesis, and practitioner architecture. A criticism is novel only if its substantive proposition
-  was absent from REV-0006; a different label for the same point does not count. Do not infer that the routing architecture
-  is validated merely because fixed universal ladders look naive.
+analysis_result: >
+  Producer and blind critic converged on the same material distinction: the packet directly establishes verifier-specific
+  limits and some local routing mechanisms more strongly than it validates the project's full cross-domain routing
+  architecture. The blind critic sharpened the universal-hierarchy wording and added one minor lexical correction to
+  EVD-0019 (`pass erroneous patches` is more exact than `certify bad outputs`).
 
-burden_control: >
-  Use one blind external critic only. Do not add an informed duplicate unless the blind result creates a concrete unresolved
-  ambiguity. EXP-0004 showed that paired informed review added experimental context-contamination information but no second
-  material evidentiary defect for CLM-0003.
-
-success_conditions:
-  - "The review separates verifier-specific evidence from the project's broader routing architecture."
-  - "The critic can attack a conclusion the project already adopted without being told that it is institutionally preferred."
-  - "Any additional external-review burden is recorded prospectively in EXP-0001."
-
-kill_or_redesign_conditions:
-  - "The external critic adds no material information across repeated claims and confirmation value no longer justifies a ritual external call."
-  - "The claim survives only by retreating to a tautology such as different checks check different things."
-  - "The review cannot distinguish evidence-backed verifier selection from generic risk-management common sense."
+outcome: >
+  CLM-0004 was narrowed and promoted to supported at medium confidence. DEC-0003 remains accepted as the project's
+  operating decision, but its record now explicitly distinguishes an evidence-informed architecture from a universal
+  empirical claim that routing dominates every possible fixed hierarchy. workflow/VERIFICATION.md now carries the same
+  architecture/evidence boundary.
 
 related_claims:
   - CLM-0004
@@ -68,14 +57,33 @@ related_decisions:
   - DEC-0006
 ```
 
-## Why this case matters
+## Result
 
-This is a harder confirmation-bias test than the previous claims because the project has **already changed its workflow** around the idea being audited.
+The experiment succeeded at its main purpose: it prevented an accepted project decision from being laundered back into the claim ledger as though the motivating studies uniquely proved the architecture.
 
-A favorable review therefore carries unusually little weight by itself. The critic needs to tell us exactly which pieces are directly evidenced and which are architectural synthesis.
+The final evidence-backed principle is narrower than the original slogan:
 
-The dangerous move is:
+> **Verifier type is not verifier validity. Ask what this check actually establishes.**
 
-> several verifier types have known limitations -> therefore our preferred routing architecture is empirically validated
+The project still chooses routing as its operating architecture, but complementary checks, escalation destinations, residual-risk thresholds, and cost-of-escape decisions are identified as practitioner engineering rather than direct experimental findings.
 
-That inference is precisely what EXP-0005 exists to attack.
+## External-review burden result
+
+The one-blind-review policy worked as intended.
+
+- one user copy/paste;
+- one fresh external call;
+- zero novel material defects versus the producer baseline;
+- one useful minor wording correction;
+- strong independent confirmation of the architecture-overreach problem.
+
+No informed duplicate was needed.
+
+This does **not** prove future blind reviews will always be worth their cost. It is another field case for EXP-0001's larger overhead question.
+
+## Files
+
+- frozen stimulus: `experiments/EXP-0005/stimuli/blind-v1.md`
+- raw result: `experiments/EXP-0005/results/blind-01-gpt-5.6-high.md`
+- adjudication: `experiments/EXP-0005/adjudication/blind-round-1.md`
+- producer baseline: `reviews/REV-0006-clm-0004-producer-self-critique.md`
