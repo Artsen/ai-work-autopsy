@@ -3,14 +3,14 @@
 ```yaml
 id: DEC-0008
 date: 2026-09-05
-status: proposed
+status: accepted
 title: "Compute reverse claim/evidence relationships instead of manually duplicating them"
 
 context: >
   The first claim-synthesis pilot exposed a flaw in Research Integrity Engine V1. CLM-0001 correctly references its
-  supporting/counter evidence, but every referenced EVD still reports ORPHAN_EVIDENCE because V1 only looks at the
-  EVD's manually maintained `related_claims` field. We can silence that by editing eight records every time a claim is
-  created, but that creates duplicated relationship state and exactly the synchronization burden the engine is meant to reduce.
+  supporting/counter evidence, but every referenced EVD still reported ORPHAN_EVIDENCE because V1 only looked at the
+  EVD's manually maintained `related_claims` field. Silencing that by editing every EVD whenever a claim changes would
+  duplicate graph state and create synchronization debt.
 
 options_considered:
   - option: "Manually update related_claims on every EVD whenever claims change"
@@ -33,14 +33,15 @@ options_considered:
       - requires a small validator/index update
 
 decision: >
-  Proposed: make claim -> evidence references the canonical manually authored relationship. Compute evidence -> claim
-  backreferences from claim records for validation, indexes, and context packs. Keep `related_claims` on historical EVD
-  files as optional/legacy metadata until the migration is implemented; do not require humans to maintain both directions.
+  Accepted: claim -> evidence references are the canonical manually authored relationship. Evidence -> claim
+  backreferences are computed from claim records for validation and may later be surfaced in generated indexes/context
+  packs. Historical `related_claims` fields remain optional/legacy metadata; humans are not required to maintain both directions.
 
 why:
   - "If the graph can derive an edge, do not make a human copy it twice."
   - "The first real claim immediately demonstrated the synchronization failure mode."
   - "Executable integrity should remove clerical state, not create more of it."
+  - "Research Integrity V1.1 implements the derivation and regression tests; PR #4 CI passed validator tests and ledger checks."
 
 rejected_because: []
 supersedes: []
@@ -49,19 +50,40 @@ related_claims:
   - CLM-0001
 related_sources: []
 related_evidence: []
-related_commits: []
+related_commits:
+  - 59faaa371500a8d57615fa0adde0f5a447299c6e
+  - 9420e195e75a410d372d52e1046652e9957a4f83
 ```
 
 ## Trigger
 
-Research Integrity run #7 passed with `CLM-0001` referencing EVD-0022/EVD-0027–0033, while the engine still reported those EVDs as `ORPHAN_EVIDENCE` because their local `related_claims` arrays were empty.
+Research Integrity V1 reported EVD-0022 and EVD-0027 through EVD-0033 as `ORPHAN_EVIDENCE` even after `CLM-0001` referenced them.
 
-That is not an evidence problem. It is a graph-direction problem.
+That was not an evidence problem. It was a graph-direction problem.
 
-Do not "fix" it by hand-editing eight EVDs.
+## Implementation
 
-## Current state after EXP-0002
+Research Integrity V1.1 adds `derive_evidence_claim_backrefs()` and derives reverse relationships from the claim fields:
 
-The claim pilot is now complete and `CLM-0001` is supported, which makes the false orphan signal even more obviously an integrity-engine implementation issue rather than missing claim linkage.
+- `supporting_evidence`
+- `counterevidence`
+- `field_evidence`
 
-This decision intentionally remains **proposed** in PR #2. Issue #3 owns the V1.1 implementation and tests. Do not expand the completed claim-synthesis PR into a validator refactor merely to make the warning disappear.
+`ORPHAN_EVIDENCE` now means an EVD is not referenced by any claim record. It no longer means somebody forgot to copy a claim ID into the EVD's legacy `related_claims` field.
+
+The implementation also closes a small V1 omission by validating `field_evidence` references like the other claim/evidence relationships.
+
+## Verification
+
+PR #4's `validate-ledger` job passed both:
+
+- validator unit tests, including referenced-vs-orphan regression cases;
+- the repository ledger check against the real project state.
+
+`REV-0003` records the producer-side implementation review and its independence limitation.
+
+## Consequence
+
+Claim -> evidence is authored state. Evidence -> claim is derived state.
+
+Do not reintroduce a requirement to hand-maintain both directions just because raw Markdown looks more symmetrical that way.
