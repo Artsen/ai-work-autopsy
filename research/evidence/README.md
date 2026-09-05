@@ -36,19 +36,27 @@ These are intentionally smaller than source records and narrower than manuscript
 | EVD-0024 | Plausible distractors can sharply degrade modern reasoning models | NoisyBench | GROUND |
 | EVD-0025 | Agentic workflows can amplify noisy-context errors | NoisyBench | GROUND / VERIFY / agents |
 | EVD-0026 | Updated evidence can be retrieved while stale state still controls behavior | STALE | COMPOUND / memory |
+| EVD-0027 | Self-refinement can amplify a model's bias toward its own output | Pride and Prejudice | VERIFY / self-review |
+| EVD-0028 | Generation skill does not fully predict critique/correction skill | CriticBench | VERIFY / reviewer selection |
+| EVD-0029 | Debate can improve weak oversight under controlled information asymmetry | Khan et al. debate | VERIFY / adversarial review |
+| EVD-0030 | Calibrated abstention can route uncertain evaluations | Trust or Escalate | VERIFY / escalation |
+| EVD-0031 | Useful cross-model auditors are failure-specific | Chain-of-Models | VERIFY / reviewer diversity |
+| EVD-0032 | LLM code review is useful but not a standalone approval gate | Cihan et al. code review | VERIFY / software |
+| EVD-0033 | A single LLM-judge call can be a noisy measurement | Coin Flip Judge | VERIFY / judge reliability |
 
 ## Current state
 
-DR-0001 has begun producing genuinely framework-changing evidence rather than just a longer bibliography.
+DR-0001 is now doing what the project wanted: changing the operating model rather than merely making the bibliography look expensive.
 
-The first post-DR ingestion batch now gives us source-bounded support for four corrections:
+The first two post-DR ingestion batches now support several concrete corrections:
 
-- **VERIFY:** objective checks are only as trustworthy as the oracle/specification they actually cover (`EVD-0019`).
-- **CHOOSE/COLLABORATE:** human+AI interaction is one allocation strategy, not an automatic optimum (`EVD-0020`, `EVD-0021`).
+- **VERIFY:** objective checks are only as trustworthy as the oracle/specification they cover (`EVD-0019`); AI critics are fallible detectors with self-bias, pairing, calibration, and stochastic-reliability problems (`EVD-0027`, `EVD-0028`, `EVD-0031`, `EVD-0032`, `EVD-0033`); uncertainty can be routed rather than forced into a verdict (`EVD-0030`). `DEC-0003` is now accepted and the workflow has been rewritten around validity, complementary coverage, and escalation.
+- **CHOOSE/COLLABORATE:** human+AI interaction is one allocation strategy, not an automatic optimum (`EVD-0020`, `EVD-0021`). `DEC-0004` is accepted.
 - **GROUND:** modern reasoning/agent systems can be actively misled by plausible context noise (`EVD-0024`, `EVD-0025`).
 - **COMPOUND:** long-running work needs artifact integrity and memory invalidation, not merely accumulated history (`EVD-0023`, `EVD-0026`).
+- **ADVERSARIAL REVIEW:** debate can help when competing agents expose evidence the judge lacks (`EVD-0029`), while broader MAD evidence warns that adding agents is not intrinsically useful (`EVD-0022`). Both facts belong in the model.
 
-Important: these do not yet justify universal manuscript rules. The next batch should ingest the verification mechanics around self-bias, critique/correction, debate, selective escalation, cross-model auditing, and LLM judge instability before DEC-0003 or DEC-0004 is accepted.
+The next ingestion pass should focus on productivity/allocation and cognition: *Shifting Work Patterns*, technical-debt/maintenance burden, calibration, cross-task belief spillover, cognitive forcing, and persuasion-vs-truth-tracking.
 
 The older-source backlog still includes useful granular extraction from METR, *The Cybernetic Teammate*, Work Trend Index, Enterprise AI Playbook, and the empirical references behind *Tools for Thought*.
 
