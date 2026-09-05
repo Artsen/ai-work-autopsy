@@ -1,6 +1,8 @@
 # Framework Kill Criteria
 
-The five-part working model exists to be useful, not immortal.
+> **Outcome — 2026-09-05:** Framework Autopsy V1 triggered the whole-framework `simpler model` and `evidence clusters differently` criteria, with five-box operationality also materially failing. `DEC-0009` therefore retires **Choose -> Ground -> Collaborate -> Verify -> Compound** as the project's current organizing model. This file is preserved as the test that killed it. The replacement ontology remains provisional.
+
+The five-part working model existed to be useful, not immortal.
 
 **Choose -> Ground -> Collaborate -> Verify -> Compound**
 
@@ -126,4 +128,6 @@ Revisit this file whenever:
 - a project experiment produces results inconsistent with the framework;
 - the manuscript outline begins treating the framework as settled fact.
 
-The framework is guilty until proven useful.
+The framework was guilty until proven useful.
+
+It did useful work as a scaffold. It did not survive its trial as the final organizing model.
