@@ -17,7 +17,11 @@ We like the workflow idea of having a second model/session critique a first mode
 **What we now have:**
 - evaluation burden and confidence/overreliance evidence (`EVD-0007`, `EVD-0008`)
 - multi-agent debate often failing to beat strong simple baselines (`EVD-0022`)
-- primary sources now available for self-bias, CriticBench, debate, selective escalation, cross-model auditing, and judge instability; these still need EVD extraction
+- self-refinement amplifying self-bias (`EVD-0027`)
+- critique/correction as separable, pairing-dependent capabilities (`EVD-0028`)
+- positive debate evidence under controlled information asymmetry (`EVD-0029`)
+- failure-specific cross-model auditor performance (`EVD-0031`)
+- repeated-judge stochastic instability (`EVD-0033`)
 
 **What we still do not have:**
 - a convincing factorial comparison of self-review vs blind fresh-session review vs full-context review vs cross-model/cross-family review vs human review
@@ -25,33 +29,36 @@ We like the workflow idea of having a second model/session critique a first mode
 - evidence that a different provider/family is a reliable proxy for independent errors
 - direct evidence on whether giving the critic the full prior conversation helps diagnose framing or contaminates it
 
-**Need next:** finish Batch B ingestion, then decide whether a dedicated Deep Research/experiment run is still warranted.
+**Need next:** this gap now justifies a narrow reviewer-independence/context-contamination research mission or our own controlled experiment, not another generic literature sweep.
 
 ---
 
 ### GAP-002 — What is the best way to combine deterministic checks, AI review, and human judgment?
 
-**Status: OPEN, but the original hierarchy has already been weakened.**
+**Status: PARTIALLY ANSWERED; the fixed hierarchy has been rejected.**
 
 The original proposed hierarchy was:
 
 `deterministic checks -> primary evidence -> independent AI review -> adversarial reasoning -> human judgment`
 
-`EVD-0019` now gives direct peer-reviewed evidence that deterministic tests can objectively certify erroneous artifacts when their oracle is incomplete. `DEC-0003` remains proposed until the remaining review/escalation sources are ingested.
+That is no longer canonical. `DEC-0003` is accepted and `workflow/VERIFICATION.md` now treats verification as a routing architecture based on validity, error coverage, uncertainty, and cost of escape.
 
 **What we now have:**
 - production-to-evaluation burden (`EVD-0008`)
 - critical thinking shifting to verification/stewardship (`EVD-0007`)
 - objective/perceived productivity divergence (`EVD-0003`)
 - deterministic-oracle incompleteness (`EVD-0019`)
-- primary papers available for selective LLM-judge escalation and code-review accuracy, awaiting EVD extraction
+- calibrated selective judge escalation (`EVD-0030`)
+- failure-specific cross-model auditing (`EVD-0031`)
+- AI code-review accuracy limitations (`EVD-0032`)
+- stochastic LLM-judge reliability limits (`EVD-0033`)
 
 **What we still do not have:**
 - an end-to-end cost/recall comparison across deterministic checks, AI review, selective human escalation, and full human review
 - a general risk-tiering rule for different error classes
-- evidence that one fixed layer ordering dominates across domains
+- evidence that any one verification architecture dominates across domains
 
-**Need next:** ingest Trust or Escalate, code-review papers, judge reliability, and cross-model audit papers before accepting DEC-0003.
+**Need next:** verification economics and error-class-specific routing remain research holes, but we no longer need more evidence merely to reject a universal ladder.
 
 ---
 
@@ -190,6 +197,7 @@ This is increasingly our actual use case: one person can orchestrate multiple ag
 - multi-agent debate often failing to beat simple baselines (`EVD-0022`)
 - agentic noise amplification (`EVD-0025`)
 - long delegated artifact corruption (`EVD-0023`)
+- reviewer instability and failure-specific auditor evidence (`EVD-0031`, `EVD-0033`)
 
 **What we still do not have:**
 - empirical human supervision-capacity curves for multiple agents
@@ -222,10 +230,10 @@ We intend to separate factual/canonical text from voice rewriting and then seman
 
 ## Research ordering
 
-1. Finish DR-0001 Batch B verification mechanics before accepting `DEC-0003`.
-2. Ingest Batch C productivity/allocation and Batch D adversarial-reasoning evidence.
-3. Ingest memory/context mechanics before designing our own repo experiment.
-4. Only then decide which gaps deserve DR-0002/DR-0003 rather than simply accumulating more papers.
+1. Ingest Batch C productivity/allocation and Batch D adversarial-reasoning evidence.
+2. Ingest memory/context mechanics before designing our own repo experiment.
+3. Use a narrow DR-0002 only for reviewer independence/context contamination or another hole the ingested literature still cannot answer.
+4. Do not launch broad research merely because more PDFs exist.
 5. GAP-010 when the manuscript pipeline begins.
 
 A gap closes only when evidence is ingested into source/EVD records. A Deep Research answer by itself does not close anything.
