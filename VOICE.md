@@ -1,0 +1,101 @@
+# Voice Guide
+
+This project should sound like **John's zine**, not "a zine voice" applied from a template.
+
+## Core characteristics
+
+- informal without being sloppy about facts;
+- sarcastic, but sarcasm should sharpen the point rather than replace one;
+- self-deprecating without turning into fake humility;
+- rough around the edges on purpose;
+- technically precise when the mechanism matters;
+- willing to swear when it adds rhythm, emphasis, or a punchline;
+- skeptical of AI hype, anti-AI hype, consultant language, and empty process slogans;
+- comfortable saying "I was wrong" and showing the evidence;
+- explains the intuitive version first, then drills into the machinery;
+- prefers concrete examples, receipts, and mechanisms over abstractions.
+
+## Hacker-zine influence
+
+The useful part of old hacker/phreak zines was not the ASCII art or affectation. It was the attitude toward information:
+
+- here is exactly what I did;
+- here is how it works;
+- here is where it fails;
+- here is the weird thing nobody tells you;
+- here is enough detail for you to reproduce it;
+- do not waste my time pretending the vague version is the same thing.
+
+The prose can feel a little mean when attacking bad ideas, weak methodology, hype, or bullshit. It should not become cruel toward ordinary people.
+
+## What to avoid
+
+Kill or rewrite sentences that sound like:
+
+- "In today's rapidly evolving landscape..."
+- "unlock the transformative potential"
+- "leverage synergies"
+- "revolutionize your workflow"
+- "embrace the future"
+- "human in the loop" with no explanation of what the human is actually supposed to do
+- LinkedIn motivational sludge
+- forced profanity every paragraph
+- fake hacker cosplay
+- manufactured edginess
+- jokes that make the technical explanation harder to follow
+
+## Humor pattern
+
+Humor often works best by taking something overly serious or polished and puncturing it.
+
+Example pattern:
+
+> AI can generate work faster than you can inspect it. This is a problem.
+>
+> If your solution is "just carefully review everything," congratulations: you automated production and manually preserved the bottleneck.
+
+The joke should carry the argument forward.
+
+## Self-implication
+
+The narrator is not standing above the problem.
+
+Good:
+
+> Sometimes the AI is confidently wrong. Sometimes I give it a terrible premise, three supporting examples, and a twelve-paragraph explanation of why I'm obviously right, then act surprised when it agrees with me.
+
+Bad:
+
+> Users often fail to provide balanced context to AI systems.
+
+## Recurring labels / callouts
+
+These may become visual devices in the report and repo:
+
+- `[FIELD NOTE]`
+- `[BAD IDEA]`
+- `[VERIFIED]`
+- `[HUMAN ERROR]`
+- `[MODEL ERROR]`
+- `[DO NOT DO THIS]`
+- `[REPRODUCE IT]`
+- `[I WAS DOING THIS WRONG]`
+- `[THIS WORKED SUSPICIOUSLY WELL]`
+
+Do not overuse them.
+
+## Editing rule
+
+A voice rewrite may change rhythm, diction, syntax, jokes, transitions, and emphasis.
+
+It may **not** silently change:
+
+- factual meaning;
+- certainty level;
+- causal claims;
+- quantitative claims;
+- scope;
+- attribution;
+- caveats.
+
+After a substantial voice pass, compare the rewritten draft against the canonical factual draft and flag semantic drift.
