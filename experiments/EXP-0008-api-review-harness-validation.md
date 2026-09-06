@@ -2,7 +2,7 @@
 
 ```yaml
 id: EXP-0008
-status: proposed
+status: completed
 title: "Validate an API harness for controlled reviewer experiments"
 
 question: >
@@ -34,7 +34,7 @@ controls:
   - "Start with gpt-5.6-sol at reasoning effort high if available to the user's account; record any fallback rather than silently substituting."
   - "Do not use ChatGPT memory, project context, Conversations API state, previous_response_id, web search, file search, or other tools."
   - "Use store=false for fresh experimental calls."
-  - "Run repeated independent trials per API condition so stochastic reviewer variation is visible rather than hidden by one sample."
+  - "Run repeated trials per API condition so stochastic reviewer variation is visible rather than hidden by one sample."
   - "Do not require exact output reproduction; compare substantive objections and material changes."
   - "Treat UI and API as different reviewer configurations unless evidence supports stronger comparability."
 
@@ -97,50 +97,93 @@ The danger is immediately overclaiming what that buys us.
 
 The API does not turn a model into a deterministic instrument. It does not prove functional independence. It does not guarantee exact equivalence to a ChatGPT product mode. It gives us **better control of the context we supply and better provenance about the call we made**.
 
-That is the thing EXP-0008 should test.
+That is the thing EXP-0008 tested.
 
-## Recommended calibration corpus
+## Calibration corpus
 
-Prefer a completed experiment with both blind and informed historical UI conditions. `EXP-0002` is a strong candidate because it was explicitly about reviewer-context contamination and already preserved matched blind/informed outputs.
-
-Do not use Issue #12's framework-blind evidence-clustering experiment as the first API run. Validate the harness on old material first so debugging the harness cannot contaminate a new ontology test.
+EXP-0002 was used because it was already completed, explicitly concerned reviewer-context contamination, and preserved matched blind/informed ChatGPT UI outputs. The calibration therefore did not use a new unresolved claim.
 
 ## Minimum harness behavior
 
-Conceptually, every trial should be equivalent to:
+Every live API trial used the controlled shape:
 
 ```text
 new process invocation / fresh request
   developer = invariant reviewer protocol
   user      = frozen stimulus [+ informed appendix only in informed condition]
-  model     = explicit API model ID
-  reasoning = explicit effort
+  model     = gpt-5.6-sol
+  reasoning = high
+  service_tier = default
   tools     = none
   conversation = none
   previous_response_id = none
   store = false
+  max_retries = 0
 ```
 
-The runner should write an append-only result artifact containing configuration, hashes, usage, timing, and raw output.
+The runner writes append-only result artifacts containing configuration, hashes, usage, timing, and raw output. The secret itself is not serialized.
 
-The secret itself must never be serialized.
+## Live validation and preserved execution
 
-## Local validation and compatibility preflight
+The [run log](EXP-0008/run-log.md) preserves the offline validation, failed preflights, diagnostic history, operator-attributed credential-entry postmortem, and passing live preflight.
 
-The [run log](EXP-0008/run-log.md) records the successful Windows dry run, initial
-CI result, and correction of a Windows test path-comparison defect. These offline
-checks do not establish live model/API compatibility or experiment success.
+Canonical passing preflight:
 
-A separate [one-call preflight](EXP-0008/preflight/README.md) is implemented using a
-trivial committed stimulus and never counts as an EXP-0008 trial. Four failed
-preflights and a subsequent passing preflight are preserved. Canonical live run
-`20260906T015421Z-6e37faa7` completed ten attempted/valid reviewer trials using
-recorded harness commit `da50faff23a9b116a1caafb992db1ac69380ca84`.
-The [post-run analysis area](EXP-0008/analysis/README.md) preserves mechanical
-usage/timing summaries and prepares a metadata-blinded coding packet. No semantic
-adjudication or calibration-success conclusion has been made. DEC-0010 and this
-experiment remain proposed; PR #16 remains draft.
+`experiments/EXP-0008/preflight/20260906T015129Z-6276c981/preflight.json`
 
-The [prospective trial-validity protocol](EXP-0008/trial-validity.md) defines shared
-client settings, explicit zero retries, response validity, credential-safe records,
-and stopping on the first failed observation without automatic replacement.
+Canonical experiment run:
+
+`experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7`
+
+Recorded harness commit:
+
+`da50faff23a9b116a1caafb992db1ac69380ca84`
+
+The run completed ten scheduled, ten attempted, and ten valid trials with no automatic retry or replacement: five blind and five informed. Raw run and preflight artifacts are preserved with byte fingerprints in the [analysis area](EXP-0008/analysis/README.md).
+
+Trial usage totals were 18,565 input tokens (14,828 cached), 17,758 output tokens (6,111 reasoning), and 36,323 total tokens. Run duration was 386.318 seconds. Dollar cost remains pending because no adequate pinned exact-model/date pricing record exists in the repository.
+
+## Blinded coding and adjudication
+
+The ten API outputs and four archived EXP-0002 UI outputs were shuffled into neutral IDs A01-A14 in [`coding-packet-v1/`](EXP-0008/analysis/coding-packet-v1/). Condition/configuration provenance was withheld in [`reveal-map.json`](EXP-0008/analysis/reveal-map.json) until the underlying criticism coding was frozen.
+
+Frozen coding:
+
+[`experiments/EXP-0008/analysis/coding-v1.csv`](EXP-0008/analysis/coding-v1.csv)
+
+Final revealed adjudication:
+
+[`experiments/EXP-0008/analysis/adjudication-v1.md`](EXP-0008/analysis/adjudication-v1.md)
+
+The coding unit was the underlying criticism rather than exact prose or verdict labels.
+
+## Result
+
+**EXP-0008 passes its calibration purpose.**
+
+All five blind and all five informed API trials recommended `revise`. Blind review recovered the central criticism structure without receiving project framing. Informed context broadened project-specific critique without changing the verdict distribution.
+
+The five blind API trials had mean pairwise proposition-set Jaccard 0.842; the five informed trials had 0.854. Repeated stateless calls therefore exposed measurable variation while mostly reproducing the same objection surface on this task. This is evidence about repeated observations of one reviewer configuration, **not** evidence that the calls are epistemically independent.
+
+Historical UI outputs substantially overlapped the API criticism structure, including very high overlap between the informed user-reported GPT-5.6 High UI response and the informed API union. The small UI sample is configuration-heterogeneous, so this supports semantic comparability for the calibration purpose without establishing API/UI equivalence.
+
+The clearest blind/informed difference was project-conditioned criticism: the proposition that project working principles are framing rather than empirical evidence appeared in 5/5 informed API responses and 0/5 blind API responses. Informed review is therefore treated as a different measurement configuration rather than a strictly better version of blind review.
+
+## Measurement gaps
+
+The experiment is complete without retroactively filling metrics that were not prospectively captured:
+
+- dollar cost remains pending because no adequate pinned pricing record exists;
+- human setup time, adjudication time, and exact copy/paste-step reduction were not prospectively measured;
+- material-objection overlap was not calculated because reviewer materiality annotations were not present and were not inferred post hoc;
+- the frozen codebook was produced by one adjudicator and was not independently replicated.
+
+These gaps limit cost and annotation-reliability claims, but they do not defeat the harness-control calibration question.
+
+## Conclusion
+
+Use the API harness by default for future **controlled reviewer experiments** where explicit application context, state handling, repeated trials, and exact request/result provenance matter. Keep ChatGPT UI review as a distinct configuration when product realism itself is under study.
+
+This result supports DEC-0010. It does not establish complete hidden-context control, deterministic replay, API/UI equivalence, reviewer correctness, or epistemic independence.
+
+> **Statelessness is a controlled execution property, not an independence guarantee.**

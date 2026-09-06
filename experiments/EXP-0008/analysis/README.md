@@ -1,8 +1,10 @@
-# EXP-0008 post-run preservation and coding preparation
+# EXP-0008 post-run preservation and adjudication
 
 Canonical run: `20260906T015421Z-6e37faa7`; recorded harness commit:
-`da50faff23a9b116a1caafb992db1ac69380ca84`. This area is **not an adjudication**.
-DEC-0010 and EXP-0008 remain proposed pending calibration-output adjudication.
+`da50faff23a9b116a1caafb992db1ac69380ca84`.
+
+EXP-0008 is **completed** and DEC-0010 is **accepted** following metadata-blinded
+proposition coding and post-reveal adjudication.
 
 ## Preservation and mechanical summary
 
@@ -27,53 +29,51 @@ Token totals cover the ten experiment trials only, excluding preflights and priv
 diagnostics. Cached input is a subset of input; reasoning tokens are a subset of output:
 do not add either subset again to total tokens. `cache_write_tokens` is retained as an
 additional observed provider usage detail, with no inferred billing treatment. Dollar cost
-is pending: the repository's informational pricing metadata has a date but no adequate
-pinned model/date rate table. No new pricing or invoice estimate has been invented.
+remains pending because the repository has no adequate pinned exact-model/date rate table.
 
 Duration is manifest completion minus start (UTC). Latency is the harness's recorded
 per-trial monotonic wall-clock measurement, including client creation/closure rather
 than pure server compute. Sum/mean/median/range are descriptive only. Character counts
 are Python Unicode code-point counts; byte counts and output hashes use UTF-8 with no
-added newline. They measure visible response text, not JSON wrappers or reasoning text.
+added newline.
 
-## Adjudicator handoff boundary
+## Blinded coding and reveal
 
-Give adjudicators **only the contents of [coding-packet-v1/](coding-packet-v1/)**,
-not this README, the repository, run summary, or [reveal-map.json](reveal-map.json).
-That folder contains 14 neutral response documents and a blank CSV template. Neutral
-documents contain only visible reviewer response text, with no added titles or metadata.
-The seed, algorithm and API/UI/condition/trial/order provenance live in the separate reveal
-map. Freeze completed coding before releasing that map. This is a procedural blinding
-boundary, not access control: the map is tracked in the same repository.
+The frozen [coding packet](coding-packet-v1/) contains 14 neutral response documents:
+ten API outputs and four archived EXP-0002 UI outputs. It was prepared before semantic
+coding, with condition/configuration metadata held separately in [reveal-map.json](reveal-map.json).
 
-All ten API outputs and all four archived EXP-0002 UI outputs are shuffled together using
-the recorded seed and SHA-256 sort algorithm, then assigned A01-A14. API text is extracted
-exactly from `raw_output_text`. UI text starts after the unique `Raw response` or `Raw first
-response` heading; wrapper metadata and separating leading blank lines are removed.
-UI line endings are normalized to LF; source hashes explicitly identify this normalization.
-No model is inferred for anonymous UI sessions; reported High product selection stays
-distinct from API configuration. No historical cross-session execution order is invented.
+The adjudicator coded underlying criticism propositions before receiving the reveal map.
+The frozen row-level coding is in [coding-v1.csv](coding-v1.csv). The revealed comparison,
+codebook, limitations, and decision are in [adjudication-v1.md](adjudication-v1.md).
 
-Reviewer-authored prose, evidence IDs, headings and formatting are retained. Consequently
-content/style may suggest context exposure or configuration; this is metadata-blinded,
-not proof that conditions are unguessable. No semantic redaction or objection classification
-was used to prepare this packet.
+The coding unit is the underlying criticism, not exact prose or verdict label.
+`evidence_basis_if_present` and `materiality_if_present` were left unset where reviewers
+did not explicitly provide them; those annotations were not reverse-engineered after reveal.
 
-## Blank coding schema
+The blinding boundary was procedural rather than cryptographic or semantically perfect:
+reviewer-authored content/style could still suggest context exposure or configuration.
 
-Use one CSV row per substantive objection proposition; duplicate a neutral response ID
-when it has multiple propositions. Only neutral IDs are prefilled; no verdicts or criticisms
-are entered. A response with no coded objections can retain a blank row and an explanatory
-note supplied later by the adjudicator.
+## Main adjudication result
 
-Fields: response ID, objection proposition ID, normalized underlying criticism, evidence
-basis if present, materiality if present, verdict/recommendation, distinct-or-restatement
-link to another proposition ID, and notes. Record absence/uncertainty rather than inventing
-an evidence basis or materiality. Reuse a proposition ID or explicitly cross-reference it
-when two passages express the same underlying criticism. Category names, prose differences,
-and verdict labels alone do not establish distinct objections. Coding is not filled in yet.
+Five blind and five informed API trials all produced valid responses and all recommended
+`revise`. Blind trials recovered the core criticism structure without project context.
+Informed context broadened project-specific critique, most clearly by introducing the
+objection that project working principles are framing rather than empirical evidence.
+
+Repeated API trials showed high proposition overlap (mean pairwise Jaccard 0.842 blind,
+0.854 informed), making the harness useful for observing configuration variance while also
+showing why separate calls should not be counted as independent evidence by default.
+
+Historical UI responses substantially overlapped the API criticism structure but remain a
+different reviewer configuration. The calibration therefore supports API-by-default for
+controlled reviewer experiments while retaining UI runs for product-realism questions.
+
+> **Statelessness is a controlled execution property, not an independence guarantee.**
 
 ## Offline reproduction and validation
+
+The preservation/preparation tooling remains reproducible with:
 
 ```powershell
 py -B tools/prepare_exp0008_analysis.py
@@ -84,7 +84,7 @@ py -B tools/claim_index_check.py
 py -B tools/prepare_exp0008_analysis.py --staged
 ```
 
-Default mode checks frozen bytes and deterministically rebuilds derived artifacts in memory
-for comparison. `--write` only creates missing derived files and refuses differing existing
-files; it never writes raw inputs. No mode makes network calls. Existing files are not
-silently regenerated after coding starts: use a new packet version if a new protocol is needed.
+Default mode checks frozen bytes and deterministically rebuilds the mechanically derived
+artifacts in memory for comparison. Existing coded/adjudicated files are intentionally not
+regenerated by that tool; a new protocol should use a new version rather than silently
+rewriting the frozen adjudication.
