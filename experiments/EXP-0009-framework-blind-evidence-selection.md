@@ -2,10 +2,17 @@
 
 ```yaml
 id: EXP-0009
-status: planned
+status: complete
 issue: 12
 title: "Framework-blind evidence-selection stress test"
 opened_at: "2026-09-06"
+completed_at: "2026-09-06"
+run_id: "20260906T212012Z-adf6e1fc"
+freeze_commit: "befa5b07047d3a2962c2abbd2b02f464bb600ff1"
+result_commit: "bd087ea753c6bac3b57fc0e2c505cb5fb03bf658"
+adjudication: experiments/EXP-0009/analysis/EXP-0009-adjudication.md
+discovery_verification: experiments/EXP-0009/analysis/EXP-0009-discovery-verification.md
+cluster_unblinding: experiments/EXP-0009/analysis/EXP-0009-blind-cluster-unblinding.md
 
 question: >
   How much of the project's current evidence organization is recovered when a fresh stateless researcher is not shown the
@@ -229,3 +236,13 @@ EXP-0009 is complete only when:
 6. material new discovery candidates are either primary-source checked or explicitly left unresolved;
 7. the EXP-0001 V2 cost record is completed as far as prospectively measured data allow;
 8. Issue #12 is closed or revised based on the result, not on convergence.
+
+## Result
+
+All execution and evidence-handling gates above were satisfied in run `20260906T212012Z-adf6e1fc`.
+
+The blind clustering produced 15 overlapping problem/architecture clusters and judged a compact top-level ontology `ambiguous`. It recovered the core boundaries behind several canonical claims while also exposing a coherent critical-thinking/trust/metacognition problem family with no single current claim counterpart. The result therefore does not support canonizing a replacement framework.
+
+The separate web-discovery condition returned 23 candidate works. A bounded post-blind primary/first-party check verified several materially relevant candidates outside the reviewed EVD corpus, including evidence about durable unaided capability, individual-versus-collective outcomes, assistance/interface form, local efficiency versus organizational change, augmentation versus synergy, and direction-reversing worker heterogeneity. Those candidates remain downstream evidence-intake work; EXP-0009 itself does not promote them into canonical EVDs.
+
+Final action: keep the replacement ontology deferred, leave CLM-0001 through CLM-0005 unchanged in this experiment, and move omitted-evidence ingestion to a separate follow-up so the blind result remains frozen.

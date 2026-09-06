@@ -6,7 +6,7 @@ protocol_version: v2
 target: "EXP-0009 framework-blind evidence-selection stress test"
 status: complete
 opened_at: "2026-09-06T16:13-04:00"
-closed_at: "2026-09-06T17:45-04:00"
+closed_at: "2026-09-06T17:33-04:00"
 
 run_boundary:
   included:
@@ -122,7 +122,7 @@ mechanical_burden:
   methodology_sync_commits:
     state: measured_at_analysis_commit
     count: 28
-    note: "Includes PR #23 setup/freeze/live-result history plus the batched adjudication commit; GitHub per-file write mechanics inflated commit count during setup."
+    note: "Includes PR #23 setup/freeze/live-result history plus the batched adjudication commit; GitHub per-file write mechanics inflated commit count during setup. Later administrative finalization commits are outside this snapshot."
 
 catch_events:
   - id: "CATCH-EXP0009-01"
@@ -238,5 +238,6 @@ notes:
   - "Same-model/fresh-session separation is provenance distinction, not evidence independence."
   - "All four pre-execution methodology catches are counted as self-induced complexity, not evidence that the method produced free value."
   - "The direct API list-price estimate is small relative to the setup complexity; the main unmeasured cost is synthesis/maintenance burden, not token spend."
+  - "The administrative close timestamp records when the V2 run ledger was finalized; it is not a measurement of focused human work time."
   - "The result argues for a minimum-viable/risk-tiered method: use blind discovery/reclustering at major synthesis transitions, not on every claim."
 ```
