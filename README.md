@@ -36,6 +36,8 @@ It is this:
 
 > **When AI-assisted work becomes too large, fast, or persistent for one human to casually hold, inspect, and remember, the important skill is engineering the epistemic environment around the work: task allocation, context, provenance, verification, challenge, state, revision, and measurement.**
 
+That sentence is a project synthesis, not a single literature result.
+
 The project originally used this shorthand as a research scaffold:
 
 **Choose -> Ground -> Collaborate -> Verify -> Compound**
@@ -46,20 +48,32 @@ After the first five evidence-backed claim syntheses, we ran the framework throu
 
 `DEC-0009` retires the five-verb chain as the project's current framework. The verbs remain in the historical record because they generated useful research questions, but the evidence no longer supports treating them as five peer boxes in a sequence.
 
-The currently surviving control problems are more like:
+We then tested the upstream selection problem directly in `EXP-0009`: the reviewed corpus was stripped of project claim/framework labels and clustered blindly, while a separate stateless condition searched externally without seeing our corpus or current structure.
 
-- **allocation/configuration** — who or what should do the work, under what arrangement;
-- **information/context/state conditioning** — what relevant/current state should condition the work and how stale/conflicting state is handled;
-- **artifact evaluation/assurance** — what property matters and what observation/check can actually establish it;
-- **deployment measurement/feedback** — whether the chosen workflow actually improves the desired outcome and what should change next.
+The blind clustering produced overlapping problem clusters rather than regenerating the five-verb chain or one uniquely obvious compact replacement. External discovery also found real omitted/progression gaps, which were later ingested and adjudicated through Issue #24. The result was **better claim boundaries and two new bounded claims, not a replacement framework**.
 
-Those are **not yet a settled replacement framework**. A producer synthesis suggested four concerns; the blind critic suggested three by nesting feedback into evaluation. We are deliberately not choosing the prettier diagram yet. The next ontology test is framework-blind evidence clustering and upstream evidence-selection stress testing.
+The current claim ledger contains seven supported claims covering:
+
+- AI/model review versus actual epistemic independence;
+- direct assistance versus alternative allocation/configuration;
+- information availability/retrieval versus reliable use;
+- verifier type versus verifier adequacy;
+- transfer of AI effects across tasks, populations, designs, outcomes, and horizons;
+- assisted performance versus later unaided human performance;
+- individual/local gains versus collective or organizational improvement.
+
+These are evidence boundaries, not seven steps.
+
+The manuscript phase is now testing whether those surviving boundaries can be turned into a coherent practitioner argument **without** smuggling in another ontology just because readers like diagrams.
 
 See:
 
+- [`manuscript/`](manuscript/)
+- [`research/claims/README.md`](research/claims/README.md)
 - [`research/framework-kill-criteria.md`](research/framework-kill-criteria.md)
 - [`research/framework-autopsy-v1-final.md`](research/framework-autopsy-v1-final.md)
 - [`decisions/DEC-0009-retire-five-verb-framework.md`](decisions/DEC-0009-retire-five-verb-framework.md)
+- [`experiments/EXP-0009/`](experiments/EXP-0009/)
 
 ## This repo is also the playbook
 
@@ -113,6 +127,11 @@ See [`workflow/VERIFICATION.md`](workflow/VERIFICATION.md) for the current verif
 ├── README.md
 ├── PROJECT_CHARTER.md
 ├── VOICE.md
+├── manuscript/
+│   ├── README.md
+│   ├── outline-v0.md
+│   ├── claim-map-v0.md
+│   └── support-audit-v0.md
 ├── decisions/
 │   ├── DECISION_TEMPLATE.md
 │   └── DEC-*.md
