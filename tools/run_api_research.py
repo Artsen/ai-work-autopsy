@@ -13,6 +13,7 @@ import argparse
 import importlib.metadata
 import json
 import os
+import sys
 import time
 import uuid
 from datetime import datetime, timezone
@@ -35,7 +36,7 @@ from tools.run_api_review import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-RESEARCH_VALIDITY_RULE = "response-envelope-plus-json-v1"
+RESEARCH_VALIDITY_RULE = "response-envelope-plus-condition-v1"
 
 
 def read_text(relative_path: str) -> str:
@@ -69,7 +70,14 @@ def load_config(path: Path) -> dict[str, Any]:
     for index, condition in enumerate(conditions, start=1):
         if not isinstance(condition, dict):
             raise ValueError(f"condition {index} must be a mapping")
-        for field in ("name", "developer_message_path", "user_prompt_path", "tool_mode", "max_output_tokens"):
+        for field in (
+            "name",
+            "developer_message_path",
+            "user_prompt_path",
+            "tool_mode",
+            "max_output_tokens",
+            "require_json",
+        ):
             if field not in condition:
                 raise ValueError(f"condition {index} missing {field}")
         name = str(condition["name"])
@@ -87,6 +95,8 @@ def load_config(path: Path) -> dict[str, Any]:
             raise ValueError(f"unsupported tool_mode {condition['tool_mode']!r}")
         if type(condition["max_output_tokens"]) is not int or condition["max_output_tokens"] <= 0:
             raise ValueError("max_output_tokens must be a positive integer")
+        if type(condition["require_json"]) is not bool:
+            raise ValueError("require_json must be boolean")
     return config
 
 
@@ -160,11 +170,16 @@ def collect_web_metadata(output_items: list[Any]) -> tuple[int, list[str]]:
                 visit(child)
 
     visit(output_items)
-    # Preserve first-seen order while removing duplicates.
     return calls, list(dict.fromkeys(urls))
 
 
-def validate_condition_result(result: dict[str, Any], tool_mode: str) -> None:
+def validate_condition_result(result: dict[str, Any], condition: dict[str, Any]) -> None:
+    """Apply only condition-preregistered mechanical validity checks.
+
+    JSON is a hard validity requirement only when the frozen condition says so.
+    In particular, a scientifically usable web-search response is not discarded
+    solely because citations/tool rendering made the requested JSON text imperfect.
+    """
     base_valid = bool(result.get("valid"))
     text = result.get("raw_output_text")
     parsed: Any = None
@@ -175,13 +190,24 @@ def validate_condition_result(result: dict[str, Any], tool_mode: str) -> None:
             json_valid = isinstance(parsed, dict)
         except json.JSONDecodeError:
             json_valid = False
+
+    require_json = bool(condition["require_json"])
     result["parsed_output_json"] = parsed if json_valid else None
-    result["checks"]["valid_json_object"] = json_valid
+    result["output_format"] = {
+        "json_requested": True,
+        "json_parseable": json_valid,
+        "json_required_for_validity": require_json,
+    }
+    if require_json:
+        result["checks"]["valid_json_object"] = json_valid
+
+    tool_mode = str(condition["tool_mode"])
     if tool_mode == "web_search":
         result["checks"]["web_search_call_present"] = result.get("web_search_call_count", 0) > 0
         result["checks"]["web_source_url_recorded"] = bool(result.get("web_source_urls"))
     else:
         result["checks"]["web_search_not_enabled"] = result.get("web_search_call_count", 0) == 0
+
     result["base_validity_rule"] = BASE_VALIDITY_RULE
     result["validity_rule"] = RESEARCH_VALIDITY_RULE
     result["valid"] = base_valid and all(result["checks"].values())
@@ -199,6 +225,7 @@ def preview(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
                 "execution_order": order,
                 "condition": condition["name"],
                 "tool_mode": condition["tool_mode"],
+                "require_json": condition["require_json"],
                 "max_output_tokens": condition["max_output_tokens"],
                 "developer_sha256": sha256_text(developer_text),
                 "user_text_sha256": sha256_text(user_text),
@@ -231,7 +258,7 @@ def run(config_path: Path, dry_run: bool, model_override: str | None) -> int:
 
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
-        print("OPENAI_API_KEY is not set; refusing to make API calls.", file=os.sys.stderr)
+        print("OPENAI_API_KEY is not set; refusing to make API calls.", file=sys.stderr)
         return 2
 
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
@@ -275,6 +302,7 @@ def run(config_path: Path, dry_run: bool, model_override: str | None) -> int:
             "previous_response_id_used": False,
             "tool_mode": condition["tool_mode"],
             "tools_enabled": condition["tool_mode"] != "none",
+            "require_json": condition["require_json"],
             "store": False,
             "model_requested": config["model"],
             "model_returned": None,
@@ -321,7 +349,7 @@ def run(config_path: Path, dry_run: bool, model_override: str | None) -> int:
             result["output_items"] = output_items
             result["web_search_call_count"] = web_calls
             result["web_source_urls"] = web_urls
-            validate_condition_result(result, str(condition["tool_mode"]))
+            validate_condition_result(result, condition)
             result["response_received_at"] = utc_now()
             result["trial_status"] = "valid" if result["valid"] else "invalid"
         except Exception as exc:
@@ -347,7 +375,7 @@ def run(config_path: Path, dry_run: bool, model_override: str | None) -> int:
                 }
             )
             write_record(output_dir / "manifest.json", manifest, api_key)
-            print(f"Condition {order} {name} {result['trial_status']}; stopped with no replacement.", file=os.sys.stderr)
+            print(f"Condition {order} {name} {result['trial_status']}; stopped with no replacement.", file=sys.stderr)
             return 4
 
         manifest["valid_conditions"] += 1
