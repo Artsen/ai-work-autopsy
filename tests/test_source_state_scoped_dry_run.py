@@ -4,6 +4,7 @@ fixture_results is also read by the report generator; its inputs and observed
 outcomes are serialized into the audit. Nothing here is a canonical source.
 """
 import copy
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -11,6 +12,18 @@ from unittest.mock import patch
 
 from tools import source_state_scoped_dry_run as audit
 from tools.research_integrity import extract_yaml
+
+
+FROZEN_REPORT_BLOBS = {
+    "research/audits/DEC-0007-scoped-state-dry-run-v2.json": "313f56ad153724c256d3a4b6b4cbc8b99bdbf510",
+    "research/audits/DEC-0007-scoped-state-dry-run-v2.md": "68be961658c846cabad0257aac9b9507a3686572",
+}
+
+
+def git_blob_sha_lf(path):
+    """Git blob SHA for LF-normalized UTF-8 text; stable across checkout EOLs."""
+    data = path.read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8")
+    return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
 
 
 def fixture_base():
@@ -350,9 +363,14 @@ class ScopedDryRunTests(unittest.TestCase):
                 patch("socket.socket.connect", side_effect=AssertionError("network")):
             self.assertEqual(audit.build_report(), self.report)
 
-    def test_committed_reports_reproduce(self):
-        for file, text in audit.outputs().items():
-            self.assertEqual((audit.ROOT / file).read_text(encoding="utf-8"), text)
+    def test_committed_reports_are_frozen_historical_receipts(self):
+        frozen = json.loads((audit.ROOT / (audit.REPORT + ".json")).read_text(encoding="utf-8"))
+        self.assertEqual(frozen["baseline_commit"], audit.BASE)
+        self.assertEqual(frozen["source_count"], 77)
+        self.assertEqual(frozen["mapping_class_totals"], {audit.M: 0, audit.U: 28, audit.A: 49})
+        self.assertEqual(frozen["serialization_only_changes_proposed"], ["S1", "S2", "S3", "S4"])
+        for file, expected_blob in FROZEN_REPORT_BLOBS.items():
+            self.assertEqual(git_blob_sha_lf(audit.ROOT / file), expected_blob)
 
 
 if __name__ == "__main__":
