@@ -3,19 +3,21 @@
 ```yaml
 id: DEC-0007
 date: 2026-09-05
-status: proposed
+status: accepted
 title: "Replace overloaded source status with scoped assertions and provenance"
 
 context: >
   The current source schema uses one overloaded status field (`candidate`, `reviewed`, `canonical`, `rejected`). That field
   cannot safely communicate source selection/disposition, exact object identity, review completion, artifact custody,
   current availability, publication/maturity, redistribution posture, or historical correspondence. DR-0002 made those
-  distinctions concrete. A first read-only migration dry run across all 77 current sources then tested an attempted
-  replacement using five flat source-level dimensions. Only 28/77 sources mapped completely under conservative rules;
-  49 had at least one unresolved cell. More importantly, the failures were scope failures, not merely missing metadata.
-  REV-0013 then adversarially reviewed a scoped replacement. Both valid same-model conditions returned REVISE and exposed
-  remaining scalar collapse in object naming, version state, custody/availability, publication, rights, derived summaries,
-  migration validation, and compatibility behavior. The review observations are provenance-distinct but not independent.
+  distinctions concrete. A first read-only dry run across all 77 current sources tested an attempted replacement using five
+  flat source-level dimensions and showed scope collapse rather than merely missing metadata. REV-0013 then adversarially
+  reviewed a scoped replacement; both valid same-model conditions returned REVISE and exposed remaining scalar collapse in
+  object naming, version state, custody/availability, publication, rights, derived summaries, migration validation, and
+  compatibility behavior. After those objections were adjudicated into normative invariants, a second deterministic
+  read-only corpus-plus-fixture dry run tested all 77 sources and 12 adversarial fixtures. The literal candidate YAML still
+  needed four serialization-only bindings, but no normative invariant was shown to require fabricated state, silent scope
+  collapse, opaque catch-all storage, or material provenance loss.
 
 options_considered:
   - option: "Keep the legacy source status field and explain caveats in prose"
@@ -48,22 +50,22 @@ options_considered:
       - "preserves the narrower rejected/excluded source-selection concern without reintroducing a trust lifecycle"
     problems:
       - "more structure and more explicit references"
-      - "requires a compatibility migration, target identifiers, consumer inventory, and bounded synthetic fixtures"
+      - "requires target identifiers, compatibility handling, consumer inventory, and bounded structural fixtures"
       - "useful summary values must be derived rather than hand-authored as authority"
 
 decision: >
-  PROPOSED. Deprecate the single source `status` field as an authority-bearing trust/lifecycle summary. Do not replace it
+  ACCEPTED. Deprecate the single source `status` field as an authority-bearing trust/lifecycle summary. Do not replace it
   with one larger lifecycle state machine or a fixed set of mandatory source-global state enums. Canonical facts must be
   represented at the scope where they are true: source/work identity and exact source objects are separate from review
   events; mutability is separate from lifecycle relations such as supersession; custody/retention assertions are separate
   from time-indexed physical or external-availability observations; source/work kind is separate from repeatable publication
   manifestations and maturity assertions; rights are repeatable scoped project assessments; and historical/discovery
   correspondence remains process-specific provenance. Where the project needs a simple source-selection/disposition value,
-  it must be a deliberately narrow field whose only authority is whether a source is eligible for a specified project use;
-  it must not imply review completion, evidentiary support, quality, version pinning, rights, or availability. Derived
-  summaries are noncanonical views/caches with exact dependencies, derivation semantics, and freshness rules. No source
-  state, provenance receipt, publication label, rights assessment, or structural validation may be treated as evidence that
-  a proposition is true or supported.
+  it must be a deliberately narrow assertion whose only authority is eligibility for a specified project use and exact
+  target. Derived summaries are noncanonical dependency-bound views/caches. No source state, provenance receipt,
+  publication label, rights assessment, or structural validation may be treated as evidence that a proposition is true or
+  supported. This decision accepts the semantic invariants, not a universal public serialization and not an immediate
+  migration of all source records.
 
 why:
   - "The first dry run falsified the five-flat-dimension schema as a safe automatic migration target."
@@ -75,11 +77,12 @@ why:
   - "Rights classifications are only interpretable with target, behavior, scope, conditions, basis, and assessment provenance."
   - "Historical research-artifact correspondence is provenance about two objects/processes, not a source lifecycle stage."
   - "The current validator has a narrow rejected-source consumer, so removing legacy status requires preserving that selection/exclusion meaning separately rather than silently deleting it."
+  - "The second dry run exercised all 77 sources plus 12 adversarial fixtures and found no failure of the normative distinctions; its remaining S1-S4 gaps were serialization bindings already required by those invariants."
 
 rejected_because:
   - "Keeping the legacy scalar is rejected because observed states already violate its implied trust ordering."
   - "The five-flat-enum replacement is rejected because the read-only dry run exposed scope collapse and 49/77 partially unresolved records."
-  - "The first scoped serialization is rejected as normative schema because REV-0013 identified overloaded axes and ambiguous canonical ownership."
+  - "The first scoped YAML is rejected as normative schema because REV-0013 and the second dry run identified overloaded or underspecified bindings."
 
 supersedes: []
 superseded_by: []
@@ -96,17 +99,18 @@ related_commits:
   - 104adac53892a111a1cae3919eb34f29c1231bed
   - 4226d5bc3fc5fd2b86492b866cd4c53c8f5f8506
   - 7078041922845c5a8239001018b7649f034b2518
+  - e75bd75bbef2f65e057415f9c13a14117274a09a
 ```
 
 ## Normative invariants
 
-These invariants are the policy under review. The example serialization later in this file is **not** normative.
+These invariants are the accepted policy. Concrete field names and storage layout are implementation details unless separately accepted.
 
 ### 1. Legacy `status` loses authority; narrow source disposition is separate
 
 During migration, preserve each legacy `status` value and the pre-migration record fingerprint as compatibility/history data. Legacy `status` must not satisfy any new review, version, custody, availability, publication, maturity, rights, or evidentiary gate.
 
-The repository currently has a narrower use for `rejected`: the integrity tooling warns when evidence uses a rejected source. That meaning must not disappear accidentally when the overloaded scalar is retired. If a replacement is needed, define a narrowly scoped source-selection/disposition assertion such as `eligible`, `excluded`, or `unassessed` **for a declared project use**, with basis/provenance. Do not mechanically map `candidate`, `reviewed`, or `canonical` into trust-bearing replacement states. A legacy `rejected` value may only become a new exclusion assertion when the existing record or an explicit adjudication receipt establishes that narrower meaning.
+The repository currently has a narrower use for `rejected`: the integrity tooling warns when evidence uses a rejected source. That meaning must not disappear accidentally when the overloaded scalar is retired. If a replacement is needed, define a narrowly scoped source-selection/disposition assertion such as `eligible`, `excluded`, or `unassessed` **for a declared project use and exact target**, with basis/provenance. Do not mechanically map `candidate`, `reviewed`, or `canonical` into trust-bearing replacement states. A legacy `rejected` value may only become a new exclusion assertion when the existing record or an explicit adjudication receipt establishes that narrower meaning.
 
 ### 2. Object identity is neutral; review is a relation/event
 
@@ -125,7 +129,7 @@ At minimum preserve separately:
 - version/revision identity and its basis;
 - representation identity such as fingerprint or immutable commit where available;
 - mutability/stability assertion, if known;
-- lifecycle relations such as `superseded_by`, each with its own target/basis when applicable.
+- lifecycle relations such as `superseded_by`, each with its own target, basis, and receipt/provenance when applicable.
 
 A project SHA-256 snapshot proves identity of the retained bytes, not upstream immutability. A mutable landing page does not erase the identity of a separately pinned commit/specification.
 
@@ -170,11 +174,12 @@ Relationships such as a DR-0002 discovery citation versus the exact object later
 
 A derived summary may exist only as a view/cache over canonical assertions. It must record enough information to reproduce or invalidate it:
 
-- exact dependency identifiers and relevant revisions/fingerprints;
+- exact dependency identifiers paired with the relevant revision/fingerprint semantics;
 - target-set selection semantics;
 - derivation rule identifier/version;
 - computation/as-of time when time-sensitive;
-- the predicate/consumer contract for which the summary is valid.
+- the named predicate/consumer contract for which the summary is valid;
+- explicit noncanonical/view authority.
 
 A dependency change invalidates or requires recomputation of the summary. A summary valid for one target set or predicate cannot satisfy a differently scoped gate. "Lossless for the consumer" is not sufficient policy language by itself.
 
@@ -190,138 +195,47 @@ Once the new representation is authoritative, deterministic validation must enfo
 
 The precise validator implementation, severity policy, and accepted-decision gates belong to Research Integrity V1.2. These checks establish structural agreement and provenance only; they do not infer source truth, evidence support, quality, independence, or legal correctness.
 
-## Non-normative candidate serialization for the second dry run
+## Serialization disposition after the second dry run
 
-The second dry run needs a concrete representation to test. This example is a **test serialization**, not an accepted public schema. Field names may change if the dry run demonstrates a better representation while preserving the normative invariants above.
+DEC-0007 does **not** canonize one universal YAML schema. The second dry run demonstrated that the earlier illustrative YAML was insufficient without four bindings. Those findings are accepted as serialization constraints because they directly implement the normative invariants above rather than add new semantic policy:
 
-```yaml
-source_disposition:
-  assessments:
-    - use: evidence_selection
-      state: eligible | excluded | unassessed
-      basis: ""
-      receipt: ""
+1. **S1 — typed target and receipt binding.** Any implementation must provide unique typed target identities for the source record/work, source objects/representations, evidence sets, publication manifestations, process relations, and other referenced targets as needed. Revision/fingerprint identity must be bound to the intended target. Canonical receipt ownership must be explicit; projections reference the canonical receipt rather than silently duplicating authority. Source/work kind and compatibility/history data remain separate concerns.
+2. **S2 — lifecycle edges carry provenance.** Supersession and similar lifecycle relations are edges with their own target, basis, and receipt/provenance. They are not bare IDs and are never folded into mutability.
+3. **S3 — disposition is target-scoped.** A selection/exclusion assessment must identify the target to which the declared project use applies, in addition to use, state, basis, and receipt.
+4. **S4 — derived dependencies are paired and consumer-bound.** A derived view records each dependency as a target/revision pair, plus exact target-set semantics, derivation identity/version, noncanonical authority, and the named consumer contract. Freshness is evaluated by reselecting the dependency set and comparing all relevant revisions.
 
-source_objects:
-  - object_id: ""
-    roles: []
-    identity:
-      version_identifier: ""
-      fingerprints: []
-      immutable_commit: ""
-      locators: []
-    mutability:
-      state: immutable | mutable | unknown
-      basis: ""
-    lifecycle_relations:
-      superseded_by: []
+The dry-run implementation under `tools/source_state_scoped_dry_run.py` is evidence that these constraints can be represented deterministically for the tested corpus/fixtures. Its internal representation is not automatically the repository's final migration schema.
 
-review_provenance:
-  reviews:
-    - target:
-        kind: source_record | source_object | evidence_set | other
-        ids: []
-        fingerprints: []
-      actor: human | model | mixed | unknown
-      model: ""
-      run_id: ""
-      blind_to_prior_reasoning: true | false | unknown
-      criteria: ""
-      result: pass | revise | dispute | unknown
-      reviewed_at: ""
+## Second dry-run result and adjudication basis
 
-custody_assertions:
-  - target_id: ""
-    assertion: retained | not_retained_by_policy | unknown
-    basis: ""
-    asserted_at: ""
+The second read-only audit is preserved at:
 
-observations:
-  - target_id: ""
-    kind: physical_verification | external_availability
-    locator: ""
-    method: ""
-    result: present | absent | available | unavailable | inconclusive | unknown
-    observed_at: ""
+- `research/audits/DEC-0007-scoped-state-dry-run-v2.json`
+- `research/audits/DEC-0007-scoped-state-dry-run-v2.md`
+- `research/audits/DEC-0007-scoped-state-dry-run-v2-validation.md`
+- commit `e75bd75bbef2f65e057415f9c13a14117274a09a`
 
-publication_manifestations:
-  - target_id: ""
-    form: ""
-    venue_or_body: ""
-    maturity_label: ""
-    maturity_basis: ""
+It tested all 77 current source records plus 12 bounded synthetic/adversarial fixtures.
 
-rights_assessments:
-  - target_id: ""
-    behavior: ""
-    project_posture: redistribution_confirmed | limited_excerpt_only | metadata_only | unclear
-    license: ""
-    conditions: ""
-    exclusions: ""
-    terms_urls: []
-    basis: ""
-    assessor_or_process: ""
-    assessed_at: ""
+Source-level mapping classes use the **highest required action**, so `mechanical: 0` is not evidence that nothing is mechanically representable. The same report contains 1,116 mechanical assertions, 506 unresolved/unassessed slots, and 49 adjudication-required slots. The 49 adjudication-required slots are 47 existing rights blocks whose prose scope/behavior cannot safely be assigned to exact component targets without judgment, plus two legacy final/alternative-manuscript target selections. These are legitimate migration/adjudication limits rather than failures of the accepted policy.
 
-historical_correspondence:
-  - target_process: ""
-    status: exact | version_correspondence_only | unresolved | mismatch
-    basis: ""
-    source_object_ids: []
-    target_object_ids: []
+The dry run also:
 
-derived_views:
-  - predicate: ""
-    dependency_ids: []
-    dependency_fingerprints: []
-    target_set_rule: ""
-    derivation_id: ""
-    derivation_version: ""
-    computed_at: ""
-```
+- accounted for all 5,741 source YAML leaves exactly once across proposed structure, compatibility/history, canonical receipt references, unresolved/unassessed, and adjudication-required categories;
+- passed all 12 required adversarial fixtures, including expected structural rejection cases;
+- produced zero per-record structural errors under S1-S4 and globally unique target IDs;
+- preserved EVD review as review of its canonical exact target rather than promoting it to source/object review;
+- kept custody assertions separate from fresh observations;
+- preserved component rights conflicts, multiple publication manifestations, immutable-plus-superseded objects, historical mismatch/correction, narrow exclusion, and derived-view invalidation without cross-axis promotion;
+- reported the S1-S4 limitations explicitly instead of hiding them in raw text or `unknown` values.
 
-Notes for this test serialization:
-
-- an absent rights assessment is `unassessed`; `unassessed` is therefore not required as a rights-assessment result row;
-- empty timestamps are permitted when the tracked metadata does not establish a time; migration must not invent one;
-- roles are non-exclusive;
-- free text may preserve source-native labels/basis but cannot be used as an opaque dumping ground to claim structural representability;
-- the second dry run may propose a smaller serialization if it demonstrates that the same normative distinctions are preserved losslessly.
-
-## What the first dry run established
-
-The read-only V2 audit remains frozen at:
-
-- `research/audits/DEC-0007-source-state-dry-run.md`
-- `research/audits/DEC-0007-source-state-dry-run.json`
-- commit `4226d5bc3fc5fd2b86492b866cd4c53c8f5f8506`
-
-Under the now-rejected five-flat-dimension proposal:
-
-- 28/77 sources mapped completely;
-- 49/77 had at least one unresolved cell;
-- unresolved cells: review 29, version 25, artifact 30, publication 30, rights 30;
-- 47 DR-0002 records had tracked local-retention assertions, but those assertions were not fresh physical existence/hash checks;
-- all 47 DR-0002 rights classifications mapped only while license/scope/conditions remained attached;
-- the other 30 legacy sources did not contain enough explicit metadata for lossless automatic rights/review/artifact migration;
-- composite version targets and publication kind/maturity conflicts were observed directly;
-- there were no clean positive current-corpus fixtures for some exact external-only/unavailable cases.
-
-The correct conclusion is not `fill in 49 records by hand`. It is that missing, unassessed, scoped, composite, and time-bound facts must remain representable without pretending they were known.
-
-## REV-0013 adjudication effect
-
-REV-0013's valid replacement run (`20260906T174444Z-ffb2c225`) produced REVISE in both blind and informed conditions. The two calls used the same model/configuration family and are not independent evidence. Their objection structures strongly overlapped, but the reason to revise is the substance of the objections, not reviewer count.
-
-The accepted material criticisms are addressed above: neutral object identity; separate mutability/supersession; separate custody assertions and observations; repeatable publication manifestations; scoped rights assessments; dependency-bound derived views; mandatory structural invariants; explicit migration fixtures/oracles; and compatibility exit rules. A separate adjudication record preserves the normalized objection-by-objection disposition.
-
-No additional reviewer call is required merely because the policy was revised. The next falsification gate is the second read-only corpus/fixture dry run.
+No normative distinction was shown to be impossible or unsafe to represent. Therefore the policy passes its acceptance gate. The earlier literal candidate serialization does not.
 
 ## Compatibility and migration policy
 
-Do **not** hand-edit source records or authorize a canonical migrator yet.
+Acceptance does **not** authorize hand-editing all source records or a blanket migration merely to make the corpus look uniform. Implementation should be driven by concrete consumers and may be incremental.
 
-A later migration must:
+Any authorized migration must:
 
 1. preserve every legacy `status` value and pre-migration source fingerprint as compatibility/history data;
 2. treat legacy `status` as non-authoritative for every new predicate from the moment the new representation becomes authoritative;
@@ -332,7 +246,8 @@ A later migration must:
 7. generate a proposed patch plus per-record migration receipt before changing canonical files;
 8. make no claim-support, EVD-state, or decision-state changes as a side effect;
 9. remain deterministic and reversible until the compatibility exit conditions pass;
-10. preserve any narrow source exclusion/selection behavior currently supplied by legacy `rejected` before retiring that legacy consumer.
+10. preserve any narrow source exclusion/selection behavior currently supplied by legacy `rejected` before retiring that legacy consumer;
+11. distinguish migration mechanics from the 49 source-level judgments currently requiring new adjudication rather than forcing those judgments into a bulk transformation.
 
 ### Compatibility exit conditions
 
@@ -347,35 +262,10 @@ The compatibility window ends only after all of the following are true:
 
 The compatibility field may then be archived or removed in a separate authorized change. No fixed date is required.
 
-## Second dry-run acceptance gate
+## Implementation boundary
 
-Before accepting DEC-0007 or changing canonical source records, run a second **read-only** test against the normative invariants and candidate serialization.
+The accepted decision is a semantic contract, not a mandate to build a universal provenance platform or to normalize every historical fact immediately.
 
-The test must include both the complete 77-source corpus and bounded synthetic/adversarial fixtures for distinctions not adequately exercised by the live corpus.
+The next implementation work should identify the smallest concrete consumers that need these semantics. Research Integrity V1.2 may consume the target/fingerprint/disposition/derived-dependency invariants it actually needs. Publication, custody, rights, or other structures should not be made mandatory merely because DEC-0007 can describe them; they should become authoritative when a real repository consumer requires them and the corresponding migration/adjudication cost is justified.
 
-Required fixture classes include at least:
-
-1. multi-object bundle with different roles/versions;
-2. zero-EVD source and a source whose EVD target set changes;
-3. immutable object that is also superseded;
-4. retained assertion without fresh verification;
-5. external exact-artifact available, unavailable, and inconclusive observations;
-6. component-specific rights with conflicting postures/conditions;
-7. one work with multiple publication manifestations/maturity labels;
-8. historical discovery mismatch followed by corrected current object;
-9. narrow source exclusion/disposition behavior independent of review/quality;
-10. derived view invalidation after a dependency revision.
-
-The dry run must produce:
-
-- a per-record/per-fixture mapping report with exact repository receipts;
-- explicit classification of each mapping as mechanical, unresolved/unassessed, or requiring new human adjudication;
-- round-trip accounting showing that material legacy metadata/provenance is preserved or deliberately referenced rather than hidden in opaque free text;
-- structural checks for unique/resolvable targets, exact receipt targets, scope references, and derived-view dependencies;
-- a report of which normative distinctions could not be represented without fabrication or scope collapse.
-
-Passing does **not** require every legacy fact to become known. It does require that the model can represent each corpus case and fixture without fabricated state, silent scope collapse, opaque catch-all dumping, or loss of material provenance. Human/orchestrator adjudication remains required for semantic-loss questions a deterministic tool cannot decide.
-
-Only after that dry run and adjudication should DEC-0007 be accepted or rejected. Migration authorization remains a separate decision.
-
-The orchestrator owns policy, review design, and adjudication. Astra/Codex is needed only for the local/private corpus simulation and later mechanical migration if explicitly authorized.
+A canonical source migration remains a separate authorized change with its own patch/receipts/tests. DEC-0007 acceptance alone does not authorize it.
