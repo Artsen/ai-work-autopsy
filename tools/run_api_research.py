@@ -22,7 +22,11 @@ from typing import Any
 
 import yaml
 
-from tools.run_api_review import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.run_api_review import (  # noqa: E402
     VALIDITY_RULE as BASE_VALIDITY_RULE,
     client_policy,
     create_client,
@@ -35,7 +39,6 @@ from tools.run_api_review import (
     write_record,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 RESEARCH_VALIDITY_RULE = "response-envelope-plus-condition-v1"
 
 
