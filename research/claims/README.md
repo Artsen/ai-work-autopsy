@@ -9,10 +9,12 @@ In the current ledger, **supported** means: **supported at its current wording a
 | ID | Claim | Status |
 |---|---|---|
 | CLM-0001 | A separate AI review should not be assumed to provide independent scrutiny or improved accuracy merely because it is another model call | supported |
-| CLM-0002 | Routine direct human-AI assistance was not uniformly superior to alternative arrangements in the reviewed experiments | supported |
+| CLM-0002 | Routine direct human-AI assistance is not uniformly superior to alternative arrangements; augmentation does not imply synergy | supported |
 | CLM-0003 | Information being available, retained, or retrieved is not equivalent to reliable use of the relevant and current information | supported |
 | CLM-0004 | Verifier type alone does not determine verification quality; verifier adequacy should be judged against what the check actually establishes | supported |
-| CLM-0005 | AI should not be assumed to have uniform effects across tasks, workers, or workflows; deployment should remain testable and revisable | supported |
+| CLM-0005 | AI effects should not be assumed to transfer uniformly across tasks, populations, assistance designs, outcomes, or time horizons | supported |
+| CLM-0006 | Better assisted performance does not by itself establish better later unaided human performance | supported |
+| CLM-0007 | Individual or local gains do not by themselves establish collective or organizational improvement | supported |
 
 ## Rules
 

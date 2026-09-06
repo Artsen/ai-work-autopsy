@@ -14,18 +14,23 @@ class SourceStateDryRunTests(unittest.TestCase):
     def setUpClass(cls):
         cls.report = build_report()
         cls.rows = {r['id']: r for r in cls.report['records']}
+        cls.frozen = json.loads((ROOT / (REPORT + '.json')).read_text(encoding='utf-8'))
+        cls.frozen_rows = {r['id']: r for r in cls.frozen['records']}
 
-    def test_all_77_sources_and_count_totals(self):
-        self.assertEqual(self.report['source_count'], 77)
-        self.assertEqual(len(self.rows), 77)
-        self.assertEqual(self.report['legacy_status_counts'], {'candidate': 49, 'canonical': 22, 'reviewed': 6})
-        self.assertEqual(self.report['unresolved_counts'], {'review_status': 29, 'version_status': 25, 'artifact_status': 30, 'publication_status': 30, 'rights_status': 30})
-        for dim, counts in self.report['counts'].items():
+    def test_original_77_source_counts_remain_frozen(self):
+        self.assertEqual(self.frozen['source_count'], 77)
+        self.assertEqual(len(self.frozen_rows), 77)
+        self.assertEqual(self.frozen['legacy_status_counts'], {'candidate': 49, 'canonical': 22, 'reviewed': 6})
+        self.assertEqual(self.frozen['unresolved_counts'], {'review_status': 29, 'version_status': 25, 'artifact_status': 30, 'publication_status': 30, 'rights_status': 30})
+        for dim, counts in self.frozen['counts'].items():
             self.assertEqual(set(counts), set(ENUMS[dim]) | {'UNRESOLVED'})
             self.assertEqual(sum(counts.values()), 77)
+        # New legitimate sources may be added after this historical audit; that must not rewrite its sample size.
+        self.assertGreaterEqual(self.report['source_count'], self.frozen['source_count'])
+        self.assertTrue(set(self.frozen_rows).issubset(self.rows))
 
     def test_historical_report_is_a_frozen_self_consistent_receipt(self):
-        """Later policy/tooling changes must not rewrite the completed V1 audit."""
+        """Later policy/tooling and source additions must not rewrite the completed V1 audit."""
         json_path = ROOT / (REPORT + '.json')
         md_path = ROOT / (REPORT + '.md')
         committed_text = json_path.read_text(encoding='utf-8')
@@ -37,7 +42,7 @@ class SourceStateDryRunTests(unittest.TestCase):
         self.assertEqual(md_path.read_text(encoding='utf-8'), render_markdown(committed))
         self.assertIn('decisions/DEC-0007-separate-source-state-dimensions.md', committed['input_sha256_lf_utf8'])
 
-    def test_every_receipt_resolves_to_exact_current_metadata(self):
+    def test_live_receipts_resolve_to_exact_current_metadata(self):
         cache = {}
         for row in self.report['records']:
             receipts = list(row['preserve_without_lifecycle_conversion'])
@@ -51,7 +56,7 @@ class SourceStateDryRunTests(unittest.TestCase):
                     cache[file] = json.loads((ROOT / file).read_text(encoding='utf-8')) if file.endswith('.json') else extract_yaml(ROOT / file)
                 self.assertEqual(receipt['value'], pointer(cache[file], receipt['pointer']))
 
-    def test_dry_run_never_writes_or_connects(self):
+    def test_live_dry_run_never_writes_or_connects(self):
         with patch.object(Path, 'write_text', side_effect=AssertionError('write')), \
              patch.object(Path, 'write_bytes', side_effect=AssertionError('write')), \
              patch('socket.socket.connect', side_effect=AssertionError('network')):
@@ -117,13 +122,13 @@ class SourceStateDryRunTests(unittest.TestCase):
                 for artifact in correction['value']['mismatch_pdf_evidence']:
                     self.assertNotIn(artifact['sha256'], source['reviewed_object']['reviewed_representation_sha256'])
 
-    def test_ambiguity_list_and_exact_future_file_targets(self):
-        self.assertEqual(len(self.report['ambiguous_records']), 49)
-        self.assertEqual(self.report['fully_resolved_sources'], 28)
-        self.assertEqual({r['id'] for r in self.report['ambiguous_records']}, {r['id'] for r in self.report['records'] if r['unresolved_dimensions']})
-        for file in self.report['later_migration_files']:
+    def test_original_ambiguity_and_migration_target_list_remain_frozen(self):
+        self.assertEqual(len(self.frozen['ambiguous_records']), 49)
+        self.assertEqual(self.frozen['fully_resolved_sources'], 28)
+        self.assertEqual({r['id'] for r in self.frozen['ambiguous_records']}, {r['id'] for r in self.frozen['records'] if r['unresolved_dimensions']})
+        for file in self.frozen['later_migration_files']:
             self.assertTrue((ROOT / file).is_file())
-        self.assertNotIn('decisions/DEC-0007-separate-source-state-dimensions.md', self.report['later_migration_files'])
+        self.assertNotIn('decisions/DEC-0007-separate-source-state-dimensions.md', self.frozen['later_migration_files'])
 
 
 if __name__ == '__main__':
