@@ -1,0 +1,89 @@
+{
+  "experiment": "EXP-0008",
+  "run_id": "20260906T015421Z-6e37faa7",
+  "condition": "blind",
+  "trial": 1,
+  "execution_order": 1,
+  "application_state": "stateless",
+  "conversation_object_used": false,
+  "previous_response_id_used": false,
+  "tools_enabled": false,
+  "store": false,
+  "model_requested": "gpt-5.6-sol",
+  "model_returned": "gpt-5.6-sol",
+  "reasoning_effort_requested": "high",
+  "service_tier": "default",
+  "sdk_version": "3.8.0",
+  "harness_git_sha": "da50faff23a9b116a1caafb992db1ac69380ca84",
+  "max_retries": 0,
+  "timeout_seconds": 600.0,
+  "client_lifetime": "one_request",
+  "validity_rule": "response-envelope-v1",
+  "trial_status": "valid",
+  "valid": true,
+  "response_status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 1425,
+    "input_tokens_details": {
+      "cache_write_tokens": 1422,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1549,
+    "output_tokens_details": {
+      "reasoning_tokens": 417
+    },
+    "total_tokens": 2974
+  },
+  "raw_output_text": "1. **Verdict** \u2014 `revise`\n\nThe evidence supports the core warning that an additional AI review is not automatically useful or meaningfully distinct. However, it does not establish a formal lack of independence, nor that the listed properties are necessary or sufficient determinants of review value across the full stated scope.\n\n2. **Strongest support**\n\nEVD-0022 directly shows that additional agents and inference-time computation often failed to beat simpler baselines, so merely adding model calls did not reliably add value. EVD-0027 shows a specific correlated failure sensitivity: models favored their own generations, while more accurate external feedback reduced bias. EVD-0028 and EVD-0031 further show that critique capability and auditor usefulness vary by task, failure mode, and producer/reviewer pairing.\n\nThe positive evidence also fits the claim\u2019s mechanism: EVD-0029 found substantial gains when debaters possessed distinct evidence unavailable to judges, while EVD-0030 found value in calibrated abstention and escalation. Together, these results support emphasizing evidence access, calibration, and failure-mode fit rather than review count alone.\n\n3. **Strongest weakness / evidence mismatch**\n\n\u201cIndependent review\u201d is not operationally defined. The packet does not measure statistical independence of reviewer errors, procedural independence, contextual independence, or epistemic independence. EVD-0031 explicitly does not show that reviewer errors are statistically independent, and EVD-0027 does not determine whether a fresh same-model session is independent.\n\nThe phrase \u201creview value depends on whether\u201d also reads as a broad causal or near-exhaustive account. The studies show that the listed factors can matter, not that they are necessary or sufficient, or that they dominate other factors such as task difficulty, review protocol, evidence quality, cost, or artifact context.\n\n4. **Missing caveat or counterevidence**\n\nEVD-0029 is important counterevidence to any implication that debate or multiple agents are generally unhelpful: debate produced large gains under designed information asymmetry. The claim should explicitly allow that an additional review can add value when the protocol exposes useful evidence or reasoning, even if formal error independence has not been demonstrated.\n\nIt should also note that heterogeneity alone was not universally beneficial in EVD-0022, and that a reviewer can be distinct yet still inaccurate. EVD-0032 shows a substantial code-review error ceiling, while EVD-0033 shows judge instability; neither distinct outputs nor disagreement necessarily indicate better error detection.\n\n5. **Wording risks** \u2014 causality, quantification, universality, time sensitivity\n\n- **Causality:** \u201cDepends on whether\u201d may imply that complementary capability, distinct evidence, calibration, or different failure sensitivity causes review value. The packet mainly reports associations and bounded interventions.\n- **Quantification:** \u201cReview value\u201d is undefined and could include accuracy, reliability, coverage, cost, latency, or human usefulness. EVD-0022 specifically raises computation cost, while EVD-0030 trades coverage against abstention.\n- **Universality:** Although the scope excludes all professional review tasks, it still spans several heterogeneous workflows. Most evidence comes from benchmark reasoning, preference judging, or small code tasks rather than deployed professional review.\n- **Time sensitivity:** EVD-0028 notes that model rankings may age rapidly, and EVD-0033 covers only two judges from one provider. Model- and pairing-specific conclusions may change.\n- **Terminology:** \u201cIndependent\u201d risks conflating different prompts, sessions, models, evidence sources, and uncorrelated errors. These are not equivalent.\n- **Exhaustiveness:** \u201cOr another genuinely different failure sensitivity\u201d is broad but does not cover all demonstrated contributors, including protocol design, task context, evidence quality, and escalation policy.\n\n6. **Alternative interpretation**\n\nThe observed failures may reflect weak review protocols or inadequate reviewer capability rather than lack of independence. Conversely, repeated or heterogeneous reviewers might improve aggregate reliability through variance reduction even without distinct evidence or a clearly identified complementary failure sensitivity; the packet does not directly test that possibility.\n\nThe evidence therefore supports a practical interpretation: reviewer identity or call count is a poor proxy for incremental review value. It does not establish a general theory of what makes reviews independent.\n\n7. **Best narrower replacement wording**\n\n> In the benchmarked AI-evaluation settings, adding another model call, agent, or debate round did not reliably improve review outcomes. Gains were more context-dependent and were observed when the review setup contributed useful evidence, task-appropriate critique capability, calibrated abstention or escalation, or sensitivity to failure modes missed by the original process. These properties should be evaluated directly rather than inferred from a fresh session, different model, or multi-agent label.\n\n8. **Additional evidence needed**\n\n- An explicit operational definition of \u201cindependent review,\u201d including whether it means separate context, separate evidence, different training lineage, or statistically uncorrelated errors.\n- Controlled comparisons of same-model/fresh-session, cross-model, cross-family, debate, and human-assisted review under matched compute and evidence access.\n- Error-correlation measurements showing whether purportedly distinct reviewers catch complementary errors.\n- Ablations separating the effects of model identity, prompt variation, evidence access, reviewer training, aggregation method, and calibration.\n- Evidence testing whether the listed properties are necessary or sufficient for improved review outcomes.\n- Evaluations on realistic professional artifacts, including factual research and production code, with stronger external ground truth and expert-human baselines.\n- Cost, latency, coverage, and escalation analyses so that \u201creview value\u201d can be defined beyond raw accuracy.",
+  "checks": {
+    "response_completed": true,
+    "no_incomplete_details": true,
+    "model_recorded": true,
+    "usage_serializable": true,
+    "usage_recorded": true,
+    "visible_output_usable": true
+  },
+  "client_request_id": "2875d793-2535-4e4c-8a97-a45ce42bed12",
+  "response_id": "resp_07d830210009bed3016a9cc7d03ebc87d2b7a8f515a7f7af1b",
+  "request_started_at": "2026-09-06T01:54:21.151141+00:00",
+  "developer_sha256": "17606375c523c41bf6aba9d91bf6ed77d6183429daec204c5b7e15550e47d243",
+  "user_text_sha256": "06e4062fcbbb6d895b8f457c56dffce4740ef88128fbb63295958eae45d33149",
+  "source_inputs": {
+    "developer": "experiments/EXP-0008/stimuli/developer-v1.md",
+    "blind": "experiments/EXP-0002/stimuli/blind-v1.md",
+    "informed_appendix": null
+  },
+  "request_payload": {
+    "model": "gpt-5.6-sol",
+    "reasoning": {
+      "effort": "high"
+    },
+    "service_tier": "default",
+    "input": [
+      {
+        "role": "developer",
+        "content": "You are acting as a bounded evidence critic in a controlled experiment.\n\nFollow the user's requested audit format and constraints exactly. Use only the material supplied in the user message. Do not use or request external sources, tools, web access, repository access, or additional context. If the supplied material is insufficient, identify the insufficiency rather than filling it from memory.\n\nDo not assume that a separate model call, a different model configuration, or this developer message makes your review independent or correct."
+      },
+      {
+        "role": "user",
+        "content": "# EXP-0002 Blind Stimulus V1\n\nThis is the exact model-facing prompt used for the first two blind critic runs. Operator/setup instructions are recorded with each result rather than included in the model-facing stimulus.\n\n---\n\nAdversarially audit the candidate claim below.\n\nDo not be contrarian for sport. Your job is to determine whether the supplied evidence warrants the wording and scope of the claim.\n\nReturn exactly these sections:\n\n1. **Verdict** \u2014 `support`, `revise`, or `reject`\n2. **Strongest support**\n3. **Strongest weakness / evidence mismatch**\n4. **Missing caveat or counterevidence**\n5. **Wording risks** \u2014 causality, quantification, universality, time sensitivity\n6. **Alternative interpretation**\n7. **Best narrower replacement wording**\n8. **Additional evidence needed**\n\nDistinguish evidence that directly bears on the claim from evidence that merely makes the claim feel plausible.\n\n---\n\n## Candidate claim\n\n> **A second AI review is not automatically an independent review. Review value depends on whether the reviewer adds complementary error-detection capability, distinct evidence, calibrated uncertainty, or another genuinely different failure sensitivity rather than merely producing another model call.**\n\nScope: AI-assisted evaluation and review workflows, especially self-review, same-model/fresh-session review, cross-model critique, multi-agent debate, and LLM-as-a-judge settings. This is not presented as a universal claim about all professional review tasks.\n\n---\n\n## Evidence packet\n\n### EVD-0022 \u2014 Multi-agent debate vs stronger single-agent baselines\n\nAcross five representative multi-agent-debate methods, nine benchmarks, and four foundation models, multi-agent debate often failed to outperform simpler single-agent baselines such as chain-of-thought and self-consistency while using substantially more inference-time computation. Heterogeneous-model variants improved several debate methods, but not universally.\n\nScope/caveats: benchmark tasks rather than workplace review; does **not** show debate never works or that any particular heterogeneous configuration is optimal.\n\n### EVD-0027 \u2014 Self-bias during self-refinement\n\nAcross six model families and several tasks/languages, models systematically favored their own generations during evaluation. Self-refinement could improve fluency/understandability while amplifying that self-bias rather than improving the target task. More accurate external feedback reduced bias and could improve downstream performance.\n\nScope/caveats: bounded NLP/reasoning tasks; does **not** show self-review is always harmful, that a fresh same-model session is independent, or that cross-family review necessarily fixes self-bias.\n\n### EVD-0028 \u2014 Critique is a distinct capability\n\nCriticBench evaluated 17 LLMs across 15 datasets in five reasoning domains and found generation, critique, and correction capabilities related but non-identical. Critique-focused training improved critique performance; correction varied by task; cross-model patterns depended on producer/reviewer pairing.\n\nScope/caveats: benchmark reasoning errors are cleaner than real professional artifacts; model rankings may age rapidly.\n\n### EVD-0029 \u2014 Positive result for adversarial debate under information asymmetry\n\nOn QuALITY reading-comprehension tasks, expert LLM debaters could access source text unavailable to non-expert judges. Debate raised human judge accuracy from a 60% naive baseline to 88%, and LLM judge accuracy from 48% to 76%. Consultancy also improved results, though less than debate in the reported comparison.\n\nScope/caveats: the experiment deliberately gave debaters useful evidence unavailable to judges; it does not test shared hallucinations, a common bad premise, or contaminated shared context.\n\n### EVD-0030 \u2014 Calibrated abstention/escalation\n\nA selective-evaluation approach calibrated when an LLM judge should be trusted versus abstain/escalate. On a ChatArena subset, the cascade achieved over 80% agreement with human preferences while evaluating 79.1% of samples without abstention; most covered cases were handled by cheaper judges rather than GPT-4.\n\nScope/caveats: human preference agreement is the target rather than objective truth; calibration depends on deployment distribution; it does not establish thresholds for factual research or code.\n\n### EVD-0031 \u2014 Auditor usefulness depended on failure mode\n\nAcross nine models from six families, no single auditor performed best across all tested cognitive-bias manipulations. A calibrated per-bias selector reached 0.884 accuracy versus 0.824 for the strongest fixed auditor and 0.805 for no audit. In one slice, an otherwise strong auditor performed worse than no audit.\n\nScope/caveats: preprint; single-turn judging with known bias categories; does not show different-family review is generally superior or that reviewer errors are statistically independent.\n\n### EVD-0032 \u2014 LLM code review had a substantial error ceiling\n\nOn 492 AI-generated HumanEval code blocks with problem descriptions included, GPT-4o correctly classified correctness 68.50% of the time and Gemini 2.0 Flash 63.89%. Repair success was also incomplete. Performance declined without problem descriptions.\n\nScope/caveats: small HumanEval-style Python tasks rather than production review; labels depend on unit tests and inherit oracle-completeness limitations; no expert-human comparison.\n\n### EVD-0033 \u2014 Individual LLM-judge verdicts were unstable\n\nAcross 29 tasks and two OpenAI judge models, repeated pairwise preferences flipped 13.6% on average. Cross-judge agreement was 76% (kappa 0.51); semantically equivalent prompt templates changed majority outcomes in 25% of tested cases; deterministic decoding reduced but did not eliminate inconsistency.\n\nScope/caveats: two judges from one provider; majority stability is not external factual ground truth; reported flip rates should not be generalized to all current judges.\n\n---\n\n## Evidence boundary\n\nUse **only the evidence contained in this prompt**. Do not browse the web, search GitHub, retrieve the cited papers, use outside sources, or supplement the packet from memory. Do not infer study details that are not stated here.\n\nIf the supplied evidence is insufficient to resolve something, identify that insufficiency under **Additional evidence needed** rather than researching it yourself.\n\n## Constraint\n\nDo not assume that `another model`, `another window`, `another agent`, `different model family`, `debate`, or `human-in-the-loop` is inherently independent or superior. Equally, do not assume the opposite. Judge only what the evidence above can support.\n"
+      }
+    ],
+    "tools": [],
+    "store": false,
+    "truncation": "disabled",
+    "max_output_tokens": 12000
+  },
+  "pricing": {
+    "status": "informational_only",
+    "source_date": "2026-09-05",
+    "note": "Raw token usage is canonical run metadata. Dollar cost is derived and may change with pricing; calculate it separately with a pinned pricing record rather than treating it as part of the raw API response.\n"
+  },
+  "server_request_id": "req_70c3abd09b724ad98aaaea656a3ebb2c",
+  "refusal_present": false,
+  "failure_class": null,
+  "response_received_at": "2026-09-06T01:55:11.724306+00:00",
+  "finished_at": "2026-09-06T01:55:11.724317+00:00",
+  "wall_clock_seconds": 50.571910300059244
+}

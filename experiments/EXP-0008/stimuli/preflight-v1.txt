@@ -1,0 +1,2 @@
+This is an API compatibility check, not a research review or experimental trial.
+Return exactly API_PREFLIGHT_OK as plain text, with no explanation or additional content.

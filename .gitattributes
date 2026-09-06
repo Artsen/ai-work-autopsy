@@ -1,0 +1,4 @@
+# Preserve exact research-artifact bytes across Windows staging and checkout.
+experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/*.json -text
+experiments/EXP-0008/preflight/*/preflight.json -text
+experiments/EXP-0008/analysis/** -text
