@@ -13,7 +13,6 @@ import hashlib
 import json
 import random
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +23,7 @@ EVIDENCE_DIR = ROOT / "research" / "evidence"
 OUTPUT_DIR = ROOT / "experiments" / "EXP-0009" / "stimuli"
 CORPUS_PATH = OUTPUT_DIR / "blind-corpus-v1.json"
 MANIFEST_PATH = OUTPUT_DIR / "blind-corpus-v1.manifest.json"
+BUILDER_PATH = ROOT / "tools" / "build_exp0009_blind_corpus.py"
 SEED = 9009
 SCHEMA = "exp-0009-framework-blind-corpus-v1"
 
@@ -58,15 +58,6 @@ LEAK_PATTERNS = {
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def git_sha() -> str | None:
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
-        ).strip()
-    except Exception:
-        return None
 
 
 def extract_yaml(path: Path) -> dict[str, Any]:
@@ -144,10 +135,12 @@ def build() -> tuple[dict[str, Any], dict[str, Any]]:
         raise RuntimeError(f"framework/project-state leak detected in blind corpus: {sorted(leaks)}")
 
     included_ids = [str(record["id"]) for record in records]
+    builder_text = BUILDER_PATH.read_text(encoding="utf-8")
+    input_set_text = json.dumps(input_receipts, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     manifest = {
         "schema": SCHEMA + "-manifest",
         "builder": "tools/build_exp0009_blind_corpus.py",
-        "builder_git_sha": git_sha(),
+        "builder_sha256_lf_utf8": sha256_text(builder_text),
         "selection_rule": corpus["selection_rule"],
         "allowed_fields": list(ALLOWED_FIELDS),
         "shuffle_seed": SEED,
@@ -156,11 +149,14 @@ def build() -> tuple[dict[str, Any], dict[str, Any]]:
         "included_ids_in_stimulus_order": included_ids,
         "excluded_nonreviewed": excluded,
         "input_sha256_lf_utf8": input_receipts,
+        "input_set_sha256": sha256_text(input_set_text),
         "corpus_sha256_lf_utf8": sha256_text(corpus_text),
         "leak_checks": {name: "pass" for name in LEAK_PATTERNS},
         "notes": [
             "The manifest is not supplied to the blind clustering model.",
             "EVD count is not evidence-independence count; source_id remains in the corpus for source-family accounting.",
+            "The manifest fingerprints the builder and every EVD input rather than embedding the live Git HEAD, so --check remains reproducible after the generated files themselves are committed.",
+            "The exact experiment freeze commit is recorded separately after the generated corpus is committed; it must not be inferred from a mutable runtime HEAD field in this receipt.",
             "This builder does not claim the selected corpus is unbiased; it only removes project-ontology fields from the corpus already selected by the project.",
         ],
     }
