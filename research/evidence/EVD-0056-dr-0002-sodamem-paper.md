@@ -1,13 +1,13 @@
-# EVD-0056: SodaMem headline accuracy uses best-of-three self-grading
+# EVD-0056: SodaMem's reported 92.8% LongMemEval-S accuracy is the best of three runs
 
 ```yaml
 id: EVD-0056
 source_id: dr-0002-sodamem-paper
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: experimental-result
-title: SodaMem headline accuracy uses best-of-three self-grading
+title: SodaMem's reported 92.8% LongMemEval-S accuracy is the best of three runs
 locator:
   pages:
   - 1
@@ -18,18 +18,29 @@ locator:
     case-insensitive matching
   source_url: https://arxiv.org/pdf/2608.08055v1
   artifact_sha256: 2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7
+  additional_locators:
+  - pages:
+    - 5
+    section: Experiments / Setup and Cost Protocol / SodaMem run
+    figure_or_table: ''
+    anchor_quote: best of N=3; median 90.6%
+    anchor_normalization: Unicode NFKC, PDF line-end dehyphenation, whitespace collapse, inline markup
+      removal; case-insensitive matching
+    source_url: https://arxiv.org/pdf/2608.08055v1
+    artifact_sha256: 2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7
 source_fingerprint: 2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7
-source_statement: The abstract reports 92.8% (464/500) on LongMemEval-S as best of three runs using the
-  same Flash model for answering and grading.
-what_was_measured_or_examined: Reported best-of-three store-of-record evaluation with self-grading, not
-  an independent replicated estimate.
+source_statement: For the store-of-record LongMemEval-S configuration, SodaMem reports 464/500 (92.8%)
+  as the best of N=3 runs, with a reported median accuracy of 90.6%.
+what_was_measured_or_examined: Reported best-of-three store-of-record LongMemEval-S accuracy and reported
+  median across the three runs.
 authors_interpretation: Not separately imported as an established conclusion. The source-statement field
   identifies reported observations or proposed rules; see source for broader interpretation.
-our_use: Record selection and evaluator provenance before comparing memory-system accuracy.
+our_use: Preserve run-selection provenance when comparing reported system accuracy; a best-of-N headline
+  should not be read as a single-run or central-tendency estimate.
 scope:
   population_or_domain: evaluation/verification
-  task_or_setting: Reported best-of-three store-of-record evaluation with self-grading, not an independent
-    replicated estimate.
+  task_or_setting: Reported best-of-three store-of-record LongMemEval-S accuracy and reported median across
+    the three runs.
   model_or_tool: 'SodaMem: Evidence-Grounded Temporal Graph Memory for LLM Agents'
   time_context: 2608.08055v1
 caveats:
@@ -50,10 +61,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - evaluation/verification
 ```

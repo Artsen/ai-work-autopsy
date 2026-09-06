@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0065
 source_id: dr-0002-prov-jsonld
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: PROV-JSONLD specifies a JSON-LD serialization of PROV with a mapping to Linked Data
 locator:
@@ -49,10 +49,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 65f62978b99609da53d1c6a4b43bfa71abcea7801bc6dd4a3fc454244bc2b3ff
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 65f62978b99609da53d1c6a4b43bfa71abcea7801bc6dd4a3fc454244bc2b3ff
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - provenance/lineage
 ```

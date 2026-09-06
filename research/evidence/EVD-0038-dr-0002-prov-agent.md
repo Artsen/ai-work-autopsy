@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0038
 source_id: dr-0002-prov-agent
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: PROV-AGENT extends W3C PROV for agentic workflow interactions
 locator:
@@ -50,10 +50,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: b419104ece1b4abc2ad3060dc5554cd7ce4a24fa58506899ba3f0d7ba3404a44
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: b419104ece1b4abc2ad3060dc5554cd7ce4a24fa58506899ba3f0d7ba3404a44
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - provenance/lineage
 ```

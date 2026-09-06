@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0066
 source_id: dr-0002-web-annotation
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: Web Annotation TextQuoteSelector identifies selected text using a required normalized exact quote
   and optional surrounding context
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: a7513e022f56c0a6f4e99ac11aec03f3451d1ff1ce14054780b3ccfb38fa7980
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: a7513e022f56c0a6f4e99ac11aec03f3451d1ff1ce14054780b3ccfb38fa7980
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - evidence semantics
 ```

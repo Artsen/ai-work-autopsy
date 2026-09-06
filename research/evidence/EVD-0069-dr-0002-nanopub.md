@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0069
 source_id: dr-0002-nanopub
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: Nanopublication guidelines separate assertion content, assertion provenance and publication information
   into named RDF graphs
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: f3ee522113a4372604d61ff2cae25ee307cedbcc5ab1094a3e86c5ebff56dbbb
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: f3ee522113a4372604d61ff2cae25ee307cedbcc5ab1094a3e86c5ebff56dbbb
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - evidence semantics
 ```

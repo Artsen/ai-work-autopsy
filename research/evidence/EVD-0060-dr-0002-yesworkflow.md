@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0060
 source_id: dr-0002-yesworkflow
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: YesWorkflow extracts workflow structure from script annotations without an engine
 locator:
@@ -50,10 +50,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 63988efd2b912e64135303ebd6ab521136b87ca775cc132261fe0bfb23487708
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 63988efd2b912e64135303ebd6ab521136b87ca775cc132261fe0bfb23487708
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - research-compendium practice
 ```

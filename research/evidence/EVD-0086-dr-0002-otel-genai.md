@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0086
 source_id: dr-0002-otel-genai
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: The acquired GenAI inference-span convention marks input-message content as an opt-in attribute
 locator:
@@ -54,10 +54,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: a5e437839341470fa0110574903ab1198b0240ea144ece045e3f28e57659a287
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: a5e437839341470fa0110574903ab1198b0240ea144ece045e3f28e57659a287
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - execution tracing
 ```

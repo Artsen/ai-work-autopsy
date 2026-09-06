@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0070
 source_id: dr-0002-trustyuri
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: The Trusty URI overview describes URIs containing a hash value for verifying the referenced resource
 locator:
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: d4e96cb2108bf22d95b1ef795a68e74170b94d89acc57f98d4d968db91d8720d
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: d4e96cb2108bf22d95b1ef795a68e74170b94d89acc57f98d4d968db91d8720d
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - integrity/attestation
 ```

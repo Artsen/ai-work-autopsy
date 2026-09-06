@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0050
 source_id: dr-0002-ares-paper
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: ARES uses human annotations to correct model-based estimates
 locator:
@@ -50,10 +50,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 5a585d88f7b63c06439a4ecb8fd3165615d637e2061f242bff3f6ec3a209bd34
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 5a585d88f7b63c06439a4ecb8fd3165615d637e2061f242bff3f6ec3a209bd34
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - evaluation/verification
 ```

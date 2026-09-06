@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0096
 source_id: dr-0002-ro-crate-py
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: The acquired ro-crate-py implementation defaults metadata to RO-Crate 1.2 and enumerates supported
   1.0, 1.1 and 1.2 variants
@@ -55,10 +55,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 91c5ae78e88f8db1556b8baa079cb6499ff58af83133a75a8e3ed083f6cb0fe3
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 91c5ae78e88f8db1556b8baa079cb6499ff58af83133a75a8e3ed083f6cb0fe3
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - research-compendium practice
 ```

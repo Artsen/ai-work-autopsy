@@ -1,8 +1,28 @@
 # DR-0002 intake QA
 
-Date: 2026-09-06. Candidate intake only. This report distinguishes reproducible mechanical checks from semantic adjudication, which has not been performed by an independent reviewer.
+Date: 2026-09-06. The original candidate QA below is preserved as pre-adjudication history. REV-0010 subsequently completed source-to-EVD adjudication; the post-adjudication section records its mechanical application without repeating the research review.
 
-## Counts
+## Post-adjudication update — 2026-09-06
+
+- Original Astra intake: 65 candidates; original locator history remains 65/65 EVDs and 66/66 anchors.
+- [REV-0010](../reviews/REV-0010-dr-0002-evidence-adjudication.md): 64 accepted + 1 split; 0 rejected and 0 deferred.
+- Result: 66 reviewed EVDs, EVD-0034 through EVD-0099. EVD-0056 was split into revised EVD-0056 (best-of-three/median) and EVD-0099 (same-model self-grading). EVD-0057's cost-comparison proposition is unchanged.
+- Post-adjudication locator checks: one added page-5 median anchor for EVD-0056; one new EVD-0099 locator check covering two page-5 anchors. These are three additional anchors, not a rewrite of the original 66-anchor history.
+- No claim-support edges or architecture decisions changed. Build-vs-borrow and claim-pressure adjudication remain separate; PR #18 remains draft.
+- All 47 source packets remain candidate and unchanged. Source rights/version issues and original extraction-confidence fields are not automatically promoted by evidence review.
+
+### Post-adjudication mechanical validation
+
+- Complete Windows suite: 66 tests passed, including 18 DR-0002 invariant tests.
+- Existing local acquisition suite: 7 tests passed. Local ingestion suite: 13 tests passed (9 preserved original tests plus 4 mechanical REV-0010 checks).
+- Current locator validation: 66/66 reviewed EVDs and 69/69 anchors resolve in the existing local extracted corpus. The three additional anchors are reported above; the original 65/65 EVD and 66/66 anchor history remains unchanged.
+- Research Integrity: 0 errors, 23 existing warnings, 133 informational findings. The one added orphan-EVD notice is expected: EVD-0099 has no claim-support edge.
+- Claim index: synchronized, 5 claims. Evidence index: all 66 DR-0002 IDs represented once.
+- Frozen-HEAD comparison: the 64 accepted propositions, their locators and all 65 original extraction records are unchanged. EVD-0057 remains unchanged apart from reviewed-state metadata. All 47 source packets and artifact/version/hash/URL/license metadata are unchanged.
+- Changed-file scope and machine-path/credential checks passed. No claim, support, decision, experiment or architecture-disposition changes; no web browsing or live inference/API experiment calls. Git synchronization and PR publication are separate network activity.
+- Final diff-check and hosted CI results are reported with the single mechanical follow-up commit on draft PR #18.
+
+## Original pre-adjudication counts
 
 | Check | Result |
 | --- | --- |
@@ -26,7 +46,7 @@ Date: 2026-09-06. Candidate intake only. This report distinguishes reproducible 
 
 The per-source candidate counts, versions, artifacts and license conditions are in the [47-row crosswalk](DR-0002-source-crosswalk.md) and its [JSON representation](DR-0002-source-crosswalk.json).
 
-## What the checks mean
+## What the original checks mean
 
 All 415 inventoried physical files were rehashed and size-checked without replacing them. Thirteen bare repositories were checked against their recorded HEAD commits and passed `git fsck --full`. Selected repository files have independently calculated SHA-256 fingerprints, file paths, inclusive one-based line ranges and immutable commits. The count includes internal Git files and repeated artifacts; it is not a count of distinct papers or independent evidence.
 
@@ -55,7 +75,9 @@ The original corpus, corrected PDFs and mismatched PDFs remain untouched outside
 
 Repository licenses were inspected at the exact reviewed commit; ECP documentation and code have separate terms, and third-party data is not automatically covered. A public page or license hyperlink alone was not treated as completed rights clearance. The in-toto artifacts contain an explicit Apache-2.0 license notice pinned to the specification commit. No copyrighted full text, source archive or PDF enters this PR, regardless of classification.
 
-## Adjudication queue
+## Original adjudication queue
+
+Item 1's source-to-EVD review is now completed by REV-0010, including the required atomicity split. This historical queue is retained; downstream applicability, source identity/rights and architecture questions are not resolved by that review.
 
 1. Review all 65 candidates for atomicity, exact locator, scope, and source-versus-project interpretation. Paper abstracts are often the candidate locator; that is not a claim of exhaustive methods/results review.
 2. Reconcile Agent-Sentry's 95.1%/95.4% discrepancy before accepting a performance number. `EVD-0040` is an operator-observed textual mismatch, not an author-stated limitation.
@@ -68,7 +90,7 @@ Repository licenses were inspected at the exact reviewed commit; ECP documentati
 9. Inspect relevant diagrams/tables/formulas visually before extracting further evidence from them. Empty per-candidate limitation lists mean no separate limitation was extracted for that proposition, not that the source has none.
 10. Adjudicate the [build-vs-borrow matrix](DR-0002-build-vs-borrow-intake.md) separately. No graph database, new memory backend, external checker or package exporter has been adopted.
 
-## Validation
+## Original pre-adjudication validation
 
 - Complete Windows suite: 60 tests passed, including 12 new intake-invariant tests.
 - Local acquisition suite: 7 tests passed.

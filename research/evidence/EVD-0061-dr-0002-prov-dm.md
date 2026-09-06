@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0061
 source_id: dr-0002-prov-dm
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: PROV-DM defines an entity as a physical, digital, conceptual or other thing with fixed aspects
 locator:
@@ -50,10 +50,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 5c925c21bc96c285b25017c3b90d82cf74251d07713b71fcb81ca60f873c9e88
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 5c925c21bc96c285b25017c3b90d82cf74251d07713b71fcb81ca60f873c9e88
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - provenance/lineage
 ```

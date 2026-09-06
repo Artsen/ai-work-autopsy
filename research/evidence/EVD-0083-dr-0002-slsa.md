@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0083
 source_id: dr-0002-slsa
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: SLSA provenance separates buildDefinition inputs from runDetails for the particular build execution
 locator:
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: d6f9509b9921880ef455475daeb0fe32903405cb702ebd471eb4d3460ee4eb44
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: d6f9509b9921880ef455475daeb0fe32903405cb702ebd471eb4d3460ee4eb44
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - integrity/attestation
 ```

@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0090
 source_id: dr-0002-factscore-repo
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: FActScore implementation applies a gamma-dependent fact-count penalty to supported-fact precision
   when gamma is enabled
@@ -55,10 +55,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: d6f61090ad3e2d0cdb84c46c48d27278c2be3c2ae5f3fec2268771a8413e4cdb
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: d6f61090ad3e2d0cdb84c46c48d27278c2be3c2ae5f3fec2268771a8413e4cdb
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - evaluation/verification
 ```

@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0064
 source_id: dr-0002-prov-json
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: PROV-JSON describes a compact JSON representation of PROV designed for efficient access to provenance
   information
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: a478e4c400538f3555f0901780d9ae52e6a9adea9c8510509bf6a15f95bc04c1
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: a478e4c400538f3555f0901780d9ae52e6a9adea9c8510509bf6a15f95bc04c1
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - provenance/lineage
 ```

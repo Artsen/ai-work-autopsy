@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0075
 source_id: dr-0002-swhid
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: SWHID core identifiers bind software objects to cryptographic hashes with object-type-specific
   construction rules
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 3f26a214812902a40280dbd2cc140debe82ee2f685eff37e052af12f03f64f6d
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 3f26a214812902a40280dbd2cc140debe82ee2f685eff37e052af12f03f64f6d
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - integrity/attestation
 ```

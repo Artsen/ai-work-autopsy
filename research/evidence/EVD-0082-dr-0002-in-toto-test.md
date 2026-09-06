@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0082
 source_id: dr-0002-in-toto-test
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: in-toto Test Result requires both the run result and the configuration used for the test invocation
 locator:
@@ -50,10 +50,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 69908e4283311276f240e8209949a455aebb9ba0622eb0fee190a433682efbd6
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 69908e4283311276f240e8209949a455aebb9ba0622eb0fee190a433682efbd6
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - evaluation/verification
 ```

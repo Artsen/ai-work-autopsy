@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0072
 source_id: dr-0002-openlineage
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: OpenLineage distinguishes runtime RunEvents from design-time JobEvents and DatasetEvents that are
   not associated with a Run
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: fd342db98e8867289ca9c596c3143c38aadf3b9e0f72bf488c7fa46c83d67eeb
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: fd342db98e8867289ca9c596c3143c38aadf3b9e0f72bf488c7fa46c83d67eeb
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - provenance/lineage
 ```

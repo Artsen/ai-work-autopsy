@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0094
 source_id: dr-0002-sodamem-repo
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: SodaMem source-span storage includes turn identity, character offsets, text hash and alignment-method/confidence
   fields
@@ -55,10 +55,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 5231666e24a306c8f2df7c3d77361dfe1f74f2b2a47d2bbc509249a962cb6c17
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 5231666e24a306c8f2df7c3d77361dfe1f74f2b2a47d2bbc509249a962cb6c17
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - memory/state provenance
 ```

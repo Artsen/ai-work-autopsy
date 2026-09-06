@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0084
 source_id: dr-0002-python-prov
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: The Python PROV library documents import/export support for PROV-O, PROV-XML, PROV-JSON and PROV-JSONLD
 locator:
@@ -55,10 +55,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 031b4868aa0e67b0b0487c3633ee71c974c1db41f6859068e23ab27ba7400fd0
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 031b4868aa0e67b0b0487c3633ee71c974c1db41f6859068e23ab27ba7400fd0
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - provenance/lineage
 ```

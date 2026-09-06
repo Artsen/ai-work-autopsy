@@ -1,7 +1,7 @@
 {
   "schema": "dr-0002-intake-crosswalk-v1",
   "intake_date": "2026-09-06",
-  "status": "candidate/unadjudicated",
+  "status": "reviewed evidence / source intake states retained",
   "extraction_toolchain": {
     "python": "3.13.14",
     "packages": {
@@ -45,7 +45,7 @@
     "ocr_count": 0,
     "hash_mismatches": 0,
     "citation_mismatches_preserved": 2,
-    "candidate_evds": 65,
+    "candidate_evds": 66,
     "sources_with_zero_evds": [
       "dr-0002-agent-tracing-repo"
     ],
@@ -57,7 +57,8 @@
     },
     "full_text_files_committed": 0,
     "locator_checks_passed": 65,
-    "anchor_checks_passed": 66
+    "anchor_checks_passed": 66,
+    "reviewed_evds": 66
   },
   "records": [
     {
@@ -1313,9 +1314,10 @@
       "candidate_evidence": [
         "EVD-0055",
         "EVD-0056",
-        "EVD-0057"
+        "EVD-0057",
+        "EVD-0099"
       ],
-      "candidate_count": 3,
+      "candidate_count": 4,
       "zero_candidate_reason": null,
       "citation_correction": null,
       "content_review_scope": {
@@ -5389,7 +5391,7 @@
       "id": "EVD-0056",
       "source_id": "dr-0002-sodamem-paper",
       "path": "research/evidence/EVD-0056-dr-0002-sodamem-paper.md",
-      "title": "SodaMem headline accuracy uses best-of-three self-grading",
+      "title": "SodaMem's reported 92.8% LongMemEval-S accuracy is the best of three runs",
       "domain": "evaluation/verification",
       "source_fingerprint": "2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7",
       "locator": {
@@ -5401,7 +5403,20 @@
         "anchor_quote": "best of N=3",
         "anchor_normalization": "Unicode NFKC, PDF line-end dehyphenation, whitespace collapse, inline markup removal; case-insensitive matching",
         "source_url": "https://arxiv.org/pdf/2608.08055v1",
-        "artifact_sha256": "2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7"
+        "artifact_sha256": "2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7",
+        "additional_locators": [
+          {
+            "pages": [
+              5
+            ],
+            "section": "Experiments / Setup and Cost Protocol / SodaMem run",
+            "figure_or_table": "",
+            "anchor_quote": "best of N=3; median 90.6%",
+            "anchor_normalization": "Unicode NFKC, PDF line-end dehyphenation, whitespace collapse, inline markup removal; case-insensitive matching",
+            "source_url": "https://arxiv.org/pdf/2608.08055v1",
+            "artifact_sha256": "2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7"
+          }
+        ]
       }
     },
     {
@@ -6238,6 +6253,96 @@
         "source_url": "https://github.com/common-workflow-language/cwlprov/blob/845196b7c34a965b3c86dd4aaf25eaf1181c4fbc/bagit.md#L35-L55",
         "artifact_sha256": "451c8e14fb572dda30e515f44db40ac232ec5a86eb97487444e66035dfe0426b"
       }
+    },
+    {
+      "id": "EVD-0099",
+      "source_id": "dr-0002-sodamem-paper",
+      "path": "research/evidence/EVD-0099-dr-0002-sodamem-paper.md",
+      "title": "SodaMem evaluates its store-of-record answers with the same Flash model used as reader",
+      "domain": "evaluation/verification",
+      "source_fingerprint": "2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7",
+      "locator": {
+        "pages": [
+          5
+        ],
+        "section": "Experiments / Setup and Cost Protocol / SodaMem run",
+        "figure_or_table": "",
+        "anchor_quote": "Planner, reader, and judge are deepseek-v4-flash",
+        "anchor_normalization": "Unicode NFKC, PDF line-end dehyphenation, whitespace collapse, inline markup removal; case-insensitive matching",
+        "source_url": "https://arxiv.org/pdf/2608.08055v1",
+        "artifact_sha256": "2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7",
+        "additional_locators": [
+          {
+            "pages": [
+              5
+            ],
+            "section": "Experiments / Setup and Cost Protocol / SodaMem run",
+            "figure_or_table": "",
+            "anchor_quote": "absolute accuracy may shift under an independent GPT-4o judge",
+            "anchor_normalization": "Unicode NFKC, PDF line-end dehyphenation, whitespace collapse, inline markup removal; case-insensitive matching",
+            "source_url": "https://arxiv.org/pdf/2608.08055v1",
+            "artifact_sha256": "2378d50311b16c7a86b07363d45f4a52576e495b59ab66befddaec1c0e9dd2f7"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "original_intake_counts": {
+    "conceptual_sources": 47,
+    "source_types": {
+      "paper": 14,
+      "standard": 20,
+      "repository": 13
+    },
+    "physical_inventory_entries": 415,
+    "distinct_inventory_sha256": 203,
+    "acquisition_primary_artifacts": 47,
+    "original_artifact_bytes": 2432508779,
+    "original_unique_content_bytes": 2430362922,
+    "extracted_sources": 47,
+    "text_extraction_failures": 0,
+    "partial_nontext_representations": 43,
+    "extracted_text_bytes": 4661121,
+    "ocr_count": 0,
+    "hash_mismatches": 0,
+    "citation_mismatches_preserved": 2,
+    "candidate_evds": 65,
+    "sources_with_zero_evds": [
+      "dr-0002-agent-tracing-repo"
+    ],
+    "license_classes": {
+      "limited_excerpt_only": 6,
+      "redistribution_confirmed": 23,
+      "unclear": 17,
+      "metadata_only": 1
+    },
+    "full_text_files_committed": 0,
+    "locator_checks_passed": 65,
+    "anchor_checks_passed": 66
+  },
+  "adjudication": {
+    "review_id": "REV-0010",
+    "reviewed_at": "2026-09-06",
+    "original_candidates": 65,
+    "accepted": 64,
+    "split": 1,
+    "revised": 0,
+    "rejected": 0,
+    "deferred": 0,
+    "resulting_reviewed_evds": 66,
+    "split_mapping": {
+      "EVD-0056": [
+        "EVD-0056",
+        "EVD-0099"
+      ]
+    },
+    "claim_support_edges_added": 0,
+    "legacy_field_semantics": "candidate_evidence_index, candidate_evidence, candidate_count and counts.candidate_evds retain intake-era names but describe the current reviewed set. Source content_review_scope and counts.locator_checks_passed/anchor_checks_passed describe original intake checks; original_intake_counts preserves all pre-adjudication counts.",
+    "post_adjudication_locator_validation": {
+      "new_evd": "EVD-0099",
+      "new_evd_anchor_checks": 2,
+      "additional_EVD_0056_median_anchor_checks": 1
+    },
+    "source_state_note": "All 47 source packets remain candidate and unchanged; their intake-time metadata is historical. Evidence review does not settle source rights/version issues."
+  }
 }

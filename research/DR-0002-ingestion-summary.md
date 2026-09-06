@@ -1,8 +1,16 @@
 # DR-0002 complete corpus intake
 
-Status: candidate intake, not source adjudication or an architecture decision. Date: 2026-09-06. Related work: GitHub Issue #17 remains open.
+Status: evidence reviewed under REV-0010; source intake and architecture/claim adjudication remain separate. Date: 2026-09-06. Related work: GitHub Issue #17 remains open.
 
-## Coverage and boundaries
+## Post-adjudication update — 2026-09-06
+
+The original Astra intake produced 65 candidates. [REV-0010](../reviews/REV-0010-dr-0002-evidence-adjudication.md) accepted 64 and required one split: EVD-0056 now records best-of-three selection and its reported median; new EVD-0099 records same-model self-grading. The resulting set contains **66 reviewed EVDs, EVD-0034 through EVD-0099**, with 0 rejected and 0 deferred. All carry REV-0010 review provenance and reviewed/accepted state.
+
+No claim-support edges were added. Architecture/build-vs-borrow and claim-pressure adjudication remain separate; PR #18 remains draft. All 47 source packets remain candidate and unchanged because evidence review does not resolve source rights or historical DR-byte correspondence. Intake-time extraction confidence/provenance and source-packet candidate lists remain historical; the crosswalk records the current 66-EVD mapping, including four SodaMem-paper EVDs.
+
+## Original intake coverage and boundaries
+
+The following coverage and state descriptions record the pre-adjudication packet, not the current EVD review state.
 
 All 47 conceptual sources were resolved and received new source records: 14 papers, 20 specification/documentation sources, and 13 repository sources. The acquisition inventory contains 415 physical files, including bare-Git internals and duplicate content, with 203 distinct SHA-256 values. These are not 415 independent sources. All recorded hashes and sizes matched locally.
 
@@ -25,7 +33,7 @@ Provenance says where something came from. Evidence semantics says whether somet
 | Execution tracing | AgentTrace (`0036`–`0037`), OpenTelemetry (`0071`), MLflow runs (`0077`), GenAI conventions (`0085`–`0086`) | Optional observation export may reuse conventions; one span can include retries, and content capture requires a separate privacy policy. |
 | Integrity/attestation | Trusty URI overview (`0070`), SWHID (`0075`–`0076`), in-toto (`0079`–`0080`), SLSA (`0083`), CWLProv (`0098`) | Bind exact objects to checks/attestations. A hash or signature does not establish a scientific claim. |
 | Evaluation/verification | FActScore (`0045`–`0046`, `0090`), ARES (`0049`–`0050`, `0092`), RAGChecker (`0051`–`0052`, `0093`), Ragas (`0091`), Test Result (`0081`–`0082`) | Specify check type, calibration sample, evaluator configuration and failure distinctions before comparing methods. |
-| Memory/state provenance | MemIR (`0053`–`0054`), SodaMem (`0055`–`0057`, `0094`), Graphiti (`0095`) | Separate raw evidence, retrieved cues, inferred facts, recorded time and validity time; no memory backend selected. |
+| Memory/state provenance | MemIR (`0053`–`0054`), SodaMem (`0055`–`0057`, `0094`, `0099`), Graphiti (`0095`) | Separate raw evidence, retrieved cues, inferred facts, recorded time and validity time; no memory backend selected. |
 | Research-compendium practice | F(AI)2R (`0043`–`0044`), YesWorkflow (`0060`), RO-Crate (`0073`, `0096`), CWLProv (`0097`) | Compare package/export conventions and human review authority without importing a workflow engine or verification ladder wholesale. |
 
 Full EVD identifiers and records are in the [evidence index](evidence/README.md). Short numeric suffixes in this table refer to that index.
@@ -34,7 +42,7 @@ Full EVD identifiers and records are in the [evidence index](evidence/README.md)
 
 | Existing area | Potentially relevant candidates | Required adjudication |
 | --- | --- | --- |
-| CLM-0001: extra AI review is not automatically independent | SodaMem self-grading/selection (`EVD-0056`–`0057`), ARES calibration (`0050`) | These are evaluator-provenance examples, not direct new estimates of multi-agent independence. |
+| CLM-0001: extra AI review is not automatically independent | SodaMem self-grading/selection (`EVD-0056`, `EVD-0099`), ARES calibration (`0050`) | These are evaluator-provenance examples, not direct new estimates of multi-agent independence. |
 | CLM-0002: assistance is not uniformly best | PaperTrail trust versus reliance (`0042`) | A narrow editing-interface study is not a general human+AI allocation result. |
 | CLM-0003: available/retrieved information is not reliable current use | MemIR (`0053`–`0054`), temporal memory (`0055`, `0094`–`0095`) | Representation designs are candidate mechanisms, not measured proof that this claim is fixed. |
 | CLM-0004: verification adequacy depends on check type | FEVER (`0048`), VeriGraph (`0058`), ECP limits (`0089`), Test Result (`0081`–`0082`) | Compare evidence-conditioned evaluation, structural validation and narrow executable checks. |
@@ -58,7 +66,7 @@ Primary-source candidates now exist for borrowing lineage vocabulary, span conve
 - FEVER separates refutation from insufficient information, while RAGChecker discloses collapsing Neutral and Contradiction in its metrics (`EVD-0047`, `0052`). The tasks differ; this is a mapping hazard, not a direct empirical contradiction.
 - FActScore's implementation can apply a gamma penalty (`EVD-0090`), so its configured score need not be the raw precision described by the basic metric (`0045`).
 - Development-status GenAI conventions can put all retries in one logical span (`EVD-0085`); a project observation must not infer one provider execution from one span.
-- SodaMem's best-of-three self-grading and reconstructed comparison costs (`EVD-0056`–`0057`) do not support a controlled cross-system superiority conclusion.
+- SodaMem's best-of-three self-grading and reconstructed comparison costs (`EVD-0056`–`0057`, `EVD-0099`) do not support a controlled cross-system superiority conclusion.
 
 ## Rights and remaining uncertainty
 

@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0080
 source_id: dr-0002-in-toto-link
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: in-toto Link v0.3 models one supply-chain step with product subjects and input materials
 locator:
@@ -49,10 +49,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 23703e071424e2468382a90355493cdc2c0defe8b97250a93db2be24c14cfbb0
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 23703e071424e2468382a90355493cdc2c0defe8b97250a93db2be24c14cfbb0
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - integrity/attestation
 ```

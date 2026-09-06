@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0095
 source_id: dr-0002-graphiti
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: Graphiti EntityEdge stores source episode references alongside validity and invalidation timestamps
 locator:
@@ -54,10 +54,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 0151d72ebfb057033c6d52a163e22f252f67b915722e14315b685c7831b3b1c6
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 0151d72ebfb057033c6d52a163e22f252f67b915722e14315b685c7831b3b1c6
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - memory/state provenance
 ```

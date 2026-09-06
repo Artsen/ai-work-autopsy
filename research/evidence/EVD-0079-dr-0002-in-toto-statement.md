@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0079
 source_id: dr-0002-in-toto-statement
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: in-toto Statement v1 binds attestations to subject artifacts matched by digest and identifies the
   predicate type
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: cbe684a18b812b8b613d9202eb43b2ea24477f91a2ad6ca5be935185a455ebea
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: cbe684a18b812b8b613d9202eb43b2ea24477f91a2ad6ca5be935185a455ebea
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - integrity/attestation
 ```

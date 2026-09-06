@@ -1,8 +1,8 @@
 # DR-0002 complete source crosswalk
 
-Candidate/unadjudicated intake. The [JSON crosswalk](DR-0002-source-crosswalk.json) contains the original DR citation, corrected identity, exact artifact SHA-256/size, repository file fingerprints, license conditions, and discrepancies for every row.
+Post-REV-0010: 66 reviewed EVDs from the original 65-candidate intake (64 accepted, one split; zero rejected/deferred). Source records remain candidate; licenses and artifact/version data are unchanged. The [JSON crosswalk](DR-0002-source-crosswalk.json) contains the original DR citation, corrected identity, exact artifact SHA-256/size, repository file fingerprints, license conditions, and discrepancies for every row.
 
-| Source | Reviewed version | Candidates | License class |
+| Source | Reviewed version | Reviewed EVDs | License class |
 | --- | --- | --- | --- |
 | [dr-0002-trace-survey](../research/sources/dr-0002-trace-survey.md) | 2606.04990v4 | EVD-0034, EVD-0035 | limited_excerpt_only |
 | [dr-0002-agenttrace](../research/sources/dr-0002-agenttrace.md) | 2602.10133v1 | EVD-0036, EVD-0037 | limited_excerpt_only |
@@ -15,7 +15,7 @@ Candidate/unadjudicated intake. The [JSON crosswalk](DR-0002-source-crosswalk.js
 | [dr-0002-ares-paper](../research/sources/dr-0002-ares-paper.md) | 2024.naacl-long.20 | EVD-0049, EVD-0050 | unclear |
 | [dr-0002-ragchecker-paper](../research/sources/dr-0002-ragchecker-paper.md) | 2408.08067v2 | EVD-0051, EVD-0052 | redistribution_confirmed |
 | [dr-0002-memir](../research/sources/dr-0002-memir.md) | 2605.25869v1 | EVD-0053, EVD-0054 | limited_excerpt_only |
-| [dr-0002-sodamem-paper](../research/sources/dr-0002-sodamem-paper.md) | 2608.08055v1 | EVD-0055, EVD-0056, EVD-0057 | redistribution_confirmed |
+| [dr-0002-sodamem-paper](../research/sources/dr-0002-sodamem-paper.md) | 2608.08055v1 | EVD-0055, EVD-0056, EVD-0057, EVD-0099 | redistribution_confirmed |
 | [dr-0002-verigraph](../research/sources/dr-0002-verigraph.md) | 2606.16603v1 | EVD-0058, EVD-0059 | redistribution_confirmed |
 | [dr-0002-yesworkflow](../research/sources/dr-0002-yesworkflow.md) | 1502.02403v1 | EVD-0060 | limited_excerpt_only |
 | [dr-0002-prov-dm](../research/sources/dr-0002-prov-dm.md) | W3C Recommendation 2013-04-30 | EVD-0061 | unclear |

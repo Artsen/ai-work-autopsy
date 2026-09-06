@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0098
 source_id: dr-0002-cwlprov
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: The CWLProv BagIt profile requires payload checksums in every manifest and does not permit consumers
   to assume content-derived filenames
@@ -55,10 +55,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 451c8e14fb572dda30e515f44db40ac232ec5a86eb97487444e66035dfe0426b
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 451c8e14fb572dda30e515f44db40ac232ec5a86eb97487444e66035dfe0426b
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - integrity/attestation
 ```

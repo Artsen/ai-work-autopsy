@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0042
 source_id: dr-0002-papertrail
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: experimental-result
 title: PaperTrail's reported trust reduction did not translate into changed reliance
 locator:
@@ -52,10 +52,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 6e62d875f7c1c0f554eaecc773171fe8f1bbef54019eccc32076c77e762d2882
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 6e62d875f7c1c0f554eaecc773171fe8f1bbef54019eccc32076c77e762d2882
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - evaluation/verification
 ```

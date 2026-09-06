@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0059
 source_id: dr-0002-verigraph
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: VeriGraph uses three evidence-expansion primitives
 locator:
@@ -51,10 +51,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: 4633a830729d91b58afd3f9b5f713d064099aa34cb6ed3247fd9080612d08ece
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: 4633a830729d91b58afd3f9b5f713d064099aa34cb6ed3247fd9080612d08ece
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - provenance/lineage
 ```

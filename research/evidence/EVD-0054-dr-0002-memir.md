@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0054
 source_id: dr-0002-memir
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: limitation
 title: MemIR leaves cross-claim reasoning dependent on the downstream model
 locator:
@@ -60,10 +60,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: e0979d9544258f264e1ba897bef0e82b43859eb3ecf9e83fe2b54b053811f986
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: e0979d9544258f264e1ba897bef0e82b43859eb3ecf9e83fe2b54b053811f986
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - memory/state provenance
 ```

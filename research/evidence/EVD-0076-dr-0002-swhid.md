@@ -3,9 +3,9 @@
 ```yaml
 id: EVD-0076
 source_id: dr-0002-swhid
-status: extracted
-intake_status: candidate
-adjudication_status: unadjudicated
+status: reviewed
+intake_status: accepted
+adjudication_status: reviewed
 type: framework
 title: SWHID line qualifiers use one-based line numbers and inclusive line ranges within a content object
 locator:
@@ -50,10 +50,18 @@ extraction:
   run_id: dr-0002-local-intake-20260906
   source_fingerprint: f6c2cc64541661c931d3e5b17eee7c539ae3d293314aa5e7cb87ac0667e2111a
   extracted_at: '2026-09-06'
-reviews: []
+reviews:
+- actor: model
+  model: GPT-5.6 Sol
+  run_id: REV-0010
+  blind_to_prior_reasoning: false
+  source_fingerprint: f6c2cc64541661c931d3e5b17eee7c539ae3d293314aa5e7cb87ac0667e2111a
+  criteria: source-bounded evidence adjudication against extracted DR-0002 primary-source corpus
+  result: pass
+  reviewed_at: '2026-09-06'
 related_claims: []
 tags:
 - DR-0002
-- candidate-intake
+- reviewed-evidence
 - integrity/attestation
 ```
