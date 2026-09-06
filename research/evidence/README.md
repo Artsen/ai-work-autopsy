@@ -1,6 +1,6 @@
 # Evidence Ledger
 
-Atomic evidence records extracted from reviewed sources.
+Atomic evidence records extracted from sources. Review state is recorded per source and EVD; the DR-0002 intake below is explicitly candidate/unadjudicated.
 
 These are intentionally smaller than source records and narrower than manuscript claims. The chain should remain inspectable:
 
@@ -44,7 +44,79 @@ These are intentionally smaller than source records and narrower than manuscript
 | EVD-0032 | LLM code review is useful but not a standalone approval gate | Cihan et al. code review | VERIFY / software |
 | EVD-0033 | A single LLM-judge call can be a noisy measurement | Coin Flip Judge | VERIFY / judge reliability |
 
-## Current state
+## DR-0002 candidate intake
+
+These 65 records are `extracted`, with `intake_status: candidate` and `adjudication_status: unadjudicated`. They do not change canonical claim support or accepted decisions. See the [complete crosswalk](../DR-0002-source-crosswalk.md), [QA](../DR-0002-ingestion-QA.md), and [intake summary](../DR-0002-ingestion-summary.md).
+
+| ID | Topic | Source | State |
+| --- | --- | --- | --- |
+| EVD-0034 | Survey distinguishes full execution provenance from its evidence-support projection | dr-0002-trace-survey | Candidate / unadjudicated |
+| EVD-0035 | Survey organizes tracing systems along six dimensions | dr-0002-trace-survey | Candidate / unadjudicated |
+| EVD-0036 | AgentTrace uses three telemetry surfaces | dr-0002-agenttrace | Candidate / unadjudicated |
+| EVD-0037 | AgentTrace operational and cognitive records use JSONL with OTel export | dr-0002-agenttrace | Candidate / unadjudicated |
+| EVD-0038 | PROV-AGENT extends W3C PROV for agentic workflow interactions | dr-0002-prov-agent | Candidate / unadjudicated |
+| EVD-0039 | Agent-Sentry combines provenance classification, argument allowlists and residual judging | dr-0002-agent-sentry | Candidate / unadjudicated |
+| EVD-0040 | Agent-Sentry reports inconsistent benign-acceptance percentages in its opening summary | dr-0002-agent-sentry | Candidate / unadjudicated |
+| EVD-0041 | PaperTrail represents claims and evidence in both answers and source documents | dr-0002-papertrail | Candidate / unadjudicated |
+| EVD-0042 | PaperTrail's reported trust reduction did not translate into changed reliance | dr-0002-papertrail | Candidate / unadjudicated |
+| EVD-0043 | F(AI)2R separates authoring and machine-readable audit passes | dr-0002-fai2r | Candidate / unadjudicated |
+| EVD-0044 | F(AI)2R reserves verification rungs for humans | dr-0002-fai2r | Candidate / unadjudicated |
+| EVD-0045 | FActScore measures supported atomic-fact precision | dr-0002-factscore-paper | Candidate / unadjudicated |
+| EVD-0046 | FActScore states its main evaluation domain is biographies and Wikipedia | dr-0002-factscore-paper | Candidate / unadjudicated |
+| EVD-0047 | FEVER separates supported, refuted and insufficient-information labels | dr-0002-fever | Candidate / unadjudicated |
+| EVD-0048 | FEVER's baseline accuracy differs when correct evidence is required | dr-0002-fever | Candidate / unadjudicated |
+| EVD-0049 | ARES evaluates three distinct RAG components with adapted judges | dr-0002-ares-paper | Candidate / unadjudicated |
+| EVD-0050 | ARES uses human annotations to correct model-based estimates | dr-0002-ares-paper | Candidate / unadjudicated |
+| EVD-0051 | RAGChecker diagnoses retrieval and generation separately | dr-0002-ragchecker-paper | Candidate / unadjudicated |
+| EVD-0052 | RAGChecker does not distinguish neutral from contradiction checking results | dr-0002-ragchecker-paper | Candidate / unadjudicated |
+| EVD-0053 | MemIR types raw evidence, retrieval cues and truth-bearing claims separately | dr-0002-memir | Candidate / unadjudicated |
+| EVD-0054 | MemIR leaves cross-claim reasoning dependent on the downstream model | dr-0002-memir | Candidate / unadjudicated |
+| EVD-0055 | SodaMem preserves source spans and multiple temporal axes | dr-0002-sodamem-paper | Candidate / unadjudicated |
+| EVD-0056 | SodaMem headline accuracy uses best-of-three self-grading | dr-0002-sodamem-paper | Candidate / unadjudicated |
+| EVD-0057 | SodaMem cost comparison is not a unified baseline rerun | dr-0002-sodamem-paper | Candidate / unadjudicated |
+| EVD-0058 | VeriGraph distinguishes structural reachability from semantic support | dr-0002-verigraph | Candidate / unadjudicated |
+| EVD-0059 | VeriGraph uses three evidence-expansion primitives | dr-0002-verigraph | Candidate / unadjudicated |
+| EVD-0060 | YesWorkflow extracts workflow structure from script annotations without an engine | dr-0002-yesworkflow | Candidate / unadjudicated |
+| EVD-0061 | PROV-DM defines an entity as a physical, digital, conceptual or other thing with fixed aspects | dr-0002-prov-dm | Candidate / unadjudicated |
+| EVD-0062 | PROV-O provides qualified relations for describing additional aspects of provenance relationships | dr-0002-prov-o | Candidate / unadjudicated |
+| EVD-0063 | PROV-CONSTRAINTS defines validation intended to ensure that a PROV instance represents a consistent history | dr-0002-prov-constraints | Candidate / unadjudicated |
+| EVD-0064 | PROV-JSON describes a compact JSON representation of PROV designed for efficient access to provenance information | dr-0002-prov-json | Candidate / unadjudicated |
+| EVD-0065 | PROV-JSONLD specifies a JSON-LD serialization of PROV with a mapping to Linked Data | dr-0002-prov-jsonld | Candidate / unadjudicated |
+| EVD-0066 | Web Annotation TextQuoteSelector identifies selected text using a required normalized exact quote and optional surrounding context | dr-0002-web-annotation | Candidate / unadjudicated |
+| EVD-0067 | Web Annotation TextPositionSelector represents text selections with an inclusive start and exclusive end position | dr-0002-web-annotation | Candidate / unadjudicated |
+| EVD-0068 | CiTO defines a citation relation for a citing entity disagreeing with statements, ideas or conclusions in a cited entity | dr-0002-cito | Candidate / unadjudicated |
+| EVD-0069 | Nanopublication guidelines separate assertion content, assertion provenance and publication information into named RDF graphs | dr-0002-nanopub | Candidate / unadjudicated |
+| EVD-0070 | The Trusty URI overview describes URIs containing a hash value for verifying the referenced resource | dr-0002-trustyuri | Candidate / unadjudicated |
+| EVD-0071 | The OpenTelemetry overview describes correlating traces, metrics and logs through shared context | dr-0002-opentelemetry | Candidate / unadjudicated |
+| EVD-0072 | OpenLineage distinguishes runtime RunEvents from design-time JobEvents and DatasetEvents that are not associated with a Run | dr-0002-openlineage | Candidate / unadjudicated |
+| EVD-0073 | RO-Crate describes research objects through a JSON-LD metadata document connecting data entities and contextual entities | dr-0002-ro-crate | Candidate / unadjudicated |
+| EVD-0074 | OPMW represents both workflow templates and workflow execution traces | dr-0002-opmw | Candidate / unadjudicated |
+| EVD-0075 | SWHID core identifiers bind software objects to cryptographic hashes with object-type-specific construction rules | dr-0002-swhid | Candidate / unadjudicated |
+| EVD-0076 | SWHID line qualifiers use one-based line numbers and inclusive line ranges within a content object | dr-0002-swhid | Candidate / unadjudicated |
+| EVD-0077 | MLflow Tracking organizes execution metadata and output artifacts around runs | dr-0002-mlflow-tracking | Candidate / unadjudicated |
+| EVD-0078 | MLflow dataset documentation distinguishes dataset name, digest, source, schema and profile metadata | dr-0002-mlflow-dataset | Candidate / unadjudicated |
+| EVD-0079 | in-toto Statement v1 binds attestations to subject artifacts matched by digest and identifies the predicate type | dr-0002-in-toto-statement | Candidate / unadjudicated |
+| EVD-0080 | in-toto Link v0.3 models one supply-chain step with product subjects and input materials | dr-0002-in-toto-link | Candidate / unadjudicated |
+| EVD-0081 | in-toto Test Result v0.1 models one test-suite invocation and can include results for multiple individual tests | dr-0002-in-toto-test | Candidate / unadjudicated |
+| EVD-0082 | in-toto Test Result requires both the run result and the configuration used for the test invocation | dr-0002-in-toto-test | Candidate / unadjudicated |
+| EVD-0083 | SLSA provenance separates buildDefinition inputs from runDetails for the particular build execution | dr-0002-slsa | Candidate / unadjudicated |
+| EVD-0084 | The Python PROV library documents import/export support for PROV-O, PROV-XML, PROV-JSON and PROV-JSONLD | dr-0002-python-prov | Candidate / unadjudicated |
+| EVD-0085 | The acquired GenAI span convention recommends covering a logical operation including all automatic retries within one span | dr-0002-otel-genai | Candidate / unadjudicated |
+| EVD-0086 | The acquired GenAI inference-span convention marks input-message content as an opt-in attribute | dr-0002-otel-genai | Candidate / unadjudicated |
+| EVD-0087 | Flowcept documents mapping PROV-AGENT provenance into Workflow, Task and Blob/Object record types | dr-0002-flowcept | Candidate / unadjudicated |
+| EVD-0088 | ECP represents report claims with typed fields including claim type, subject, relation, object and required evidence | dr-0002-ecp | Candidate / unadjudicated |
+| EVD-0089 | ECP explicitly limits its evidence to small deterministic curated ontology-driven pilots rather than arbitrary natural-language truth validation | dr-0002-ecp | Candidate / unadjudicated |
+| EVD-0090 | FActScore implementation applies a gamma-dependent fact-count penalty to supported-fact precision when gamma is enabled | dr-0002-factscore-repo | Candidate / unadjudicated |
+| EVD-0091 | Ragas SingleTurnSample represents retrieved contexts separately from reference contexts and generated response separately from reference answer | dr-0002-ragas | Candidate / unadjudicated |
+| EVD-0092 | The ARES scoring setup documents a human-annotated validation set of at least 50 examples, with several hundred preferred | dr-0002-ares-repo | Candidate / unadjudicated |
+| EVD-0093 | RAGChecker exposes separate claim-extractor and checker configuration and selects an NLI, AlignScore or LLM checker in its constructor | dr-0002-ragchecker-repo | Candidate / unadjudicated |
+| EVD-0094 | SodaMem source-span storage includes turn identity, character offsets, text hash and alignment-method/confidence fields | dr-0002-sodamem-repo | Candidate / unadjudicated |
+| EVD-0095 | Graphiti EntityEdge stores source episode references alongside validity and invalidation timestamps | dr-0002-graphiti | Candidate / unadjudicated |
+| EVD-0096 | The acquired ro-crate-py implementation defaults metadata to RO-Crate 1.2 and enumerates supported 1.0, 1.1 and 1.2 variants | dr-0002-ro-crate-py | Candidate / unadjudicated |
+| EVD-0097 | CWLProv separates execution-resource packaging, Research Object relationships and W3C PROV execution provenance into three profile parts | dr-0002-cwlprov | Candidate / unadjudicated |
+| EVD-0098 | The CWLProv BagIt profile requires payload checksums in every manifest and does not permit consumers to assume content-derived filenames | dr-0002-cwlprov | Candidate / unadjudicated |
+
+## Previously adjudicated intake context
 
 DR-0001 is now doing what the project wanted: changing the operating model rather than merely making the bibliography look expensive.
 

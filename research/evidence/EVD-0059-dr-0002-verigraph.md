@@ -1,0 +1,60 @@
+# EVD-0059: VeriGraph uses three evidence-expansion primitives
+
+```yaml
+id: EVD-0059
+source_id: dr-0002-verigraph
+status: extracted
+intake_status: candidate
+adjudication_status: unadjudicated
+type: framework
+title: VeriGraph uses three evidence-expansion primitives
+locator:
+  pages:
+  - 1
+  section: ''
+  figure_or_table: ''
+  anchor_quote: computational, grounding, and derivational expansion
+  anchor_normalization: Unicode NFKC, PDF line-end dehyphenation, whitespace collapse, inline markup removal;
+    case-insensitive matching
+  source_url: https://arxiv.org/pdf/2606.16603v1
+  artifact_sha256: 4633a830729d91b58afd3f9b5f713d064099aa34cb6ed3247fd9080612d08ece
+source_fingerprint: 4633a830729d91b58afd3f9b5f713d064099aa34cb6ed3247fd9080612d08ece
+source_statement: VeriGraph's heterogeneous evidence DAG connects raw data, interpreter variables, computed
+  results and natural-language claims through computational, grounding and derivational expansion.
+what_was_measured_or_examined: Neuro-symbolic data-analytic agent architecture, not a general research-ledger
+  standard.
+authors_interpretation: Not separately imported as an established conclusion. The source-statement field
+  identifies reported observations or proposed rules; see source for broader interpretation.
+our_use: Compare typed computational derivation with qualitative interpretation when designing a later
+  export.
+scope:
+  population_or_domain: provenance/lineage
+  task_or_setting: Neuro-symbolic data-analytic agent architecture, not a general research-ledger standard.
+  model_or_tool: 'VeriGraph: Towards Verifiable Data-Analytic Agents'
+  time_context: 2606.16603v1
+caveats:
+- Training scale and data-analytic setting limit claims of generality; adoption costs were not evaluated
+  here.
+does_not_show:
+- Adoption suitability, independent replication, or semantic truth merely from structural validity or
+  artifact identity.
+source_stated_limitations: []
+source_limitation_review: Explicit limitation candidates are linked separately in this source packet;
+  empty list means none separately extracted for this proposition, not that the source has no limitations.
+candidate_basis: direct
+extraction_confidence:
+  locator: 'high: local anchor checked'
+  scope: 'medium: targeted model extraction pending human/source adjudication'
+extraction:
+  actor: model
+  model: unknown (Codex session; exact backend identity not independently recorded)
+  run_id: dr-0002-local-intake-20260906
+  source_fingerprint: 4633a830729d91b58afd3f9b5f713d064099aa34cb6ed3247fd9080612d08ece
+  extracted_at: '2026-09-06'
+reviews: []
+related_claims: []
+tags:
+- DR-0002
+- candidate-intake
+- provenance/lineage
+```

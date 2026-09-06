@@ -1,0 +1,60 @@
+# EVD-0068: CiTO defines a citation relation for a citing entity disagreeing with statements, ideas or conclusions in a cited entity
+
+```yaml
+id: EVD-0068
+source_id: dr-0002-cito
+status: extracted
+intake_status: candidate
+adjudication_status: unadjudicated
+type: framework
+title: CiTO defines a citation relation for a citing entity disagreeing with statements, ideas or conclusions
+  in a cited entity
+locator:
+  pages: []
+  section: disagreesWith
+  figure_or_table: ''
+  anchor_quote: disagrees with statements, ideas or conclusions
+  anchor_normalization: Unicode NFKC, PDF line-end dehyphenation, whitespace collapse, inline markup removal;
+    case-insensitive matching
+  source_url: https://sparontologies.github.io/cito/current/cito.html
+  observed_heading: comment
+  artifact_sha256: 9d8500837e7631b3e5a0a591f348c490dc4b69719e98aebde663694aee0dcbb9
+source_fingerprint: 9d8500837e7631b3e5a0a591f348c490dc4b69719e98aebde663694aee0dcbb9
+source_statement: CiTO defines a citation relation for a citing entity disagreeing with statements, ideas
+  or conclusions in a cited entity.
+what_was_measured_or_examined: Targeted reading of the acquired specification/documentation passage; no
+  implementation conformance or empirical test.
+authors_interpretation: Not separately imported as an established conclusion. The source-statement field
+  identifies reported observations or proposed rules; see source for broader interpretation.
+our_use: Borrow typed citation intent while keeping it distinct from assessed proposition-level contradiction.
+scope:
+  population_or_domain: evidence semantics
+  task_or_setting: Targeted reading of the acquired specification/documentation passage; no implementation
+    conformance or empirical test.
+  model_or_tool: CiTO, the Citation Typing Ontology
+  time_context: CiTO 2.9.0 ontology plus acquired landing page
+caveats:
+- Citation intent is not itself an adjudication of the truth of either entity.
+does_not_show:
+- Adoption suitability, independent replication, or semantic truth merely from structural validity or
+  artifact identity.
+source_stated_limitations: []
+source_limitation_review: Explicit limitation candidates are linked separately in this source packet;
+  empty list means none separately extracted for this proposition, not that the source has no limitations.
+candidate_basis: direct
+extraction_confidence:
+  locator: 'high: local anchor checked'
+  scope: 'medium: targeted model extraction pending human/source adjudication'
+extraction:
+  actor: model
+  model: unknown (Codex session; exact backend identity not independently recorded)
+  run_id: dr-0002-local-intake-20260906
+  source_fingerprint: 9d8500837e7631b3e5a0a591f348c490dc4b69719e98aebde663694aee0dcbb9
+  extracted_at: '2026-09-06'
+reviews: []
+related_claims: []
+tags:
+- DR-0002
+- candidate-intake
+- evidence semantics
+```
