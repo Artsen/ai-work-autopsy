@@ -1,0 +1,1049 @@
+{
+  "schema": "exp-0009-framework-blind-corpus-v1-manifest",
+  "builder": "tools/build_exp0009_blind_corpus.py",
+  "builder_sha256_lf_utf8": "eb1ee1430967c16dff2dfc1de4d1d97c256b980049dcc8be933ebb8625482da2",
+  "selection_rule": "all canonical EVD records with literal status reviewed at the freeze commit",
+  "source_bounded_input_fields": [
+    "type",
+    "source_statement",
+    "what_was_measured_or_examined",
+    "authors_interpretation",
+    "scope"
+  ],
+  "blind_output_fields": [
+    "blind_id",
+    "source_family_id",
+    "evidence_type",
+    "source_statement",
+    "what_was_measured_or_examined",
+    "authors_interpretation",
+    "scope"
+  ],
+  "explicitly_withheld_fields": [
+    "canonical EVD id",
+    "canonical source id/slug",
+    "project-created title",
+    "our_use",
+    "related_claims",
+    "tags",
+    "caveats",
+    "does_not_show",
+    "extraction",
+    "reviews"
+  ],
+  "shuffle_seed": 9009,
+  "source_file_count": 99,
+  "included_reviewed_count": 98,
+  "blind_source_family_count": 73,
+  "record_mapping": [
+    {
+      "blind_id": "B001",
+      "evd_id": "EVD-0051",
+      "source_family_id": "S001",
+      "source_id": "dr-0002-ragchecker-paper"
+    },
+    {
+      "blind_id": "B002",
+      "evd_id": "EVD-0034",
+      "source_family_id": "S002",
+      "source_id": "dr-0002-trace-survey"
+    },
+    {
+      "blind_id": "B003",
+      "evd_id": "EVD-0013",
+      "source_family_id": "S003",
+      "source_id": "stanford-2026-enterprise-ai-playbook"
+    },
+    {
+      "blind_id": "B004",
+      "evd_id": "EVD-0099",
+      "source_family_id": "S004",
+      "source_id": "dr-0002-sodamem-paper"
+    },
+    {
+      "blind_id": "B005",
+      "evd_id": "EVD-0010",
+      "source_family_id": "S005",
+      "source_id": "liu-2024-lost-in-middle"
+    },
+    {
+      "blind_id": "B006",
+      "evd_id": "EVD-0049",
+      "source_family_id": "S006",
+      "source_id": "dr-0002-ares-paper"
+    },
+    {
+      "blind_id": "B007",
+      "evd_id": "EVD-0029",
+      "source_family_id": "S007",
+      "source_id": "khan-2024-debate"
+    },
+    {
+      "blind_id": "B008",
+      "evd_id": "EVD-0031",
+      "source_family_id": "S008",
+      "source_id": "wang-2026-chain-of-models"
+    },
+    {
+      "blind_id": "B009",
+      "evd_id": "EVD-0006",
+      "source_family_id": "S009",
+      "source_id": "lee-2025-critical-thinking"
+    },
+    {
+      "blind_id": "B010",
+      "evd_id": "EVD-0061",
+      "source_family_id": "S010",
+      "source_id": "dr-0002-prov-dm"
+    },
+    {
+      "blind_id": "B011",
+      "evd_id": "EVD-0035",
+      "source_family_id": "S002",
+      "source_id": "dr-0002-trace-survey"
+    },
+    {
+      "blind_id": "B012",
+      "evd_id": "EVD-0084",
+      "source_family_id": "S011",
+      "source_id": "dr-0002-python-prov"
+    },
+    {
+      "blind_id": "B013",
+      "evd_id": "EVD-0017",
+      "source_family_id": "S012",
+      "source_id": "google-ai-skills-playbook"
+    },
+    {
+      "blind_id": "B014",
+      "evd_id": "EVD-0060",
+      "source_family_id": "S013",
+      "source_id": "dr-0002-yesworkflow"
+    },
+    {
+      "blind_id": "B015",
+      "evd_id": "EVD-0007",
+      "source_family_id": "S009",
+      "source_id": "lee-2025-critical-thinking"
+    },
+    {
+      "blind_id": "B016",
+      "evd_id": "EVD-0036",
+      "source_family_id": "S014",
+      "source_id": "dr-0002-agenttrace"
+    },
+    {
+      "blind_id": "B017",
+      "evd_id": "EVD-0045",
+      "source_family_id": "S015",
+      "source_id": "dr-0002-factscore-paper"
+    },
+    {
+      "blind_id": "B018",
+      "evd_id": "EVD-0024",
+      "source_family_id": "S016",
+      "source_id": "lee-2026-noisybench"
+    },
+    {
+      "blind_id": "B019",
+      "evd_id": "EVD-0065",
+      "source_family_id": "S017",
+      "source_id": "dr-0002-prov-jsonld"
+    },
+    {
+      "blind_id": "B020",
+      "evd_id": "EVD-0001",
+      "source_family_id": "S018",
+      "source_id": "dellacqua-2026-jagged-frontier"
+    },
+    {
+      "blind_id": "B021",
+      "evd_id": "EVD-0041",
+      "source_family_id": "S019",
+      "source_id": "dr-0002-papertrail"
+    },
+    {
+      "blind_id": "B022",
+      "evd_id": "EVD-0003",
+      "source_family_id": "S020",
+      "source_id": "metr-2025-experienced-oss-devs"
+    },
+    {
+      "blind_id": "B023",
+      "evd_id": "EVD-0019",
+      "source_family_id": "S021",
+      "source_id": "yu-2025-utboost"
+    },
+    {
+      "blind_id": "B024",
+      "evd_id": "EVD-0022",
+      "source_family_id": "S022",
+      "source_id": "zhang-2025-stop-overvaluing-mad"
+    },
+    {
+      "blind_id": "B025",
+      "evd_id": "EVD-0076",
+      "source_family_id": "S023",
+      "source_id": "dr-0002-swhid"
+    },
+    {
+      "blind_id": "B026",
+      "evd_id": "EVD-0020",
+      "source_family_id": "S024",
+      "source_id": "agarwal-2026-designing-human-ai-collaboration"
+    },
+    {
+      "blind_id": "B027",
+      "evd_id": "EVD-0098",
+      "source_family_id": "S025",
+      "source_id": "dr-0002-cwlprov"
+    },
+    {
+      "blind_id": "B028",
+      "evd_id": "EVD-0069",
+      "source_family_id": "S026",
+      "source_id": "dr-0002-nanopub"
+    },
+    {
+      "blind_id": "B029",
+      "evd_id": "EVD-0086",
+      "source_family_id": "S027",
+      "source_id": "dr-0002-otel-genai"
+    },
+    {
+      "blind_id": "B030",
+      "evd_id": "EVD-0093",
+      "source_family_id": "S028",
+      "source_id": "dr-0002-ragchecker-repo"
+    },
+    {
+      "blind_id": "B031",
+      "evd_id": "EVD-0038",
+      "source_family_id": "S029",
+      "source_id": "dr-0002-prov-agent"
+    },
+    {
+      "blind_id": "B032",
+      "evd_id": "EVD-0089",
+      "source_family_id": "S030",
+      "source_id": "dr-0002-ecp"
+    },
+    {
+      "blind_id": "B033",
+      "evd_id": "EVD-0027",
+      "source_family_id": "S031",
+      "source_id": "xu-2024-pride-prejudice"
+    },
+    {
+      "blind_id": "B034",
+      "evd_id": "EVD-0072",
+      "source_family_id": "S032",
+      "source_id": "dr-0002-openlineage"
+    },
+    {
+      "blind_id": "B035",
+      "evd_id": "EVD-0004",
+      "source_family_id": "S033",
+      "source_id": "brynjolfsson-2023-generative-ai-at-work"
+    },
+    {
+      "blind_id": "B036",
+      "evd_id": "EVD-0002",
+      "source_family_id": "S018",
+      "source_id": "dellacqua-2026-jagged-frontier"
+    },
+    {
+      "blind_id": "B037",
+      "evd_id": "EVD-0094",
+      "source_family_id": "S034",
+      "source_id": "dr-0002-sodamem-repo"
+    },
+    {
+      "blind_id": "B038",
+      "evd_id": "EVD-0073",
+      "source_family_id": "S035",
+      "source_id": "dr-0002-ro-crate"
+    },
+    {
+      "blind_id": "B039",
+      "evd_id": "EVD-0008",
+      "source_family_id": "S036",
+      "source_id": "simkute-2024-ironies"
+    },
+    {
+      "blind_id": "B040",
+      "evd_id": "EVD-0087",
+      "source_family_id": "S037",
+      "source_id": "dr-0002-flowcept"
+    },
+    {
+      "blind_id": "B041",
+      "evd_id": "EVD-0066",
+      "source_family_id": "S038",
+      "source_id": "dr-0002-web-annotation"
+    },
+    {
+      "blind_id": "B042",
+      "evd_id": "EVD-0040",
+      "source_family_id": "S039",
+      "source_id": "dr-0002-agent-sentry"
+    },
+    {
+      "blind_id": "B043",
+      "evd_id": "EVD-0012",
+      "source_family_id": "S040",
+      "source_id": "microsoft-2026-work-trend-index"
+    },
+    {
+      "blind_id": "B044",
+      "evd_id": "EVD-0092",
+      "source_family_id": "S041",
+      "source_id": "dr-0002-ares-repo"
+    },
+    {
+      "blind_id": "B045",
+      "evd_id": "EVD-0015",
+      "source_family_id": "S042",
+      "source_id": "tankelevitch-2025-tools-for-thought"
+    },
+    {
+      "blind_id": "B046",
+      "evd_id": "EVD-0097",
+      "source_family_id": "S025",
+      "source_id": "dr-0002-cwlprov"
+    },
+    {
+      "blind_id": "B047",
+      "evd_id": "EVD-0052",
+      "source_family_id": "S001",
+      "source_id": "dr-0002-ragchecker-paper"
+    },
+    {
+      "blind_id": "B048",
+      "evd_id": "EVD-0088",
+      "source_family_id": "S030",
+      "source_id": "dr-0002-ecp"
+    },
+    {
+      "blind_id": "B049",
+      "evd_id": "EVD-0070",
+      "source_family_id": "S043",
+      "source_id": "dr-0002-trustyuri"
+    },
+    {
+      "blind_id": "B050",
+      "evd_id": "EVD-0074",
+      "source_family_id": "S044",
+      "source_id": "dr-0002-opmw"
+    },
+    {
+      "blind_id": "B051",
+      "evd_id": "EVD-0075",
+      "source_family_id": "S023",
+      "source_id": "dr-0002-swhid"
+    },
+    {
+      "blind_id": "B052",
+      "evd_id": "EVD-0056",
+      "source_family_id": "S004",
+      "source_id": "dr-0002-sodamem-paper"
+    },
+    {
+      "blind_id": "B053",
+      "evd_id": "EVD-0050",
+      "source_family_id": "S006",
+      "source_id": "dr-0002-ares-paper"
+    },
+    {
+      "blind_id": "B054",
+      "evd_id": "EVD-0028",
+      "source_family_id": "S045",
+      "source_id": "lin-2024-criticbench"
+    },
+    {
+      "blind_id": "B055",
+      "evd_id": "EVD-0058",
+      "source_family_id": "S046",
+      "source_id": "dr-0002-verigraph"
+    },
+    {
+      "blind_id": "B056",
+      "evd_id": "EVD-0081",
+      "source_family_id": "S047",
+      "source_id": "dr-0002-in-toto-test"
+    },
+    {
+      "blind_id": "B057",
+      "evd_id": "EVD-0090",
+      "source_family_id": "S048",
+      "source_id": "dr-0002-factscore-repo"
+    },
+    {
+      "blind_id": "B058",
+      "evd_id": "EVD-0047",
+      "source_family_id": "S049",
+      "source_id": "dr-0002-fever"
+    },
+    {
+      "blind_id": "B059",
+      "evd_id": "EVD-0042",
+      "source_family_id": "S019",
+      "source_id": "dr-0002-papertrail"
+    },
+    {
+      "blind_id": "B060",
+      "evd_id": "EVD-0025",
+      "source_family_id": "S016",
+      "source_id": "lee-2026-noisybench"
+    },
+    {
+      "blind_id": "B061",
+      "evd_id": "EVD-0030",
+      "source_family_id": "S050",
+      "source_id": "jung-2024-trust-or-escalate"
+    },
+    {
+      "blind_id": "B062",
+      "evd_id": "EVD-0080",
+      "source_family_id": "S051",
+      "source_id": "dr-0002-in-toto-link"
+    },
+    {
+      "blind_id": "B063",
+      "evd_id": "EVD-0037",
+      "source_family_id": "S014",
+      "source_id": "dr-0002-agenttrace"
+    },
+    {
+      "blind_id": "B064",
+      "evd_id": "EVD-0016",
+      "source_family_id": "S052",
+      "source_id": "google-gemini-prompting-guide-101"
+    },
+    {
+      "blind_id": "B065",
+      "evd_id": "EVD-0014",
+      "source_family_id": "S003",
+      "source_id": "stanford-2026-enterprise-ai-playbook"
+    },
+    {
+      "blind_id": "B066",
+      "evd_id": "EVD-0043",
+      "source_family_id": "S053",
+      "source_id": "dr-0002-fai2r"
+    },
+    {
+      "blind_id": "B067",
+      "evd_id": "EVD-0057",
+      "source_family_id": "S004",
+      "source_id": "dr-0002-sodamem-paper"
+    },
+    {
+      "blind_id": "B068",
+      "evd_id": "EVD-0009",
+      "source_family_id": "S054",
+      "source_id": "tankelevitch-2024-metacognitive-demands"
+    },
+    {
+      "blind_id": "B069",
+      "evd_id": "EVD-0062",
+      "source_family_id": "S055",
+      "source_id": "dr-0002-prov-o"
+    },
+    {
+      "blind_id": "B070",
+      "evd_id": "EVD-0055",
+      "source_family_id": "S004",
+      "source_id": "dr-0002-sodamem-paper"
+    },
+    {
+      "blind_id": "B071",
+      "evd_id": "EVD-0023",
+      "source_family_id": "S056",
+      "source_id": "laban-2026-delegate-52"
+    },
+    {
+      "blind_id": "B072",
+      "evd_id": "EVD-0067",
+      "source_family_id": "S038",
+      "source_id": "dr-0002-web-annotation"
+    },
+    {
+      "blind_id": "B073",
+      "evd_id": "EVD-0026",
+      "source_family_id": "S057",
+      "source_id": "chao-2026-stale"
+    },
+    {
+      "blind_id": "B074",
+      "evd_id": "EVD-0011",
+      "source_family_id": "S058",
+      "source_id": "dellacqua-2025-cybernetic-teammate"
+    },
+    {
+      "blind_id": "B075",
+      "evd_id": "EVD-0095",
+      "source_family_id": "S059",
+      "source_id": "dr-0002-graphiti"
+    },
+    {
+      "blind_id": "B076",
+      "evd_id": "EVD-0091",
+      "source_family_id": "S060",
+      "source_id": "dr-0002-ragas"
+    },
+    {
+      "blind_id": "B077",
+      "evd_id": "EVD-0053",
+      "source_family_id": "S061",
+      "source_id": "dr-0002-memir"
+    },
+    {
+      "blind_id": "B078",
+      "evd_id": "EVD-0071",
+      "source_family_id": "S062",
+      "source_id": "dr-0002-opentelemetry"
+    },
+    {
+      "blind_id": "B079",
+      "evd_id": "EVD-0046",
+      "source_family_id": "S015",
+      "source_id": "dr-0002-factscore-paper"
+    },
+    {
+      "blind_id": "B080",
+      "evd_id": "EVD-0044",
+      "source_family_id": "S053",
+      "source_id": "dr-0002-fai2r"
+    },
+    {
+      "blind_id": "B081",
+      "evd_id": "EVD-0032",
+      "source_family_id": "S063",
+      "source_id": "cihan-2025-llm-code-review"
+    },
+    {
+      "blind_id": "B082",
+      "evd_id": "EVD-0078",
+      "source_family_id": "S064",
+      "source_id": "dr-0002-mlflow-dataset"
+    },
+    {
+      "blind_id": "B083",
+      "evd_id": "EVD-0085",
+      "source_family_id": "S027",
+      "source_id": "dr-0002-otel-genai"
+    },
+    {
+      "blind_id": "B084",
+      "evd_id": "EVD-0005",
+      "source_family_id": "S033",
+      "source_id": "brynjolfsson-2023-generative-ai-at-work"
+    },
+    {
+      "blind_id": "B085",
+      "evd_id": "EVD-0063",
+      "source_family_id": "S065",
+      "source_id": "dr-0002-prov-constraints"
+    },
+    {
+      "blind_id": "B086",
+      "evd_id": "EVD-0068",
+      "source_family_id": "S066",
+      "source_id": "dr-0002-cito"
+    },
+    {
+      "blind_id": "B087",
+      "evd_id": "EVD-0079",
+      "source_family_id": "S067",
+      "source_id": "dr-0002-in-toto-statement"
+    },
+    {
+      "blind_id": "B088",
+      "evd_id": "EVD-0048",
+      "source_family_id": "S049",
+      "source_id": "dr-0002-fever"
+    },
+    {
+      "blind_id": "B089",
+      "evd_id": "EVD-0082",
+      "source_family_id": "S047",
+      "source_id": "dr-0002-in-toto-test"
+    },
+    {
+      "blind_id": "B090",
+      "evd_id": "EVD-0059",
+      "source_family_id": "S046",
+      "source_id": "dr-0002-verigraph"
+    },
+    {
+      "blind_id": "B091",
+      "evd_id": "EVD-0077",
+      "source_family_id": "S068",
+      "source_id": "dr-0002-mlflow-tracking"
+    },
+    {
+      "blind_id": "B092",
+      "evd_id": "EVD-0096",
+      "source_family_id": "S069",
+      "source_id": "dr-0002-ro-crate-py"
+    },
+    {
+      "blind_id": "B093",
+      "evd_id": "EVD-0054",
+      "source_family_id": "S061",
+      "source_id": "dr-0002-memir"
+    },
+    {
+      "blind_id": "B094",
+      "evd_id": "EVD-0021",
+      "source_family_id": "S070",
+      "source_id": "agarwal-2026-radiology"
+    },
+    {
+      "blind_id": "B095",
+      "evd_id": "EVD-0083",
+      "source_family_id": "S071",
+      "source_id": "dr-0002-slsa"
+    },
+    {
+      "blind_id": "B096",
+      "evd_id": "EVD-0064",
+      "source_family_id": "S072",
+      "source_id": "dr-0002-prov-json"
+    },
+    {
+      "blind_id": "B097",
+      "evd_id": "EVD-0033",
+      "source_family_id": "S073",
+      "source_id": "yagubyan-2026-coin-flip-judge"
+    },
+    {
+      "blind_id": "B098",
+      "evd_id": "EVD-0039",
+      "source_family_id": "S039",
+      "source_id": "dr-0002-agent-sentry"
+    }
+  ],
+  "source_mapping": [
+    {
+      "source_family_id": "S001",
+      "source_id": "dr-0002-ragchecker-paper"
+    },
+    {
+      "source_family_id": "S002",
+      "source_id": "dr-0002-trace-survey"
+    },
+    {
+      "source_family_id": "S003",
+      "source_id": "stanford-2026-enterprise-ai-playbook"
+    },
+    {
+      "source_family_id": "S004",
+      "source_id": "dr-0002-sodamem-paper"
+    },
+    {
+      "source_family_id": "S005",
+      "source_id": "liu-2024-lost-in-middle"
+    },
+    {
+      "source_family_id": "S006",
+      "source_id": "dr-0002-ares-paper"
+    },
+    {
+      "source_family_id": "S007",
+      "source_id": "khan-2024-debate"
+    },
+    {
+      "source_family_id": "S008",
+      "source_id": "wang-2026-chain-of-models"
+    },
+    {
+      "source_family_id": "S009",
+      "source_id": "lee-2025-critical-thinking"
+    },
+    {
+      "source_family_id": "S010",
+      "source_id": "dr-0002-prov-dm"
+    },
+    {
+      "source_family_id": "S011",
+      "source_id": "dr-0002-python-prov"
+    },
+    {
+      "source_family_id": "S012",
+      "source_id": "google-ai-skills-playbook"
+    },
+    {
+      "source_family_id": "S013",
+      "source_id": "dr-0002-yesworkflow"
+    },
+    {
+      "source_family_id": "S014",
+      "source_id": "dr-0002-agenttrace"
+    },
+    {
+      "source_family_id": "S015",
+      "source_id": "dr-0002-factscore-paper"
+    },
+    {
+      "source_family_id": "S016",
+      "source_id": "lee-2026-noisybench"
+    },
+    {
+      "source_family_id": "S017",
+      "source_id": "dr-0002-prov-jsonld"
+    },
+    {
+      "source_family_id": "S018",
+      "source_id": "dellacqua-2026-jagged-frontier"
+    },
+    {
+      "source_family_id": "S019",
+      "source_id": "dr-0002-papertrail"
+    },
+    {
+      "source_family_id": "S020",
+      "source_id": "metr-2025-experienced-oss-devs"
+    },
+    {
+      "source_family_id": "S021",
+      "source_id": "yu-2025-utboost"
+    },
+    {
+      "source_family_id": "S022",
+      "source_id": "zhang-2025-stop-overvaluing-mad"
+    },
+    {
+      "source_family_id": "S023",
+      "source_id": "dr-0002-swhid"
+    },
+    {
+      "source_family_id": "S024",
+      "source_id": "agarwal-2026-designing-human-ai-collaboration"
+    },
+    {
+      "source_family_id": "S025",
+      "source_id": "dr-0002-cwlprov"
+    },
+    {
+      "source_family_id": "S026",
+      "source_id": "dr-0002-nanopub"
+    },
+    {
+      "source_family_id": "S027",
+      "source_id": "dr-0002-otel-genai"
+    },
+    {
+      "source_family_id": "S028",
+      "source_id": "dr-0002-ragchecker-repo"
+    },
+    {
+      "source_family_id": "S029",
+      "source_id": "dr-0002-prov-agent"
+    },
+    {
+      "source_family_id": "S030",
+      "source_id": "dr-0002-ecp"
+    },
+    {
+      "source_family_id": "S031",
+      "source_id": "xu-2024-pride-prejudice"
+    },
+    {
+      "source_family_id": "S032",
+      "source_id": "dr-0002-openlineage"
+    },
+    {
+      "source_family_id": "S033",
+      "source_id": "brynjolfsson-2023-generative-ai-at-work"
+    },
+    {
+      "source_family_id": "S034",
+      "source_id": "dr-0002-sodamem-repo"
+    },
+    {
+      "source_family_id": "S035",
+      "source_id": "dr-0002-ro-crate"
+    },
+    {
+      "source_family_id": "S036",
+      "source_id": "simkute-2024-ironies"
+    },
+    {
+      "source_family_id": "S037",
+      "source_id": "dr-0002-flowcept"
+    },
+    {
+      "source_family_id": "S038",
+      "source_id": "dr-0002-web-annotation"
+    },
+    {
+      "source_family_id": "S039",
+      "source_id": "dr-0002-agent-sentry"
+    },
+    {
+      "source_family_id": "S040",
+      "source_id": "microsoft-2026-work-trend-index"
+    },
+    {
+      "source_family_id": "S041",
+      "source_id": "dr-0002-ares-repo"
+    },
+    {
+      "source_family_id": "S042",
+      "source_id": "tankelevitch-2025-tools-for-thought"
+    },
+    {
+      "source_family_id": "S043",
+      "source_id": "dr-0002-trustyuri"
+    },
+    {
+      "source_family_id": "S044",
+      "source_id": "dr-0002-opmw"
+    },
+    {
+      "source_family_id": "S045",
+      "source_id": "lin-2024-criticbench"
+    },
+    {
+      "source_family_id": "S046",
+      "source_id": "dr-0002-verigraph"
+    },
+    {
+      "source_family_id": "S047",
+      "source_id": "dr-0002-in-toto-test"
+    },
+    {
+      "source_family_id": "S048",
+      "source_id": "dr-0002-factscore-repo"
+    },
+    {
+      "source_family_id": "S049",
+      "source_id": "dr-0002-fever"
+    },
+    {
+      "source_family_id": "S050",
+      "source_id": "jung-2024-trust-or-escalate"
+    },
+    {
+      "source_family_id": "S051",
+      "source_id": "dr-0002-in-toto-link"
+    },
+    {
+      "source_family_id": "S052",
+      "source_id": "google-gemini-prompting-guide-101"
+    },
+    {
+      "source_family_id": "S053",
+      "source_id": "dr-0002-fai2r"
+    },
+    {
+      "source_family_id": "S054",
+      "source_id": "tankelevitch-2024-metacognitive-demands"
+    },
+    {
+      "source_family_id": "S055",
+      "source_id": "dr-0002-prov-o"
+    },
+    {
+      "source_family_id": "S056",
+      "source_id": "laban-2026-delegate-52"
+    },
+    {
+      "source_family_id": "S057",
+      "source_id": "chao-2026-stale"
+    },
+    {
+      "source_family_id": "S058",
+      "source_id": "dellacqua-2025-cybernetic-teammate"
+    },
+    {
+      "source_family_id": "S059",
+      "source_id": "dr-0002-graphiti"
+    },
+    {
+      "source_family_id": "S060",
+      "source_id": "dr-0002-ragas"
+    },
+    {
+      "source_family_id": "S061",
+      "source_id": "dr-0002-memir"
+    },
+    {
+      "source_family_id": "S062",
+      "source_id": "dr-0002-opentelemetry"
+    },
+    {
+      "source_family_id": "S063",
+      "source_id": "cihan-2025-llm-code-review"
+    },
+    {
+      "source_family_id": "S064",
+      "source_id": "dr-0002-mlflow-dataset"
+    },
+    {
+      "source_family_id": "S065",
+      "source_id": "dr-0002-prov-constraints"
+    },
+    {
+      "source_family_id": "S066",
+      "source_id": "dr-0002-cito"
+    },
+    {
+      "source_family_id": "S067",
+      "source_id": "dr-0002-in-toto-statement"
+    },
+    {
+      "source_family_id": "S068",
+      "source_id": "dr-0002-mlflow-tracking"
+    },
+    {
+      "source_family_id": "S069",
+      "source_id": "dr-0002-ro-crate-py"
+    },
+    {
+      "source_family_id": "S070",
+      "source_id": "agarwal-2026-radiology"
+    },
+    {
+      "source_family_id": "S071",
+      "source_id": "dr-0002-slsa"
+    },
+    {
+      "source_family_id": "S072",
+      "source_id": "dr-0002-prov-json"
+    },
+    {
+      "source_family_id": "S073",
+      "source_id": "yagubyan-2026-coin-flip-judge"
+    }
+  ],
+  "excluded_nonreviewed": [
+    {
+      "id": "EVD-0018",
+      "file": "research/evidence/EVD-0018-ai-fluency-four-d.md",
+      "status": "extracted"
+    }
+  ],
+  "input_sha256_lf_utf8": {
+    "research/evidence/EVD-0001-jagged-frontier-inside.md": "adeb719f329d628c793a387b569f7bed71a9237dfeaf6017f21358e274e570d5",
+    "research/evidence/EVD-0002-jagged-frontier-outside.md": "5ee08fee021010839230c3fa01243d6dff9298f25f39975d948bc5a93ed07b05",
+    "research/evidence/EVD-0003-metr-perception-gap.md": "4db33e6ee6b918ae2eaa6f8b139d3069727ebb44f28f54e8b0ffd7f5320e41ef",
+    "research/evidence/EVD-0004-genai-at-work-skill-heterogeneity.md": "97146d05368645e527da66d776b9cc70b3756bdcaf3589bd9ec999f3afd82524",
+    "research/evidence/EVD-0005-genai-at-work-learning.md": "db7242ea6374f782f33a9c8622263b7410d56ed8c6659eb909dce426e199bda9",
+    "research/evidence/EVD-0006-critical-thinking-confidence.md": "b01cac0034604cefb9d624e838754b7156c63b4fa3a80c27104a8efe0f247893",
+    "research/evidence/EVD-0007-critical-thinking-shift.md": "c7eb36ea696aeca89d5f0d28aa797abb4f2dd6faa99b05a04e1e7d94f1481afc",
+    "research/evidence/EVD-0008-ironies-four-loss-mechanisms.md": "4bb236c79709e2cc3bac1d876e3dc146d00101b459712bd03be261f34096b87a",
+    "research/evidence/EVD-0009-metacognitive-demands.md": "9e0238eb3c6e4880df80cdb43f0790bf05d3716b3d83fe2ddb66ceb2e25cf6ef",
+    "research/evidence/EVD-0010-lost-in-middle.md": "f97b0b671db296ce1b45b2714ed0cfcf5c6a3bb85ff350c7c01b4af31439f690",
+    "research/evidence/EVD-0011-cybernetic-teammate.md": "25dbe54c4bb2e30b215f8db00260a66342a274c9592119116d0882ece7811a73",
+    "research/evidence/EVD-0012-work-trend-modes.md": "8bfeda0781ec54b8154e5d3e2b78b3748c028167ca4d8b7f968fef2fc8a4f8cd",
+    "research/evidence/EVD-0013-enterprise-playbook-selection.md": "c7d792fd745faf1e274e9596a055fddeba211cf46b67b47c99bbd3ca0f2fffda",
+    "research/evidence/EVD-0014-enterprise-oversight-task-selection.md": "a08d3faa24a36359afddaf835f8f062fcc65d3b75e4a70a760ded9c3d8f6abba",
+    "research/evidence/EVD-0015-tools-for-thought-antagonistic-ai.md": "110dd1ba41813df121fbf94f6a4bd89a3a00661e809e2354c755f3e9acbf8349",
+    "research/evidence/EVD-0016-generic-prompting-baseline.md": "5e2dc04b91f00bfd8c30f1fae7a3177a5f6e89fa6172e63f02b7bc05018862bb",
+    "research/evidence/EVD-0017-ai-skills-baseline-measurement.md": "3ad4b0efac961664bdfa65b965ab46894b134bd5e01405616cd628e947aa8b0c",
+    "research/evidence/EVD-0018-ai-fluency-four-d.md": "6214a3de4ba22c336aa6cc57229b92c65114fe746b040ed36a21e9ff5565a66c",
+    "research/evidence/EVD-0019-utboost-incomplete-oracle.md": "a0d5de44affb1df61e118ccad9604c23cf3533e0dd27edf6cf1f2fc390b7740b",
+    "research/evidence/EVD-0020-selective-automation-over-blanket-assistance.md": "a8dacc3d60077be0389dda84b35a06875c4a7d85cfd0d1b053aaa30ac14b7f85",
+    "research/evidence/EVD-0021-radiology-routing-over-assistance.md": "52f1a2700cc459147d9bfaae334dcb9d0c1b8909031e5d90058879a04a45ecc6",
+    "research/evidence/EVD-0022-mad-simple-baselines.md": "55cd9d29c92e92a6d2b000f8580b366e332e59922f4c744156f4f55194527e2b",
+    "research/evidence/EVD-0023-delegate-document-corruption.md": "64a8af1fb5bdc1082e37166b659e50a09caa205b95f480cd66e10d641ce5f8e7",
+    "research/evidence/EVD-0024-noisy-context-degradation.md": "3082f1c2ee9abc0b6557674f45c56003f49ace9c3697171357ea926bba797d04",
+    "research/evidence/EVD-0025-noisy-agentic-amplification.md": "acf3aacf100b921c58f6e60dd4536ced5c3d54fb496930ada08c16fd0bb93981",
+    "research/evidence/EVD-0026-stale-memory-invalidation.md": "02f70ea138f33c8843e3c2b3f21e00b928aedeec09a5d76d2d90383ee16b68cd",
+    "research/evidence/EVD-0027-self-refine-self-bias.md": "1010d98a4aa5cd41aec76434cff189fe2919fbc842daf6a071726caaa7cb7d43",
+    "research/evidence/EVD-0028-critique-is-separate-capability.md": "17ae7e34511f47c56394f1203c52c3e549b3e285a35bf220207337135917d078",
+    "research/evidence/EVD-0029-debate-helps-under-information-asymmetry.md": "00ae11be42fec351f44a43f88c60495243a67ec91fdb7f309b56b6afc70c8cde",
+    "research/evidence/EVD-0030-selective-judge-escalation.md": "6f9ed5ac07e035d37fee157fd580ec95af8bba5289cdb740c5a98e05b4fe1b64",
+    "research/evidence/EVD-0031-cross-model-auditor-is-failure-specific.md": "55c42c0e29cb2164ea927776990943770c5cdddef2c3873e92a33ab35ca7b5a0",
+    "research/evidence/EVD-0032-llm-code-review-not-approval-gate.md": "c710052a0829795a053da47ba5de7ac427495473530d29517c74c59076cc3242",
+    "research/evidence/EVD-0033-single-llm-judge-is-noisy.md": "837b4f51f9ba2891c0453b82a341c8d38d438d695fbe03d7482f34c1c04eecb7",
+    "research/evidence/EVD-0034-dr-0002-trace-survey.md": "493dddab6be41382ef973aea395799c2f13086e40f4ec5179ff06c080823e51d",
+    "research/evidence/EVD-0035-dr-0002-trace-survey.md": "9ac3697aa1f9a0444e8e0a44fa3a4570adb09bfab908c881799a04df51a2b005",
+    "research/evidence/EVD-0036-dr-0002-agenttrace.md": "85a7a9d1eb511f979241b2de49c38888a74e677394310b1ab125a341ac62d7d5",
+    "research/evidence/EVD-0037-dr-0002-agenttrace.md": "9b4e308178c8cc490d3d18266d678b867f6297d9a4dd777d2b7fd22187129fd9",
+    "research/evidence/EVD-0038-dr-0002-prov-agent.md": "f9f2095ab3ff16f1855feecc354e2307bfa3fbb3d535ec19ec9e319965716017",
+    "research/evidence/EVD-0039-dr-0002-agent-sentry.md": "1a27063092d902946f41ca11aa6806c427974a7ce12c13ad460504168106aa1f",
+    "research/evidence/EVD-0040-dr-0002-agent-sentry.md": "69799babde25b76801a2a6be45e40ddab784c94e23ad23cca252bef0d4be029d",
+    "research/evidence/EVD-0041-dr-0002-papertrail.md": "cd7460fd529363f7a5001ecc1e00bd50653442e3b0b5c01753a84d37e82644d6",
+    "research/evidence/EVD-0042-dr-0002-papertrail.md": "1a2bad230509517c186f40c25bec3ab21d6cddfb0ac84d31e2cfbb9e47f252e5",
+    "research/evidence/EVD-0043-dr-0002-fai2r.md": "4d06075e7df535200bc626490c6e7627ba8a294d3cb61429a141b49ef30ca38d",
+    "research/evidence/EVD-0044-dr-0002-fai2r.md": "674fc898b172c46901f0fb88f1f9861f981a95194c404ffb63805fb044dcd232",
+    "research/evidence/EVD-0045-dr-0002-factscore-paper.md": "f607b16616554e5b888df061495e2fbf96cd06a443543415cdcc62fbe93277c5",
+    "research/evidence/EVD-0046-dr-0002-factscore-paper.md": "9f0ba5845f9ca0be02d08f38728eab55b97d5e5f272a869da4967d164db91ab9",
+    "research/evidence/EVD-0047-dr-0002-fever.md": "8fcea4fe42b3233a5bdd822264631456950e52009b47d251f87dc61752bfb076",
+    "research/evidence/EVD-0048-dr-0002-fever.md": "b75b67ecc5afa5d0183f37110a3e1f5d47940cd1b8c46baf0901424ae4daa9f2",
+    "research/evidence/EVD-0049-dr-0002-ares-paper.md": "2d27e8c4796bddee25283858fdcaf02db74513ea29c5e4d4451cb94faf33ca3d",
+    "research/evidence/EVD-0050-dr-0002-ares-paper.md": "37f81a902910c8a07780c97ceff14b4185941153fb484e2a25952691a781ef13",
+    "research/evidence/EVD-0051-dr-0002-ragchecker-paper.md": "9a36ba0116ad4a498d7154640e578de7aad544c0d849757c3dc8f72c0ec64abb",
+    "research/evidence/EVD-0052-dr-0002-ragchecker-paper.md": "19731dd5838e103f0d040d7a9f12f4ef77073caed2e531af71d64bda31d95a46",
+    "research/evidence/EVD-0053-dr-0002-memir.md": "e0806e2e94c3e22287d8975a6180169fe8b7c62b063f4e53ae2eb55e982f04d2",
+    "research/evidence/EVD-0054-dr-0002-memir.md": "458d80b0033c15485ea17d1d1c2abfb52ee7d6ca2aef8f21aa88cc7e71c0041a",
+    "research/evidence/EVD-0055-dr-0002-sodamem-paper.md": "7b6438cff23e21247811d0fd804817692b1b7248d01e17af825e754e7ad50200",
+    "research/evidence/EVD-0056-dr-0002-sodamem-paper.md": "d688cb388fc57b64b8906a9986cd01adfee8909edecbf37e2d46a33055297efe",
+    "research/evidence/EVD-0057-dr-0002-sodamem-paper.md": "f64a86c5997d56adf3a68a6f2e30e4143b3e053627ef45111d3785b310433642",
+    "research/evidence/EVD-0058-dr-0002-verigraph.md": "fb0785174a850c7388cf62e32a7abb72d2c1aa61d357333c8b76f346c669521b",
+    "research/evidence/EVD-0059-dr-0002-verigraph.md": "4ebaf2645e86c6357b1d00f5138b205c413d240cd7c438c9a601dd6a5fda2f3c",
+    "research/evidence/EVD-0060-dr-0002-yesworkflow.md": "6ff13afb9b1591642a7a11f50091ab3d6e3669282325cb9d1e6940944fdeae5a",
+    "research/evidence/EVD-0061-dr-0002-prov-dm.md": "0392649bb3d4f0f884b69a72bd50cbb3672592e08d9049d60297f46aad2e242b",
+    "research/evidence/EVD-0062-dr-0002-prov-o.md": "8771c954989b2d1ddf9afb0b19ccc4560545b885db100a5789ec842e0160f22c",
+    "research/evidence/EVD-0063-dr-0002-prov-constraints.md": "5fd340d824057fe895b749826da074b30c709f35603faab90ecbe3a83c0578cb",
+    "research/evidence/EVD-0064-dr-0002-prov-json.md": "ddc455ef81d17573507682ec6b6a064b9c04a9f9738e51babfd9ce9d73ef136a",
+    "research/evidence/EVD-0065-dr-0002-prov-jsonld.md": "a59471804abdc5789439b29ae19a4d14407a6a31d4a2c7555bbe2621458a6da7",
+    "research/evidence/EVD-0066-dr-0002-web-annotation.md": "5e31a051a2bfb41d37797ced0e9ed4afddb01de9e88cb73f4cf3e95bf06afe00",
+    "research/evidence/EVD-0067-dr-0002-web-annotation.md": "8a7f21c5ccbd71bd0563484626c31c5c35ad5c253e539c35194d2e1aa0533b27",
+    "research/evidence/EVD-0068-dr-0002-cito.md": "4abced9f99e51ce1049444a5a9682273aacb6cde2ee4ffb424e494de2bff0d0e",
+    "research/evidence/EVD-0069-dr-0002-nanopub.md": "f4bb3507b6c7477cce5d00ebacd6135ab9e0d26b33f2a27e30028d877943bc63",
+    "research/evidence/EVD-0070-dr-0002-trustyuri.md": "4e21a1395230f4372df220837912cc402d17f99b0f292d56a77b4b2d8f8a6e12",
+    "research/evidence/EVD-0071-dr-0002-opentelemetry.md": "9339b3484e41759671c9959272632033f75369eb8323104a7ac392a3779502c3",
+    "research/evidence/EVD-0072-dr-0002-openlineage.md": "c08c655c45460c76e7325615e12047884e8cb18e74e3d9ef6f3b860076c4a6c9",
+    "research/evidence/EVD-0073-dr-0002-ro-crate.md": "70a521a194bc87cac60c78df84986ed78888978cb1883b7897f2592ae1c67298",
+    "research/evidence/EVD-0074-dr-0002-opmw.md": "c53e1706450b76fdbbdf167250976a4c898aba5bc36a42e99a72cb282903716d",
+    "research/evidence/EVD-0075-dr-0002-swhid.md": "1545411a5f7cd06eb02900e623a3a00184b9db2b6c669a0811dbd2f2d536e838",
+    "research/evidence/EVD-0076-dr-0002-swhid.md": "f08034c7f5feb450c1ac2c8e5e5fb7b56427a0751dee7f1f8a948db66f370721",
+    "research/evidence/EVD-0077-dr-0002-mlflow-tracking.md": "a7412267982953740e3bca5c52d38fd39b2d17dbe3347681708abce54f76df11",
+    "research/evidence/EVD-0078-dr-0002-mlflow-dataset.md": "6176abd16d29f1f28cd20f27d9d60ee8c33b335b2eee17b17b9337018468a2aa",
+    "research/evidence/EVD-0079-dr-0002-in-toto-statement.md": "263b374dbb89ea28caeb105881d4d98f6ca1bd43594c57e50491fc70483583d6",
+    "research/evidence/EVD-0080-dr-0002-in-toto-link.md": "e6a52d880d78a421be47229ac41f0a557ff318ac9a9e30b46d1fc0c0d9fae229",
+    "research/evidence/EVD-0081-dr-0002-in-toto-test.md": "657e29e02fc42f40930a1a9d3b14193a45c48640847eb890ea3127333dab38db",
+    "research/evidence/EVD-0082-dr-0002-in-toto-test.md": "37f553798a41a30f8278fc53c325f3468fc2a8ab87e7d9001bdae8eab31cd734",
+    "research/evidence/EVD-0083-dr-0002-slsa.md": "b5371bb31672c61c8277996987946de8385465110e3e76d3f004bbb1eafd3594",
+    "research/evidence/EVD-0084-dr-0002-python-prov.md": "4409ad07cc34177b1c227e7c99b46775bc546b4b8a670564bb8f3bb416c77734",
+    "research/evidence/EVD-0085-dr-0002-otel-genai.md": "fdb02197b027c648560f045ed95af73fad5aa943ef1eb720d4df8dcbbaf9cf05",
+    "research/evidence/EVD-0086-dr-0002-otel-genai.md": "62bf603ac2fbb9a4a60200f5e5622947d96c680c7f7382a6e515452dc7dc8487",
+    "research/evidence/EVD-0087-dr-0002-flowcept.md": "7d236e58b621878e3adfb5ff5f5a5fcd8592a873246f970f9e8ef5b84ecbc2e8",
+    "research/evidence/EVD-0088-dr-0002-ecp.md": "80a26420515a12bd639b0582f016b260f735f805408f798a8dce7388e7d6eb04",
+    "research/evidence/EVD-0089-dr-0002-ecp.md": "f6f872a2dd235741188521718428041ef542a67a601431d9d965637bd28f0edd",
+    "research/evidence/EVD-0090-dr-0002-factscore-repo.md": "774d43968cee6849e9f8a2e9dc324b56f080fa4026cce820adaa9446972ea354",
+    "research/evidence/EVD-0091-dr-0002-ragas.md": "712027e02c3e2460d8344fd3f97670ad6d2a16a9d0633eb8aa54397f5e4823d2",
+    "research/evidence/EVD-0092-dr-0002-ares-repo.md": "2a0485dccc8c8ecbb71c460289c847c19d0e9417760f716c35b54d8d2da59ad6",
+    "research/evidence/EVD-0093-dr-0002-ragchecker-repo.md": "81ecd9f35060a321fb43169e25bccf36ef43b719b0e9535be135e1d05449f027",
+    "research/evidence/EVD-0094-dr-0002-sodamem-repo.md": "5914655f54cd6ed678e1d1c4b11f3156cabdcee8c6a31a2cff36bf3cb29ed662",
+    "research/evidence/EVD-0095-dr-0002-graphiti.md": "9ada79ccff60408108808ae9234a8c33083f30e11463d0aedd6578a91d2c4dd0",
+    "research/evidence/EVD-0096-dr-0002-ro-crate-py.md": "b20a4cf2d74c757323ab9bd0b257be9cde323cd36a1c359a44d9583592ccbb58",
+    "research/evidence/EVD-0097-dr-0002-cwlprov.md": "edbac18b92f90773c120334ea0add3654b3dc2272e112c6c388e352a59cc63c4",
+    "research/evidence/EVD-0098-dr-0002-cwlprov.md": "1a7156ce9c3ef45d8813ec312d0521473a965a0f23ac5720cec396a93538e8ca",
+    "research/evidence/EVD-0099-dr-0002-sodamem-paper.md": "1310a4067321e0bbef93a178766bc9547d2b29c4ce548bb7b4b7cc2e80024090"
+  },
+  "input_set_sha256": "86ecc14262f259e26aba811ef8138c15c8d88e371ae8e47d386278ff999ed623",
+  "corpus_sha256_lf_utf8": "7f978e712b44cdab9fbdf29b4b39bc02f305c5097c41da03e57d461a26878415",
+  "leak_checks": {
+    "canonical_evd_id": "pass",
+    "claim_id": "pass",
+    "decision_id": "pass",
+    "retired_framework_uppercase_label": "pass",
+    "replacement_candidate_sequence": "pass",
+    "forbidden_field_name": "pass"
+  },
+  "notes": [
+    "The manifest is not supplied to the blind clustering model.",
+    "Canonical EVD IDs and source slugs are pseudonymized so chronology/batch numbering and source-name semantics are not clustering cues.",
+    "Blind source-family IDs preserve same-source dependence so evidence-record count is not confused with source independence.",
+    "Project-created titles, caveats, does-not-show judgments, use fields, tags, and review/extraction prose are withheld because they can encode producer framing.",
+    "The manifest fingerprints the builder and every EVD input rather than embedding the live Git HEAD, so --check remains reproducible after the generated files themselves are committed.",
+    "The exact experiment freeze commit is recorded separately after the generated corpus is committed; it must not be inferred from a mutable runtime HEAD field in this receipt.",
+    "This builder does not claim the selected corpus is unbiased; it only reduces project-ontology leakage from the corpus already selected by the project."
+  ]
+}

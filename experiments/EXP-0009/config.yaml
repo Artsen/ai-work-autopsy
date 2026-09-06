@@ -1,0 +1,31 @@
+experiment: EXP-0009
+harness_version: v0.1-research
+model: gpt-5.6-sol
+reasoning_effort: high
+service_tier: default
+store: false
+truncation: disabled
+results_root: experiments/EXP-0009/results/api
+
+conditions:
+  - name: blind_inductive_clustering
+    developer_message_path: experiments/EXP-0009/stimuli/clustering-developer-v1.md
+    user_prompt_path: experiments/EXP-0009/stimuli/clustering-user-v1.md
+    append_input_path: experiments/EXP-0009/stimuli/blind-corpus-v1.json
+    tool_mode: none
+    require_json: true
+    max_output_tokens: 20000
+
+  - name: blind_external_discovery
+    developer_message_path: experiments/EXP-0009/stimuli/discovery-developer-v1.md
+    user_prompt_path: experiments/EXP-0009/stimuli/discovery-user-v1.md
+    tool_mode: web_search
+    require_json: false
+    search_context_size: high
+    max_output_tokens: 24000
+
+pricing:
+  status: informational_only
+  note: >
+    Preserve API usage and web-search receipts in raw run artifacts. Compute/report direct cost in the EXP-0001 V2
+    cost record only from contemporaneous provider pricing or billed usage; do not hard-code a pseudo-stable ROI here.
