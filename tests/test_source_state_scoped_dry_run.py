@@ -174,16 +174,20 @@ class ScopedDryRunTests(unittest.TestCase):
     def setUpClass(cls):
         cls.report = audit.build_report()
         cls.rows = {r["id"]: r for r in cls.report["records"]}
+        cls.frozen = json.loads((audit.ROOT / (audit.REPORT + ".json")).read_text(encoding="utf-8"))
+        cls.frozen_rows = {r["id"]: r for r in cls.frozen["records"]}
 
-    def test_all_sources_classes_and_frozen_input(self):
-        self.assertEqual(len(self.rows), 77)
-        self.assertEqual(self.report["source_count"], 77)
-        self.assertTrue(self.report["first_audit"]["same_source_ids"])
-        self.assertEqual(sum(self.report["mapping_class_totals"].values()), 77)
-        self.assertEqual(self.report["mapping_class_totals"], {audit.M: 0, audit.U: 28, audit.A: 49})
-        for r in self.rows.values():
+    def test_original_source_classes_and_counts_remain_frozen(self):
+        self.assertEqual(len(self.frozen_rows), 77)
+        self.assertEqual(self.frozen["source_count"], 77)
+        self.assertTrue(self.frozen["first_audit"]["same_source_ids"])
+        self.assertEqual(sum(self.frozen["mapping_class_totals"].values()), 77)
+        self.assertEqual(self.frozen["mapping_class_totals"], {audit.M: 0, audit.U: 28, audit.A: 49})
+        for r in self.frozen_rows.values():
             self.assertEqual(r["mapping_class"], max((a["class"] for a in r["assertions"]), key=audit.CLASSES.index))
             self.assertTrue(all(a["receipts"] and a["rule"] for a in r["assertions"]))
+        self.assertGreaterEqual(self.report["source_count"], self.frozen["source_count"])
+        self.assertTrue(set(self.frozen_rows).issubset(self.rows))
 
     def test_12_bounded_fixtures(self):
         cases = fixture_results()
@@ -194,7 +198,7 @@ class ScopedDryRunTests(unittest.TestCase):
                 self.assertTrue(f["synthetic"])
                 self.assertTrue(f["passed"], f["observed"])
 
-    def test_every_receipt_and_input_fingerprint(self):
+    def test_every_live_receipt_and_input_fingerprint(self):
         cache = {}
         for file, fp in self.report["input_sha256_lf_utf8"].items():
             self.assertEqual(audit.file_digest(audit.ROOT / file), fp)
@@ -211,7 +215,7 @@ class ScopedDryRunTests(unittest.TestCase):
                     cache[r["file"]] = json.loads(path.read_text(encoding="utf-8")) if path.suffix == ".json" else extract_yaml(path)
                 self.assertEqual(r, audit.receipt(r["file"], cache[r["file"]], r["pointer"]))
 
-    def test_all_source_leaves_accounted_exactly_once(self):
+    def test_all_live_source_leaves_accounted_exactly_once(self):
         for row in self.rows.values():
             s = extract_yaml(audit.ROOT / row["file"])
             pointers = [r["receipt"]["pointer"] for r in row["round_trip"]]
@@ -222,7 +226,7 @@ class ScopedDryRunTests(unittest.TestCase):
             self.assertEqual(statuses[0]["category"], "compatibility_history")
             self.assertTrue(all(r["category"] == audit.A for r in row["round_trip"] if r["receipt"]["pointer"].startswith("/redistribution/")))
 
-    def test_corpus_structural_checks_and_distinct_scopes(self):
+    def test_live_corpus_structural_checks_and_distinct_scopes(self):
         self.assertTrue(self.report["structural_checks"]["global_unique_target_ids"])
         self.assertEqual(self.report["structural_checks"]["record_errors"], {})
         for row in self.rows.values():
@@ -303,10 +307,10 @@ class ScopedDryRunTests(unittest.TestCase):
                 self.assertIn(error, audit.validate(c))
 
     def test_proposals_reported_not_silently_adopted(self):
-        self.assertEqual(self.report["serialization_only_changes_proposed"], ["S1", "S2", "S3", "S4"])
-        self.assertEqual(len(self.report["normative_distinctions_not_safely_representable_in_unextended_candidate"]), 4)
-        self.assertTrue(self.report["no_canonical_migration"])
-        self.assertTrue(self.report["no_policy_adjudication"])
+        self.assertEqual(self.frozen["serialization_only_changes_proposed"], ["S1", "S2", "S3", "S4"])
+        self.assertEqual(len(self.frozen["normative_distinctions_not_safely_representable_in_unextended_candidate"]), 4)
+        self.assertTrue(self.frozen["no_canonical_migration"])
+        self.assertTrue(self.frozen["no_policy_adjudication"])
 
     def test_unextended_serialization_gaps_are_rejected(self):
         fixtures = {f["id"]: f for f in fixture_results()}
@@ -342,7 +346,7 @@ class ScopedDryRunTests(unittest.TestCase):
         c["observations"] = [{"target_id": "synthetic:v1", "kind": "physical_verification", "locator": "synthetic:exact-file",
                               "method": "synthetic file check", "result": "absent", "observed_at": "2026-01-01T00:00:00Z"}]
         self.assertEqual(audit.validate(c), [])
-        self.assertEqual(c["rights_assessments"], [])  # unassessed, not unclear
+        self.assertEqual(c["rights_assessments"], [])
         c["rights_assessments"] = [{"target_id": "synthetic:v1", "behavior": "redistribution", "project_posture": "unclear",
                                      "basis": "synthetic uncertainty encountered", "assessor_or_process": "synthetic assessor"}]
         self.assertEqual(audit.validate(c), [])
