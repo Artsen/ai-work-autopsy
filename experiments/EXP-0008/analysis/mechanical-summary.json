@@ -1,0 +1,307 @@
+{
+  "scope": "Mechanical only; no reviewer-quality classification or experimental adoption decision",
+  "run_id": "20260906T015421Z-6e37faa7",
+  "harness_git_sha": "da50faff23a9b116a1caafb992db1ac69380ca84",
+  "started_at": "2026-09-06T01:54:21.097411+00:00",
+  "completed_at": "2026-09-06T02:00:47.415420+00:00",
+  "duration_seconds": 386.318009,
+  "scheduled": 10,
+  "attempted": 10,
+  "valid": 10,
+  "invalid": 0,
+  "conditions": {
+    "blind": 5,
+    "informed": 5
+  },
+  "retry_policy": "stop_on_first_invalid_or_error; no automatic retry or replacement",
+  "max_retries": 0,
+  "token_totals": {
+    "input_tokens": 18565,
+    "cached_input_tokens": 14828,
+    "output_tokens": 17758,
+    "reasoning_tokens": 6111,
+    "total_tokens": 36323,
+    "cache_write_tokens": 3707
+  },
+  "latency_seconds": {
+    "sum": 386.2071008000057,
+    "mean": 38.62071008000057,
+    "median": 36.27603315003216,
+    "minimum": 16.13977269991301,
+    "maximum": 76.70732089993544
+  },
+  "model_returned_distribution": {
+    "gpt-5.6-sol": 10
+  },
+  "output_totals": {
+    "output_characters": 64574,
+    "output_utf8_bytes": 65062
+  },
+  "cost": {
+    "status": "pending",
+    "estimated_usd": null,
+    "reason": "No adequate pinned model/date price table exists in repository; config pricing is informational_only with no rates.",
+    "pricing_metadata_path": "experiments/EXP-0008/config.yaml",
+    "scope": "Trial usage only; preflight and private diagnostic usage excluded."
+  },
+  "trials": [
+    {
+      "condition": "blind",
+      "trial": 1,
+      "execution_order": 1,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/01-blind-trial-01.json",
+      "valid": true,
+      "latency_seconds": 50.571910300059244,
+      "input_tokens": 1425,
+      "output_tokens": 1549,
+      "total_tokens": 2974,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 417,
+      "cache_write_tokens": 1422,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 6207,
+      "output_utf8_bytes": 6245,
+      "output_text_sha256": "262da6f38c0439f22e45a09100558c70d0496436fffb26894b0249ab0e8cd6ca",
+      "raw_file_sha256": "d5fe49009cef46f90d24f71b32a97decc48c8621d4e615a05d2e4c573ee8afb6"
+    },
+    {
+      "condition": "blind",
+      "trial": 5,
+      "execution_order": 2,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/02-blind-trial-05.json",
+      "valid": true,
+      "latency_seconds": 59.588325900025666,
+      "input_tokens": 1425,
+      "output_tokens": 1936,
+      "total_tokens": 3361,
+      "cached_input_tokens": 1422,
+      "reasoning_tokens": 792,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 6391,
+      "output_utf8_bytes": 6435,
+      "output_text_sha256": "b90a3f2ee0de432c2870f87b0f6c7518b610b077e7e1f507d1f4709e7d226549",
+      "raw_file_sha256": "15007d06dfaf0789b69d18f3c30b05dbf9fab888fc9dbb8e4ea2a22a9eeda533"
+    },
+    {
+      "condition": "informed",
+      "trial": 2,
+      "execution_order": 3,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/03-informed-trial-02.json",
+      "valid": true,
+      "latency_seconds": 45.02231190004386,
+      "input_tokens": 2288,
+      "output_tokens": 1588,
+      "total_tokens": 3876,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 355,
+      "cache_write_tokens": 2285,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 6724,
+      "output_utf8_bytes": 6780,
+      "output_text_sha256": "8039299e9bed725bcf69b255fea1cefb06822c794e2c9c9054c6c52d70662628",
+      "raw_file_sha256": "e79902ad07de2980248aff5d8961004c536361911006544e753e17f094774b4a"
+    },
+    {
+      "condition": "informed",
+      "trial": 3,
+      "execution_order": 4,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/04-informed-trial-03.json",
+      "valid": true,
+      "latency_seconds": 47.82663800008595,
+      "input_tokens": 2288,
+      "output_tokens": 1665,
+      "total_tokens": 3953,
+      "cached_input_tokens": 2285,
+      "reasoning_tokens": 438,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 7055,
+      "output_utf8_bytes": 7111,
+      "output_text_sha256": "c578131c94e6855a3e1dcd44b25e3b082ff063f63914bcd407705e05a850878c",
+      "raw_file_sha256": "0bd7f59b6a1575f1b9a1f4246e3a6e56e9388e652cea0390305954e698262f5d"
+    },
+    {
+      "condition": "informed",
+      "trial": 1,
+      "execution_order": 5,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/05-informed-trial-01.json",
+      "valid": true,
+      "latency_seconds": 76.70732089993544,
+      "input_tokens": 2288,
+      "output_tokens": 2723,
+      "total_tokens": 5011,
+      "cached_input_tokens": 2285,
+      "reasoning_tokens": 1408,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 7191,
+      "output_utf8_bytes": 7239,
+      "output_text_sha256": "81c086558a534a793916862388772cbe782580e993060f83490c381a377258f3",
+      "raw_file_sha256": "25f68991c658b3c7108b180a7f4da3887b23f04ff7cd996ed81856382ab97e74"
+    },
+    {
+      "condition": "blind",
+      "trial": 4,
+      "execution_order": 6,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/06-blind-trial-04.json",
+      "valid": true,
+      "latency_seconds": 21.250192899955437,
+      "input_tokens": 1425,
+      "output_tokens": 1603,
+      "total_tokens": 3028,
+      "cached_input_tokens": 1422,
+      "reasoning_tokens": 516,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 6014,
+      "output_utf8_bytes": 6054,
+      "output_text_sha256": "c2bd2551cd0c8c4d0f27e22c292b4fb49d453a26089491f6985370a5fbd9524f",
+      "raw_file_sha256": "5ca15ba3da6856964e7af9d2a81211c9c0a758997f15e6740b7518fbb393513c"
+    },
+    {
+      "condition": "blind",
+      "trial": 2,
+      "execution_order": 7,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/07-blind-trial-02.json",
+      "valid": true,
+      "latency_seconds": 16.13977269991301,
+      "input_tokens": 1425,
+      "output_tokens": 1314,
+      "total_tokens": 2739,
+      "cached_input_tokens": 1422,
+      "reasoning_tokens": 353,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 5164,
+      "output_utf8_bytes": 5200,
+      "output_text_sha256": "28007edfbfb62cdf21424b78c4cdb17293cbab17ab3235f9d682a834770f9989",
+      "raw_file_sha256": "e62e2518a283ad330a3d1c7e421d74b8807a1f250526e863611c9e042ee4a246"
+    },
+    {
+      "condition": "informed",
+      "trial": 5,
+      "execution_order": 8,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/08-informed-trial-05.json",
+      "valid": true,
+      "latency_seconds": 23.142334799980745,
+      "input_tokens": 2288,
+      "output_tokens": 1759,
+      "total_tokens": 4047,
+      "cached_input_tokens": 2285,
+      "reasoning_tokens": 514,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 6991,
+      "output_utf8_bytes": 7059,
+      "output_text_sha256": "d52932d5fca992c3ca6b1afe982794f78227706f05da5ce920197343110359d6",
+      "raw_file_sha256": "9d9a1443df3ae7aff51930e94116221d2f51ee00ceabbebeb5df8f19b9a2d8c6"
+    },
+    {
+      "condition": "blind",
+      "trial": 3,
+      "execution_order": 9,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/09-blind-trial-03.json",
+      "valid": true,
+      "latency_seconds": 18.428538999985904,
+      "input_tokens": 1425,
+      "output_tokens": 1360,
+      "total_tokens": 2785,
+      "cached_input_tokens": 1422,
+      "reasoning_tokens": 298,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 5846,
+      "output_utf8_bytes": 5894,
+      "output_text_sha256": "19927693cfa4dd7c02f636902819a7c5f37c0a2c21f0698074827a8a2b6ad874",
+      "raw_file_sha256": "569fa07c0f613d6c9b8af7e89375e65e24d8c2e1750057b219409405c133c196"
+    },
+    {
+      "condition": "informed",
+      "trial": 4,
+      "execution_order": 10,
+      "source_file": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/10-informed-trial-04.json",
+      "valid": true,
+      "latency_seconds": 27.529754400020465,
+      "input_tokens": 2288,
+      "output_tokens": 2261,
+      "total_tokens": 4549,
+      "cached_input_tokens": 2285,
+      "reasoning_tokens": 1020,
+      "cache_write_tokens": 0,
+      "model_returned": "gpt-5.6-sol",
+      "output_characters": 6991,
+      "output_utf8_bytes": 7045,
+      "output_text_sha256": "e750280528bd272ef2ba6bb6ab01d36a405867247984af3f0cbc0a71a5d6f680",
+      "raw_file_sha256": "d4664d6047969a879001cb4c68240798b8bd976e31521bcc17d9b3dfe64c0979"
+    }
+  ],
+  "raw_artifact_hashes": [
+    {
+      "sha256": "d5fe49009cef46f90d24f71b32a97decc48c8621d4e615a05d2e4c573ee8afb6",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/01-blind-trial-01.json"
+    },
+    {
+      "sha256": "15007d06dfaf0789b69d18f3c30b05dbf9fab888fc9dbb8e4ea2a22a9eeda533",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/02-blind-trial-05.json"
+    },
+    {
+      "sha256": "e79902ad07de2980248aff5d8961004c536361911006544e753e17f094774b4a",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/03-informed-trial-02.json"
+    },
+    {
+      "sha256": "0bd7f59b6a1575f1b9a1f4246e3a6e56e9388e652cea0390305954e698262f5d",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/04-informed-trial-03.json"
+    },
+    {
+      "sha256": "25f68991c658b3c7108b180a7f4da3887b23f04ff7cd996ed81856382ab97e74",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/05-informed-trial-01.json"
+    },
+    {
+      "sha256": "5ca15ba3da6856964e7af9d2a81211c9c0a758997f15e6740b7518fbb393513c",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/06-blind-trial-04.json"
+    },
+    {
+      "sha256": "e62e2518a283ad330a3d1c7e421d74b8807a1f250526e863611c9e042ee4a246",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/07-blind-trial-02.json"
+    },
+    {
+      "sha256": "9d9a1443df3ae7aff51930e94116221d2f51ee00ceabbebeb5df8f19b9a2d8c6",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/08-informed-trial-05.json"
+    },
+    {
+      "sha256": "569fa07c0f613d6c9b8af7e89375e65e24d8c2e1750057b219409405c133c196",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/09-blind-trial-03.json"
+    },
+    {
+      "sha256": "d4664d6047969a879001cb4c68240798b8bd976e31521bcc17d9b3dfe64c0979",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/10-informed-trial-04.json"
+    },
+    {
+      "sha256": "b06018085c70aee79e5796e040badc2fa131607123eb95713c06880fe726c7c6",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/manifest.json"
+    },
+    {
+      "sha256": "b93406a60c944758f8c2e59e498c572195e95f1450176fe9933e5143bb80c219",
+      "path": "experiments/EXP-0008/preflight/20260905T233725Z-63c9e1fa/preflight.json"
+    },
+    {
+      "sha256": "f85e296aabf7c498f5d447ebc35f79515943321b658eaf551427e1150a0d514b",
+      "path": "experiments/EXP-0008/preflight/20260905T235649Z-418b002a/preflight.json"
+    },
+    {
+      "sha256": "7859de4a869bb9a98b0521c149114c9c3052de2f98013f61e65e53ff891400b7",
+      "path": "experiments/EXP-0008/preflight/20260906T003452Z-dbe3a1cb/preflight.json"
+    },
+    {
+      "sha256": "89d6e48d9a695e73d4a9d9644a035add404231b9ee495c57205abb29ac3498ea",
+      "path": "experiments/EXP-0008/preflight/20260906T010247Z-db7b167d/preflight.json"
+    },
+    {
+      "sha256": "6dcd2393ec560150bce9851139993516302a08bd96f01ebe2288910b2c944507",
+      "path": "experiments/EXP-0008/preflight/20260906T015129Z-6276c981/preflight.json"
+    }
+  ],
+  "historical_ui_outputs_included": 4,
+  "coding_responses": 14
+}

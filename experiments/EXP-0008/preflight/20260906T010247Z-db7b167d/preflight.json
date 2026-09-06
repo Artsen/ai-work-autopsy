@@ -1,0 +1,65 @@
+{
+  "run_kind": "api_compatibility_preflight",
+  "related_experiment": "EXP-0008",
+  "counts_as_experiment_trial": false,
+  "application_state": "stateless",
+  "conversation_object_used": false,
+  "previous_response_id_used": false,
+  "tools_enabled": false,
+  "store": false,
+  "model_requested": "gpt-5.6-sol",
+  "reasoning_effort_requested": "high",
+  "service_tier": "default",
+  "max_output_tokens": 2048,
+  "max_retries": 0,
+  "timeout_seconds": 600.0,
+  "client_lifetime": "one_request",
+  "validity_rule": "response-envelope-v1",
+  "harness_git_sha": "da50faff23a9b116a1caafb992db1ac69380ca84",
+  "config_sha256": "ef2dc7d2764db4095fe8bafc8b0ee08a02584e4de0ec1702390983ffca39e4be",
+  "developer_sha256": "17606375c523c41bf6aba9d91bf6ed77d6183429daec204c5b7e15550e47d243",
+  "user_text_sha256": "3876f5a3c931aca7d1dd365aef82ec374d3ce4cabba0d7f48b517ad2c3c60afc",
+  "source_inputs": {
+    "developer": "experiments/EXP-0008/stimuli/developer-v1.md",
+    "preflight": "experiments/EXP-0008/stimuli/preflight-v1.txt"
+  },
+  "request_payload": {
+    "model": "gpt-5.6-sol",
+    "reasoning": {
+      "effort": "high"
+    },
+    "service_tier": "default",
+    "input": [
+      {
+        "role": "developer",
+        "content": "You are acting as a bounded evidence critic in a controlled experiment.\n\nFollow the user's requested audit format and constraints exactly. Use only the material supplied in the user message. Do not use or request external sources, tools, web access, repository access, or additional context. If the supplied material is insufficient, identify the insufficiency rather than filling it from memory.\n\nDo not assume that a separate model call, a different model configuration, or this developer message makes your review independent or correct."
+      },
+      {
+        "role": "user",
+        "content": "This is an API compatibility check, not a research review or experimental trial.\nReturn exactly API_PREFLIGHT_OK as plain text, with no explanation or additional content.\n"
+      }
+    ],
+    "tools": [],
+    "store": false,
+    "truncation": "disabled",
+    "max_output_tokens": 2048
+  },
+  "results_root": "experiments/EXP-0008/preflight",
+  "expected_output": "API_PREFLIGHT_OK",
+  "sdk_version": "3.8.0",
+  "run_id": "20260906T010247Z-db7b167d",
+  "client_request_id": "a432b06c-3bed-474b-9515-874016f47549",
+  "request_started_at": "2026-09-06T01:02:47.970438+00:00",
+  "status": "error",
+  "valid": false,
+  "failure_class": "request_or_processing_error",
+  "error_type": "BadRequestError",
+  "http_status": 400,
+  "server_request_id": null,
+  "api_error_code": null,
+  "api_error_param": null,
+  "api_error_type": null,
+  "error_detail": "Request failed; raw exception omitted to protect credentials. Remote completion may be unknown.",
+  "completed_at": "2026-09-06T01:02:50.860491+00:00",
+  "wall_clock_seconds": 2.88939299993217
+}

@@ -1,0 +1,70 @@
+{
+  "hash_algorithm": "SHA-256",
+  "scope": "Original raw file bytes, captured before post-run normalization; no reserialization.",
+  "artifacts": [
+    {
+      "sha256": "d5fe49009cef46f90d24f71b32a97decc48c8621d4e615a05d2e4c573ee8afb6",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/01-blind-trial-01.json"
+    },
+    {
+      "sha256": "15007d06dfaf0789b69d18f3c30b05dbf9fab888fc9dbb8e4ea2a22a9eeda533",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/02-blind-trial-05.json"
+    },
+    {
+      "sha256": "e79902ad07de2980248aff5d8961004c536361911006544e753e17f094774b4a",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/03-informed-trial-02.json"
+    },
+    {
+      "sha256": "0bd7f59b6a1575f1b9a1f4246e3a6e56e9388e652cea0390305954e698262f5d",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/04-informed-trial-03.json"
+    },
+    {
+      "sha256": "25f68991c658b3c7108b180a7f4da3887b23f04ff7cd996ed81856382ab97e74",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/05-informed-trial-01.json"
+    },
+    {
+      "sha256": "5ca15ba3da6856964e7af9d2a81211c9c0a758997f15e6740b7518fbb393513c",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/06-blind-trial-04.json"
+    },
+    {
+      "sha256": "e62e2518a283ad330a3d1c7e421d74b8807a1f250526e863611c9e042ee4a246",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/07-blind-trial-02.json"
+    },
+    {
+      "sha256": "9d9a1443df3ae7aff51930e94116221d2f51ee00ceabbebeb5df8f19b9a2d8c6",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/08-informed-trial-05.json"
+    },
+    {
+      "sha256": "569fa07c0f613d6c9b8af7e89375e65e24d8c2e1750057b219409405c133c196",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/09-blind-trial-03.json"
+    },
+    {
+      "sha256": "d4664d6047969a879001cb4c68240798b8bd976e31521bcc17d9b3dfe64c0979",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/10-informed-trial-04.json"
+    },
+    {
+      "sha256": "b06018085c70aee79e5796e040badc2fa131607123eb95713c06880fe726c7c6",
+      "path": "experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/manifest.json"
+    },
+    {
+      "sha256": "b93406a60c944758f8c2e59e498c572195e95f1450176fe9933e5143bb80c219",
+      "path": "experiments/EXP-0008/preflight/20260905T233725Z-63c9e1fa/preflight.json"
+    },
+    {
+      "sha256": "f85e296aabf7c498f5d447ebc35f79515943321b658eaf551427e1150a0d514b",
+      "path": "experiments/EXP-0008/preflight/20260905T235649Z-418b002a/preflight.json"
+    },
+    {
+      "sha256": "7859de4a869bb9a98b0521c149114c9c3052de2f98013f61e65e53ff891400b7",
+      "path": "experiments/EXP-0008/preflight/20260906T003452Z-dbe3a1cb/preflight.json"
+    },
+    {
+      "sha256": "89d6e48d9a695e73d4a9d9644a035add404231b9ee495c57205abb29ac3498ea",
+      "path": "experiments/EXP-0008/preflight/20260906T010247Z-db7b167d/preflight.json"
+    },
+    {
+      "sha256": "6dcd2393ec560150bce9851139993516302a08bd96f01ebe2288910b2c944507",
+      "path": "experiments/EXP-0008/preflight/20260906T015129Z-6276c981/preflight.json"
+    }
+  ]
+}

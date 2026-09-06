@@ -211,3 +211,102 @@ No additional live API call was made, live preflight #3 was not run, and no
 EXP-0008 experiment trials were executed. Existing local live artifacts remain
 untouched and are not included in this implementation commit. DEC-0010 and
 EXP-0008 remain `proposed`; PR #16 remains draft.
+
+## 2026-09-06 UTC - Completed live execution, preservation and preparation
+
+This entry supersedes earlier prospective execution gates without rewriting their
+historical statements. Canonical run:
+`experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7`.
+Its manifest and every trial record harness commit
+`da50faff23a9b116a1caafb992db1ac69380ca84`. The immediately preceding full
+preflight, `20260906T015129Z-6276c981`, passed on that same harness SHA.
+These are preserved observations of operator-authorized execution, not new API
+calls made during this post-run preparation cycle.
+
+### Failed-preflight history and causal attribution
+
+| Preflight | Run ID | Recorded harness SHA | Recorded result |
+|---|---|---|---|
+| 1 | 20260905T233725Z-63c9e1fa | c6f6bf7d8d7a2bb5c55fe81f95ea74acf94bd411 | HTTP 400 BadRequestError |
+| 2 | 20260905T235649Z-418b002a | fffa59b0d33b882883ff3845e201142aaf5719af | HTTP 400 BadRequestError |
+| 3 | 20260906T003452Z-dbe3a1cb | da50faff23a9b116a1caafb992db1ac69380ca84 | HTTP 400 BadRequestError |
+| 4 | 20260906T010247Z-db7b167d | da50faff23a9b116a1caafb992db1ac69380ca84 | HTTP 400 BadRequestError |
+| 5 | 20260906T015129Z-6276c981 | da50faff23a9b116a1caafb992db1ac69380ca84 | Valid; completed sentinel response |
+
+Preflights 1-4 returned bare HTTP 400 failures with no server request ID. The
+initial serializer did not record parsed code/param/type; later records contain
+null values. They preserve no raw HTTP error body. These artifacts do not encode
+"paste error" as the cause, nor independently identify which layer returned 400.
+
+According to the operator's diagnostic report, successive investigations tested
+SDK error parsing, explicit service tier, environment contamination, minimal
+Responses, Chat Completions, raw HTTPS, model visibility, Luna, Sol, Astra, and
+network behavior. Initial diagnostics failed across these routes. The operator
+subsequently identified malformed API credential entry caused by an incorrect
+paste operation. With correctly entered credential material, the differential
+diagnostic rerun succeeded across model lookup, exact Sol Responses, alias
+Responses, Luna Responses, Sol Chat Completions, high reasoning, Astra, and raw
+HTTPS model lookup. The next full harness preflight passed, then the ten-trial
+run completed 10/10 valid.
+
+The causal attribution to credential entry comes from that operator discovery
+plus the differential successful rerun with corrected credential material. It is
+not a diagnosis recoverable from the failed preflight JSON alone, nor proof from
+HTTP status alone. Private diagnostic files are not committed or treated as
+experiment trials. No credential content is reproduced or inferred here.
+
+`service_tier: default` was **not the fix** for these HTTP 400s: preflights 3 and 4
+still failed with it configured. It remains a legitimate experimental-control
+improvement because it removes implicit Project-configured serving behavior.
+No raw failed preflight was deleted, edited, or rewritten as a success.
+
+### Mechanical observations and preparation boundary
+
+The manifest schedule maps one-to-one to ten trial files: five blind and five
+informed, all attempted and valid, with no automatic retry or replacement.
+Execution order is blind-1, blind-5, informed-2, informed-3, informed-1, blind-4,
+blind-2, informed-5, blind-3, informed-4. Each trial's recorded validity checks,
+experiment/run/harness identities, requested/returned model, reasoning, service
+tier, usage, timestamp ordering, and client/response/server identifiers were
+verified mechanically. All ten returned `gpt-5.6-sol`.
+
+Manifest interval: `2026-09-06T01:54:21.097411+00:00` through
+`2026-09-06T02:00:47.415420+00:00`, **386.318009 seconds**. Summed recorded
+trial latency is **386.207101 seconds**; mean **38.620710**, median **36.276033**,
+range **16.139773-76.707321 seconds**.
+
+Trial usage totals: **18,565 input** (including **14,828 cached input**),
+**17,758 output** (including **6,111 reasoning**), **36,323 total tokens**.
+Additional reported cache-write tokens total 3,707; no billing treatment is
+inferred. Visible output totals 64,574 Unicode code points / 65,062 UTF-8 bytes.
+Preflight/diagnostic usage is excluded from these trial totals. Dollar cost is
+pending: no adequate pinned exact-model/date price table exists in the repository.
+
+The [analysis area](analysis/README.md) contains a detailed mechanical JSON
+summary, SHA-256 fingerprints of all **11 raw run artifacts and five raw
+preflights**, and a reproducible packet builder. Raw file bytes were fingerprinted
+before normalization; Git attributes prevent newline conversion during staging.
+The [coding packet](analysis/coding-packet-v1/) contains only visible response
+documents plus a blank coding CSV: ten API outputs and all four historical
+EXP-0002 UI outputs, shuffled together under neutral IDs A01-A14. The seed and
+[reveal map](analysis/reveal-map.json) are outside the adjudication packet.
+Only archive wrappers are removed; reviewer-authored prose is not paraphrased or
+semantically classified. Text/style may still suggest context exposure, so this
+is metadata blinding, not a guarantee that condition cannot be guessed.
+
+Windows validation: **48/48 tests passed**, including eight new preservation,
+extraction, shuffle, blank-template, envelope, usage and secret-scan tests. Research
+Integrity: **0 errors, 23 warnings, 67 informational findings**. Claim index:
+**synchronized, five claims**. Source/derived scans passed. A broader pre-staging
+scan covered 214 nonignored files with no findings after explicitly excluding
+one reviewed, exact pre-existing test placeholder (not an entire file or rule).
+The subsequent staged scan covered 42 files with zero findings, and all 16 raw
+hashes matched both worktree files and staged Git blobs. Original CRLF bytes and
+reviewer trailing blank lines are preserved rather than cosmetically cleaned.
+CI status is reported separately for the pushed post-run commit.
+
+No semantic adjudication has occurred. DEC-0010 and EXP-0008 remain `proposed`;
+10/10 envelope-valid execution does not establish calibration/scientific success.
+PR #16 remains draft. Its stale pre-execution body is to be updated only after
+this tracked post-run commit exists. No additional live API call is authorized
+or performed by this preservation cycle.

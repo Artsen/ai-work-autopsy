@@ -132,8 +132,14 @@ CI result, and correction of a Windows test path-comparison defect. These offlin
 checks do not establish live model/API compatibility or experiment success.
 
 A separate [one-call preflight](EXP-0008/preflight/README.md) is implemented using a
-trivial committed stimulus. It has not been executed live and never counts as an
-EXP-0008 trial. DEC-0010 and this experiment remain proposed.
+trivial committed stimulus and never counts as an EXP-0008 trial. Four failed
+preflights and a subsequent passing preflight are preserved. Canonical live run
+`20260906T015421Z-6e37faa7` completed ten attempted/valid reviewer trials using
+recorded harness commit `da50faff23a9b116a1caafb992db1ac69380ca84`.
+The [post-run analysis area](EXP-0008/analysis/README.md) preserves mechanical
+usage/timing summaries and prepares a metadata-blinded coding packet. No semantic
+adjudication or calibration-success conclusion has been made. DEC-0010 and this
+experiment remain proposed; PR #16 remains draft.
 
 The [prospective trial-validity protocol](EXP-0008/trial-validity.md) defines shared
 client settings, explicit zero retries, response validity, credential-safe records,

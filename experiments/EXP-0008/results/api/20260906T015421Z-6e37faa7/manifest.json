@@ -1,0 +1,84 @@
+{
+  "experiment": "EXP-0008",
+  "harness_version": "v0.1",
+  "model_requested": "gpt-5.6-sol",
+  "reasoning_effort": "high",
+  "service_tier": "default",
+  "application_state": "stateless",
+  "store": false,
+  "max_retries": 0,
+  "timeout_seconds": 600.0,
+  "client_lifetime": "one_request",
+  "validity_rule": "response-envelope-v1",
+  "developer_sha256": "17606375c523c41bf6aba9d91bf6ed77d6183429daec204c5b7e15550e47d243",
+  "blind_sha256": "06e4062fcbbb6d895b8f457c56dffce4740ef88128fbb63295958eae45d33149",
+  "informed_appendix_sha256": "9f6f559cf98252e0ba9655ac2abae83b7b47d0c51354e02e62e9759156cd4f1a",
+  "schedule": [
+    {
+      "condition": "blind",
+      "trial": 1,
+      "execution_order": 1
+    },
+    {
+      "condition": "blind",
+      "trial": 5,
+      "execution_order": 2
+    },
+    {
+      "condition": "informed",
+      "trial": 2,
+      "execution_order": 3
+    },
+    {
+      "condition": "informed",
+      "trial": 3,
+      "execution_order": 4
+    },
+    {
+      "condition": "informed",
+      "trial": 1,
+      "execution_order": 5
+    },
+    {
+      "condition": "blind",
+      "trial": 4,
+      "execution_order": 6
+    },
+    {
+      "condition": "blind",
+      "trial": 2,
+      "execution_order": 7
+    },
+    {
+      "condition": "informed",
+      "trial": 5,
+      "execution_order": 8
+    },
+    {
+      "condition": "blind",
+      "trial": 3,
+      "execution_order": 9
+    },
+    {
+      "condition": "informed",
+      "trial": 4,
+      "execution_order": 10
+    }
+  ],
+  "run_id": "20260906T015421Z-6e37faa7",
+  "started_at": "2026-09-06T01:54:21.097411+00:00",
+  "sdk_version": "3.8.0",
+  "harness_git_sha": "da50faff23a9b116a1caafb992db1ac69380ca84",
+  "config_path": "experiments\\EXP-0008\\config.yaml",
+  "config_sha256": "ef2dc7d2764db4095fe8bafc8b0ee08a02584e4de0ec1702390983ffca39e4be",
+  "status": "completed",
+  "scheduled_trials": 10,
+  "attempted_trials": 10,
+  "valid_trials": 10,
+  "failure_policy": "stop_on_first_invalid_or_error; no automatic retry or replacement",
+  "security": {
+    "api_key_serialized": false,
+    "api_key_source": "OPENAI_API_KEY environment variable"
+  },
+  "completed_at": "2026-09-06T02:00:47.415420+00:00"
+}

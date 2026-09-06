@@ -57,3 +57,12 @@ Those are not currently deterministic invariants. Turning them into red/green CI
 - `INFO` — useful debt/health signal, not a failure.
 
 The goal is not to make the repository green by weakening checks. The goal is to make every red check mean something precise enough that we trust the checker when it complains.
+
+## EXP-0008 offline post-run preservation
+
+`python tools/prepare_exp0008_analysis.py` verifies the canonical completed run's
+raw byte hashes, schedule/envelopes, mechanical summary and blinded packet without
+an API client or credential access. `--staged` also checks staged raw byte hashes
+and scans staged additions/modifications for credential/path patterns. See the
+[post-run documentation](../experiments/EXP-0008/analysis/README.md) for scope,
+limitations, reproducibility and the adjudicator/reveal-map handoff boundary.

@@ -1,7 +1,9 @@
 # API compatibility preflight (not experimental trials)
 
-This directory holds separately identified live compatibility checks. No preflight
-has been executed as of the 2026-09-05 local implementation review.
+This directory holds separately identified live compatibility checks. Five raw
+preflights are preserved: four HTTP 400 failures followed by passing preflight
+`20260906T015129Z-6276c981`. See the [chronological run log](../run-log.md) for the
+operator-attributed credential-entry postmortem and subsequent ten-trial run.
 
 Offline preview, without reading a key or contacting the API:
 
@@ -9,7 +11,7 @@ Offline preview, without reading a key or contacting the API:
 py -B tools/run_api_review.py --preflight --dry-run
 ```
 
-Proposed live command, **not yet executed or authorized for execution**:
+Live command reference, **not authorization for another execution**:
 
 ```powershell
 py -B tools/run_api_review.py --preflight
@@ -60,4 +62,5 @@ hidden context, or future model availability. EXP-0008 and DEC-0010 remain propo
 
 Implementation references: [Responses API request fields](https://developers.openai.com/api/reference/python/resources/responses/methods/create)
 and [configured GPT-5.6 Sol model](https://developers.openai.com/api/docs/models/gpt-5.6-sol),
-consulted 2026-09-05. Live account access remains untested.
+consulted 2026-09-05. The preserved passing preflight demonstrates compatibility
+of its small request at that time only; no additional live request is authorized here.
