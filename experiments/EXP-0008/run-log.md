@@ -171,3 +171,43 @@ this implementation; zero EXP-0008 experiment trials occurred. The existing loca
 live artifact is preserved and is not added to this implementation commit.
 DEC-0010 and EXP-0008 remain `proposed`; PR #16 remains draft. Another live
 preflight requires explicit authorization and was not run by this revision.
+
+## 2026-09-05 - Live preflight 02 report and isolated service-tier control
+
+The operator reported live preflight #2, run ID
+`20260905T235649Z-418b002a`, using harness commit
+`fffa59b0d33b882883ff3845e201142aaf5719af`. It returned HTTP 400
+`BadRequestError`; `api_error_code`, `api_error_param`, and `api_error_type`
+were all `null`. The cause of the failure remains unresolved.
+
+The operator's environment-contamination check was clean: `OPENAI_BASE_URL`,
+`OPENAI_ORG_ID`, `OPENAI_PROJECT_ID`, and `OPENAI_CUSTOM_HEADERS` were unset;
+the SDK reported `base_url=https://api.openai.com/v1/`, `organization=None`,
+and `project=None`. These are reported diagnostic observations, not a new live
+check performed during this implementation.
+
+This isolated revision adds `service_tier: default` to the committed config.
+Both preflight and experiment requests explicitly pass that configured value;
+both dry-run previews, the experiment manifest, every trial record (including
+failures), and preflight records retain it as `service_tier`. This field records
+the requested tier, not a claim about a provider-returned tier.
+
+The [Responses API specification](https://developers.openai.com/api/reference/python/resources/responses/methods/create)
+states that an omitted service tier behaves as `auto`, which uses Project
+configuration. Making it explicit removes an uncontrolled request variable;
+it is an experimental control, **not evidence that service tier caused the
+HTTP 400 or that this revision fixes it**.
+
+No changes were made to the model, reasoning effort, tools, store, truncation,
+prompts/stimuli, retries, timeout, trial schedule, or validity rules.
+Offline Windows validation passed: 40 tests; Research Integrity with 0 errors,
+23 warnings, and 67 informational notices; synchronized claim index (5 claims);
+and both `--dry-run` and `--preflight --dry-run`. Tests cover configured-value
+propagation through both request paths, previews, manifests, and saved records.
+GitHub CI must also pass on this pushed revision before any separately
+authorized live request.
+
+No additional live API call was made, live preflight #3 was not run, and no
+EXP-0008 experiment trials were executed. Existing local live artifacts remain
+untouched and are not included in this implementation commit. DEC-0010 and
+EXP-0008 remain `proposed`; PR #16 remains draft.

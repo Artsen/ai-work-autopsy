@@ -139,7 +139,10 @@ class PreflightTests(HarnessFixture):
         self.assertEqual(1, len(paths))
         text = paths[0].read_text(encoding="utf-8")
         self.assertNotIn(self.secret, text)
-        return json.loads(text)
+        record = json.loads(text)
+        self.assertEqual(self.config["service_tier"], record["service_tier"])
+        self.assertEqual(record["service_tier"], record["request_payload"]["service_tier"])
+        return record
 
     def test_preflight_preview_needs_neither_key_sdk_nor_experiment_stimuli(self):
         self.assertEqual(0, self.execute(dry_run=True, key_present=False))
@@ -148,6 +151,8 @@ class PreflightTests(HarnessFixture):
         preview = json.loads(self.console.getvalue())
         self.assertFalse(preview["counts_as_experiment_trial"])
         self.assertNotIn("schedule", preview)
+        self.assertEqual("default", preview["service_tier"])
+        self.assertEqual("default", preview["request_payload"]["service_tier"])
 
     def test_missing_key_refuses_request(self):
         self.assertEqual(2, self.execute(key_present=False))
@@ -162,6 +167,7 @@ class PreflightTests(HarnessFixture):
         request = self.client.responses.create.call_args.kwargs
         self.assertEqual(self.config["model"], request["model"])
         self.assertEqual({"effort": "high"}, request["reasoning"])
+        self.assertEqual("default", request["service_tier"])
         self.assertEqual([], request["tools"])
         self.assertIs(False, request["store"])
         self.assertEqual("disabled", request["truncation"])
@@ -184,6 +190,18 @@ class PreflightTests(HarnessFixture):
         self.assertEqual(4, self.execute())
         self.assertEqual("failed", self.result()["status"])
         self.client.responses.create.assert_called_once()
+
+    def test_service_tier_is_read_from_config_for_preflight(self):
+        # An alternate value only in the offline fixture detects hardcoded defaults.
+        self.config["service_tier"] = "flex"
+        self.config_path.write_text(yaml.safe_dump(self.config), encoding="utf-8")
+        self.assertEqual(0, self.execute(dry_run=True, key_present=False))
+        preview = json.loads(self.console.getvalue())
+        self.assertEqual("flex", preview["service_tier"])
+        self.assertEqual("flex", preview["request_payload"]["service_tier"])
+        self.assertEqual(0, self.execute())
+        self.assertEqual("flex", self.client.responses.create.call_args.kwargs["service_tier"])
+        self.assertEqual("flex", self.result()["service_tier"])
 
     def test_missing_or_wrong_text_is_not_success(self):
         for output in ("", "wrong", None):
@@ -297,6 +315,10 @@ class ExperimentTests(HarnessFixture):
         manifest = json.loads((self.run_dir / "manifest.json").read_text(encoding="utf-8"))
         trials = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.run_dir.glob("*.json"))
                   if p.name != "manifest.json"]
+        self.assertEqual(self.config["service_tier"], manifest["service_tier"])
+        for record in trials:
+            self.assertEqual(manifest["service_tier"], record["service_tier"])
+            self.assertEqual(record["service_tier"], record["request_payload"]["service_tier"])
         return manifest, trials
 
     def test_ten_trials_use_shared_client_policy_and_only_scheduled_requests(self):
@@ -330,6 +352,7 @@ class ExperimentTests(HarnessFixture):
             request = call.kwargs
             self.assertEqual(self.config["model"], request["model"])
             self.assertEqual({"effort": "high"}, request["reasoning"])
+            self.assertEqual("default", request["service_tier"])
             self.assertEqual(12000, request["max_output_tokens"])
             self.assertEqual([], request["tools"])
             self.assertIs(False, request["store"])
@@ -383,6 +406,19 @@ class ExperimentTests(HarnessFixture):
         self.assertEqual(0, manifest["valid_trials"])
         self.assertNotIn("completed_at", manifest)
         self.assertNotIn("Authorization", json.dumps(trials))
+
+    def test_service_tier_is_read_from_config_for_experiment(self):
+        # Only the temporary test config changes; no real SDK or network is used.
+        self.config["service_tier"] = "flex"
+        self.config_path.write_text(yaml.safe_dump(self.config), encoding="utf-8")
+        self.assertEqual(0, self.execute(dry_run=True, key_present=False))
+        self.assertEqual("flex", json.loads(self.console.getvalue())["service_tier"])
+        self.assertEqual(0, self.execute())
+        for call in self.client.responses.create.call_args_list:
+            self.assertEqual("flex", call.kwargs["service_tier"])
+        manifest, trials = self.records()
+        self.assertEqual("flex", manifest["service_tier"])
+        self.assertEqual(10, len(trials))
 
     def test_budget_exhaustion_after_valid_trial_stops_without_replacement(self):
         incomplete = SimpleNamespace(**vars(self.response))
@@ -448,6 +484,7 @@ class ExperimentTests(HarnessFixture):
         plan = json.loads(self.console.getvalue())
         self.assertEqual(0, plan["max_retries"])
         self.assertEqual(600.0, plan["timeout_seconds"])
+        self.assertEqual("default", plan["service_tier"])
 
     def test_missing_key_refuses_all_trial_requests(self):
         self.assertEqual(2, self.execute(key_present=False))

@@ -2,6 +2,7 @@ experiment: EXP-0008
 harness_version: v0.1
 model: gpt-5.6-sol
 reasoning_effort: high
+service_tier: default
 max_output_tokens: 12000
 store: false
 truncation: disabled
