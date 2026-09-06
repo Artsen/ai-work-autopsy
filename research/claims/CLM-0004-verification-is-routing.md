@@ -15,7 +15,6 @@ scope: >
   represented by EVD-0019 and EVD-0030 through EVD-0033. The claim rejects assuming context-independent authority from
   verifier category; it does not establish that every fixed hierarchy is inferior, that one routing architecture is universally
   optimal, or that the same verifier mix applies across code, factual research, preference evaluation, and professional tasks.
-confidence: medium
 
 supporting_evidence:
   - EVD-0019
