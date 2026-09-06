@@ -24,7 +24,7 @@ options_considered:
       - compact records
     problems:
       - machine validation and filtering remain ambiguous
-      - `canonical` and `reviewed` continue to invite unsupported trust/version/rights implications
+      - "`canonical` and `reviewed` continue to invite unsupported trust/version/rights implications"
       - observed source records already require supplemental provenance to avoid those implications
 
   - option: "Replace status with five mandatory flat source-level enums"
