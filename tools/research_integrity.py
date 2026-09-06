@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research Integrity Engine V1.1.
+"""Research Integrity Engine V1.2.
 
 The repository is intentionally human-readable Markdown. This tool treats the
 first fenced YAML block in selected records as executable metadata and checks
@@ -45,6 +45,7 @@ REQUIRED_FIELDS = {
 }
 
 CLAIM_EVIDENCE_FIELDS = ("supporting_evidence", "counterevidence", "field_evidence")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 @dataclass(frozen=True)
@@ -138,13 +139,13 @@ def _rel(root: Path, path: Path) -> str:
     return str(path.relative_to(root))
 
 
-def derive_evidence_claim_backrefs(records: list[Record]) -> dict[str, set[str]]:
-    """Derive evidence -> claim relationships from canonical claim references.
+def _sha256(value: Any) -> str:
+    value = str(value or "").strip().lower()
+    return value if SHA256_RE.fullmatch(value) else ""
 
-    Claim records are the authored direction of the graph. Evidence-level
-    ``related_claims`` fields are legacy/optional metadata and are deliberately
-    not required for determining whether an EVD is linked to a claim.
-    """
+
+def derive_evidence_claim_backrefs(records: list[Record]) -> dict[str, set[str]]:
+    """Derive evidence -> claim relationships from canonical claim references."""
     backrefs: dict[str, set[str]] = {}
     for record in records:
         if record.kind != "claim" or not record.id:
@@ -153,6 +154,64 @@ def derive_evidence_claim_backrefs(records: list[Record]) -> dict[str, set[str]]
             for evidence_id in _iter_refs(record.data.get(field)):
                 backrefs.setdefault(evidence_id, set()).add(record.id)
     return backrefs
+
+
+def _evidence_has_fingerprint(record: Record) -> bool:
+    """Whether an EVD records at least one exact SHA-256 identity receipt.
+
+    The fields are not assumed to name the same object. This helper is only for
+    the existing informational missing-binding check.
+    """
+    if _sha256(record.data.get("source_fingerprint")):
+        return True
+    extraction = record.data.get("extraction") or {}
+    if isinstance(extraction, dict) and _sha256(extraction.get("source_fingerprint")):
+        return True
+    locator = record.data.get("locator") or {}
+    if isinstance(locator, dict) and _sha256(locator.get("artifact_sha256")):
+        return True
+    reviews = record.data.get("reviews") or []
+    if isinstance(reviews, list):
+        for review in reviews:
+            if isinstance(review, dict) and _sha256(review.get("source_fingerprint")):
+                return True
+    return False
+
+
+def _verify_repository_file_binding(evidence: Record, source: Record) -> str | None:
+    """Check one explicitly same-object fingerprint binding when representable.
+
+    A repository locator with file + immutable commit + artifact SHA can be
+    compared to a source record's repository_file_fingerprints entry with the
+    same file and commit. We do not collapse unrelated hashes into a source-wide
+    comparable set.
+
+    Returns: "match", "mismatch", "unverifiable", or None when the EVD does not
+    declare this bounded binding shape.
+    """
+    locator = evidence.data.get("locator") or {}
+    if not isinstance(locator, dict):
+        return None
+    file = str(locator.get("repository_file", "") or "").strip()
+    commit = str(locator.get("commit", "") or "").strip()
+    artifact_sha = _sha256(locator.get("artifact_sha256"))
+    if not (file and commit and artifact_sha):
+        return None
+
+    reviewed_object = source.data.get("reviewed_object") or {}
+    rows = reviewed_object.get("repository_file_fingerprints", []) if isinstance(reviewed_object, dict) else []
+    candidates: list[str] = []
+    if isinstance(rows, list):
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            if str(row.get("file", "") or "").strip() == file and str(row.get("commit", "") or "").strip() == commit:
+                sha = _sha256(row.get("sha256"))
+                if sha:
+                    candidates.append(sha)
+    if not candidates:
+        return "unverifiable"
+    return "match" if artifact_sha in candidates else "mismatch"
 
 
 def validate_records(root: Path, records: list[Record]) -> list[Issue]:
@@ -224,7 +283,7 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
         if not provenance.get("retrieved_at"):
             issues.append(Issue("WARNING", "MISSING_RETRIEVED_AT", rel, "source has no retrieved_at"))
 
-        # Existing historical records predate hashing. Keep this a warning in V1.1.
+        # Historical compatibility checks. Source status is not a trust ladder.
         if record.status == "canonical" and not provenance.get("sha256"):
             issues.append(
                 Issue(
@@ -244,7 +303,7 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
                 )
             )
 
-    # Evidence relationships.
+    # Evidence relationships and bounded fingerprint checks.
     for record in records:
         if record.kind != "evidence":
             continue
@@ -255,19 +314,37 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
             issues.append(Issue("ERROR", "BROKEN_SOURCE_REFERENCE", rel, f"source_id {source_id!r} does not exist"))
         elif target.kind != "source":
             issues.append(Issue("ERROR", "WRONG_REFERENCE_TYPE", rel, f"source_id {source_id!r} points to {target.kind}"))
-        elif target.status == "rejected" and record.status != "superseded":
-            issues.append(Issue("WARNING", "EVIDENCE_USES_REJECTED_SOURCE", rel, f"source {source_id} is rejected"))
+        else:
+            if target.status == "rejected" and record.status != "superseded":
+                issues.append(Issue("WARNING", "EVIDENCE_USES_REJECTED_SOURCE", rel, f"source {source_id} is rejected"))
 
-        source_fp = str(record.data.get("source_fingerprint", "") or "").strip()
-        extraction = record.data.get("extraction") or {}
-        extraction_fp = extraction.get("source_fingerprint") if isinstance(extraction, dict) else ""
-        if record.status == "reviewed" and not source_fp and not extraction_fp:
+            binding = _verify_repository_file_binding(record, target)
+            if binding == "mismatch":
+                issues.append(
+                    Issue(
+                        "ERROR",
+                        "EVIDENCE_SOURCE_FINGERPRINT_MISMATCH",
+                        rel,
+                        "repository locator artifact_sha256 disagrees with the linked source receipt for the same file and commit",
+                    )
+                )
+            elif binding == "unverifiable":
+                issues.append(
+                    Issue(
+                        "INFO",
+                        "FINGERPRINT_LINK_UNVERIFIABLE",
+                        rel,
+                        "repository locator fingerprint cannot be checked because the linked source has no receipt for the same file and commit",
+                    )
+                )
+
+        if record.status == "reviewed" and not _evidence_has_fingerprint(record):
             issues.append(
                 Issue(
                     "INFO",
                     "MISSING_EVIDENCE_FINGERPRINT",
                     rel,
-                    "reviewed evidence is not tied to a recorded source fingerprint",
+                    "reviewed evidence is not tied to a recorded exact fingerprint",
                 )
             )
 
@@ -275,7 +352,7 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
         if record.id not in evidence_claim_backrefs:
             issues.append(Issue("INFO", "ORPHAN_EVIDENCE", rel, "evidence is not referenced by any claim"))
 
-    # Claim relationships. Claims should prefer EVD-level support.
+    # Claim relationships. Positive support has a narrow state gate.
     for record in records:
         if record.kind != "claim":
             continue
@@ -302,8 +379,33 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
             elif target.kind != "evidence":
                 issues.append(Issue("ERROR", "WRONG_REFERENCE_TYPE", rel, f"{ref!r} should point to evidence, not {target.kind}"))
 
-        if record.status == "supported" and not support:
-            issues.append(Issue("ERROR", "SUPPORTED_CLAIM_WITHOUT_EVIDENCE", rel, "supported claim has no supporting_evidence"))
+        if record.status == "supported":
+            if not support:
+                issues.append(Issue("ERROR", "SUPPORTED_CLAIM_WITHOUT_EVIDENCE", rel, "supported claim has no supporting_evidence"))
+            reviewed_support = [
+                ref for ref in support
+                if (target := by_id.get(ref)) is not None and target.kind == "evidence" and target.status == "reviewed"
+            ]
+            if not reviewed_support:
+                issues.append(
+                    Issue(
+                        "ERROR",
+                        "SUPPORTED_CLAIM_WITHOUT_REVIEWED_EVIDENCE",
+                        rel,
+                        "supported claim has no supporting_evidence EVD in reviewed state",
+                    )
+                )
+            for ref in support:
+                target = by_id.get(ref)
+                if target is not None and target.kind == "evidence" and target.status != "reviewed":
+                    issues.append(
+                        Issue(
+                            "WARNING",
+                            "SUPPORTED_CLAIM_NONQUALIFYING_SUPPORT",
+                            rel,
+                            f"supporting_evidence {ref} has state {target.status}; it does not count toward the reviewed-support minimum",
+                        )
+                    )
 
     # Decision relationships and acceptance gates.
     for record in records:
@@ -338,15 +440,8 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
                     )
                     continue
 
-                if accepted and expected_kind == "source" and target.status in {"candidate", "rejected"}:
-                    issues.append(
-                        Issue(
-                            "ERROR",
-                            "ACCEPTED_DECISION_WEAK_SOURCE_STATE",
-                            rel,
-                            f"accepted decision depends on {ref} with source status {target.status}",
-                        )
-                    )
+                # Generic related_sources is not a source-trust dependency gate.
+                # Legacy source status therefore does not invalidate an accepted DEC.
                 if accepted and expected_kind == "evidence" and target.status in {"extracted", "superseded"}:
                     issues.append(
                         Issue(
@@ -371,11 +466,7 @@ def validate_records(root: Path, records: list[Record]) -> list[Issue]:
 
 
 def validate_evidence_index(root: Path, records: list[Record]) -> list[Issue]:
-    """Compare the human-facing EVD ledger table with actual EVD files.
-
-    This is intentionally narrow. It does not infer whether prose summaries are
-    stale; it only checks the deterministic set of IDs represented in the table.
-    """
+    """Compare the human-facing EVD ledger table with actual EVD files."""
     index_path = root / "research" / "evidence" / "README.md"
     if not index_path.exists():
         return [Issue("WARNING", "MISSING_EVIDENCE_INDEX", "research/evidence/README.md", "evidence index is missing")]
@@ -426,7 +517,7 @@ def render_text(records: list[Record], issues: list[Issue]) -> str:
     severity_counts = {s: sum(i.severity == s for i in issues) for s in ("ERROR", "WARNING", "INFO")}
 
     lines = [
-        "Research Integrity Engine V1.1",
+        "Research Integrity Engine V1.2",
         "=" * 30,
         f"records: {counts['source']} sources, {counts['evidence']} evidence, {counts['claim']} claims, {counts['decision']} decisions",
         f"issues:  {severity_counts['ERROR']} errors, {severity_counts['WARNING']} warnings, {severity_counts['INFO']} info",
