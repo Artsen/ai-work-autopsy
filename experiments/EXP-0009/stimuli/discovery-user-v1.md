@@ -8,7 +8,7 @@ Find **15–30 high-priority candidate works**. Do not maximize citation count. 
 
 For each candidate, preserve a primary-source URL when possible and identify the specific result that makes the work relevant. Distinguish direct empirical results from author interpretation and from your own synthesis. Include limitations and setting boundaries. Seek contrary and null evidence rather than only successful deployments.
 
-After candidate discovery, generate themes from the found literature. Do not use or infer a hidden project framework.
+After candidate discovery, generate themes from the found literature rather than filling a predefined taxonomy.
 
 Return valid JSON only with this top-level shape:
 
