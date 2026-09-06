@@ -36,14 +36,20 @@ The underlying concerns did not all fail. Their boundaries changed enough that t
 - verifier adequacy is a cross-cutting evaluation problem rather than a late pipeline stage;
 - deployment measurement/revision emerged as a feedback function the old framework handled poorly.
 
-Current provisional control problems are:
+A producer synthesis temporarily described four provisional control problems:
 
 - allocation/configuration;
 - information/context/state conditioning;
 - artifact evaluation/assurance;
 - deployment measurement/feedback.
 
-These are **not yet a settled replacement framework**. The project is intentionally leaving the final three-vs-four concern ontology open until framework-blind evidence clustering and upstream evidence-selection stress testing are completed.
+Those labels remain useful descriptive lenses, but they are **not a settled replacement framework**.
+
+The framework-blind test that the project was waiting for has now been run. `EXP-0009` stripped project labels and claim mappings from the reviewed evidence corpus, asked a fresh model to cluster the evidence inductively, and separately searched upstream for omitted evidence. The blind clustering produced multiple overlapping structures rather than recovering the five-verb chain or one obvious compact replacement. The upstream search also found meaningful selection gaps that were later ingested and reviewed through Issue #24.
+
+That follow-up expanded the claim ledger to seven supported claims, including two new non-equivalence boundaries: assisted performance versus later unaided human performance, and individual/local gains versus collective/organizational outcomes.
+
+The current position is therefore intentional: **the old framework is dead enough to stop organizing the manuscript, while a replacement has not earned canonical status.** Reader-facing synthesis should organize the surviving evidence without converting editorial headings into a new ontology by accident.
 
 The old five verbs remain in project history because they were useful research bait. The project does not get to preserve the diagram merely because it generated productive questions.
 
@@ -73,7 +79,7 @@ That means:
 - sanitize private or identifying information before commit;
 - never commit credentials or confidential work material;
 - archive copyrighted sources only when redistribution is permitted;
-- preserve citation, DOI, URL, retrieval date, hash, notes, and permitted excerpts when the source binary cannot be redistributed;
+- preserve citation, DOI, URL, retrieval date, version, hash when available, notes, licensing information, permitted excerpts, and the exact evidence extracted from it;
 - keep raw conversation exports outside Git until reviewed for publication.
 
 ## Research standard
