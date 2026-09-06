@@ -11,7 +11,7 @@ No prior flat-state proposal was used as new scoped authority.
 
 ## Scope and outputs
 
-Only these five new files belong to this execution:
+Only these five new files belonged to the local execution commit:
 
 - `tools/source_state_scoped_dry_run.py`
 - `tests/test_source_state_scoped_dry_run.py`
@@ -27,7 +27,8 @@ with their observed/expected outcomes into the report. They are not sources.
 No model/inference calls, browsing, key handoff, private-corpus reads, canonical
 migration, template changes, integrity-rule changes, claim/EVD/decision changes,
 or first-audit overwrites occurred. Git synchronization/push and hosted CI
-inspection are repository operations only. No policy acceptance verdict is made.
+inspection were repository operations only. No policy acceptance verdict was
+made by the local operator.
 
 ## Mapping and representation findings
 
@@ -62,11 +63,11 @@ and tests only the following proposed serialization conventions:
 4. S4: noncanonical derived views carry paired dependency IDs/revisions and a
    named consumer contract, with exact set reselection/freshness checks.
 
-These conventions are not accepted schema or changes to DEC-0007. Rejecting an
-unbound literal candidate form is an explicitly visible serialization finding,
-not a policy adjudication. Unknown facts remain unknown. No component rights,
-publication maturity, source review, legal clearance, truth, support, quality,
-or reviewer independence is inferred to make fixtures pass.
+These conventions were not policy acceptance by the local operator. Rejecting
+an unbound literal candidate form was an explicitly visible serialization
+finding, not a policy adjudication. Unknown facts remained unknown. No component
+rights, publication maturity, source review, legal clearance, truth, support,
+quality, or reviewer independence was inferred to make fixtures pass.
 
 ## Executed Windows validation
 
@@ -94,10 +95,18 @@ revision reference; dependency revisions are now copied into view snapshots,
 and the regression passes. Report reproduction initially reported missing
 outputs before their creation, as expected. No final execution anomaly remains.
 
-Before commit, the complete staged name/status list is checked against the five
-new-file allowlist above, and whitespace/diff checks must pass. Hosted CI is
-checked after push against the resulting commit, and its final status/link is
-reported separately rather than predicting a CI result in this commit.
+Before commit, the complete staged name/status list was checked against the five
+new-file allowlist above, and whitespace/diff checks passed. Hosted CI passed on
+the exact local execution commit `e75bd75bbef2f65e057415f9c13a14117274a09a`
+(run `34051813131`).
 
-DEC-0007 remains proposed. PR #19 remains draft. The orchestrator owns the next
-adjudication; this record does not decide whether DEC-0007 passes.
+## Later orchestrator adjudication
+
+The local execution did not decide DEC-0007. The subsequent orchestrator
+adjudication is preserved separately at:
+
+`research/audits/DEC-0007-scoped-state-dry-run-v2-adjudication.md`
+
+That adjudication accepted DEC-0007's normative policy, accepted S1-S4 as
+serialization constraints implementing the already-stated invariants, and did
+**not** authorize a blanket canonical source migration.
