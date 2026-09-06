@@ -13,12 +13,14 @@ conditions:
     user_prompt_path: experiments/EXP-0009/stimuli/clustering-user-v1.md
     append_input_path: experiments/EXP-0009/stimuli/blind-corpus-v1.json
     tool_mode: none
+    require_json: true
     max_output_tokens: 20000
 
   - name: blind_external_discovery
     developer_message_path: experiments/EXP-0009/stimuli/discovery-developer-v1.md
     user_prompt_path: experiments/EXP-0009/stimuli/discovery-user-v1.md
     tool_mode: web_search
+    require_json: false
     search_context_size: high
     max_output_tokens: 24000
 
