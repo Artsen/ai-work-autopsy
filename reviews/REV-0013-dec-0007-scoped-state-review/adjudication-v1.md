@@ -123,8 +123,12 @@ Current `tools/research_integrity.py` explicitly warns when an EVD uses a source
 
 ## Overall adjudication
 
-REV-0013's `REVISE` verdict is warranted. The central decision survives: the overloaded source status should lose authority, and source state should be expressed as scoped assertions/provenance rather than a larger lifecycle scalar. The reviewers correctly identified that the first scoped serialization still repeated several scalar/scope mistakes.
+REV-0013's `REVISE` verdict was warranted. The central decision survived: the overloaded source status should lose authority, and source state should be expressed as scoped assertions/provenance rather than a larger lifecycle scalar. The reviewers correctly identified that the first scoped serialization still repeated several scalar/scope mistakes.
 
-The revision is narrowing/clarifying rather than a new architecture claim. No additional model review is required merely to count another vote. The next useful falsification step is a second read-only corpus-plus-fixture dry run against the revised normative invariants and non-normative test serialization.
+The revision was narrowing/clarifying rather than a new architecture claim. No additional model review was required merely to count another vote. The next useful falsification step was the second read-only corpus-plus-fixture dry run against the revised normative invariants and non-normative test serialization.
 
-DEC-0007 remains **proposed**. No canonical source migration, template migration, or Research Integrity V1.2 change is authorized by this adjudication.
+That second dry run is now complete and has been separately adjudicated at:
+
+`research/audits/DEC-0007-scoped-state-dry-run-v2-adjudication.md`
+
+Its result supports **accepting DEC-0007's normative policy**, while rejecting the earlier literal candidate YAML as sufficient without the S1-S4 serialization bindings. Canonical source migration remains a separate authorization.
