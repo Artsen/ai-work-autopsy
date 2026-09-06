@@ -3,72 +3,67 @@
 ```yaml
 id: DEC-0012
 date: 2026-09-06
-status: proposed
+status: accepted
 title: "Research Integrity V1.2 should enforce field-scoped state gates, not inferred trust"
 
 context: >
-  The current validator catches broken references and some accepted-decision state problems, but REV-0008 and Issue #14
-  identified deterministic gaps. A `supported` claim currently passes as long as `supporting_evidence` is non-empty even
-  when every referenced EVD is extracted, disputed, or superseded. Recorded EVD/source fingerprints are not generally
-  checked for deterministic agreement. Accepted decisions structurally validate `related_claims` but do not gate claim
-  state. DEC-0007 has also now removed authority from the overloaded source `status` trust/lifecycle scalar, so V1.2 must
-  not add new source-trust inference while fixing these gaps.
+  Research Integrity V1.1 validated references and several decision/evidence states, but a supported claim could satisfy
+  its structural gate merely by naming one or more supporting EVDs even when none were reviewed. Issue #14 also asked
+  whether recorded fingerprints could be checked deterministically and whether accepted-decision claim/source relations
+  should inherit status gates. DEC-0007 now requires authority to live at the scope where an assertion is actually true,
+  so V1.2 must not solve these gaps by creating another generic trust staircase.
 
 options_considered:
-  - option: "Gate every related record by a single strongest status rule"
+  - option: "Gate every related record by one strongest status rule"
     advantages:
-      - simple implementation
-      - easy to explain as a hierarchy
+      - "simple implementation"
     problems:
-      - relation fields have different semantics
-      - `related_claims`, counterevidence, and field evidence are not equivalent to supporting evidence
-      - repeats the status-collapse mistake rejected by DEC-0007
+      - "relation fields carry different predicates"
+      - "generic context relations are not dependency relations"
+      - "repeats the status-collapse problem rejected by DEC-0007"
 
-  - option: "Require all evidence named anywhere on a supported claim to be reviewed"
+  - option: "Require every EVD named on a supported claim to be reviewed"
     advantages:
-      - very strict hygiene
+      - "strict hygiene"
     problems:
-      - counterevidence can legitimately remain disputed or otherwise non-supporting
-      - field evidence can be contextual without carrying the claim-support predicate
-      - would make record placement imply more than the field actually means
+      - "the current supporting_evidence field does not encode active-versus-historical membership"
+      - "counterevidence and field evidence are not positive support"
+      - "a superseded, disputed, or extracted item may remain visible without qualifying as current reviewed support"
 
-  - option: "Enforce only predicates entailed by the specific field and record state"
+  - option: "Enforce only predicates entailed by the specific field and explicit same-object identity bindings"
     advantages:
-      - deterministic and auditable
-      - preserves counterevidence/context without silently counting it as support
-      - aligns with DEC-0007's scoped-assertion principle
-      - permits fingerprint consistency checks without inferring truth or source quality
+      - "deterministic and auditable"
+      - "preserves historical and contested evidence without silently counting it as qualifying support"
+      - "does not turn generic source/claim relations into trust dependencies"
+      - "permits bounded fingerprint checks where object identity is explicit"
     problems:
-      - requires several explicit rules rather than one status ladder
-      - leaves genuinely ambiguous dependency semantics unenforced until the schema distinguishes them
+      - "leaves genuinely ambiguous dependency and fingerprint scopes unenforced until the schema represents them"
 
 decision: >
-  PROPOSED. Research Integrity V1.2 should enforce state only where the record field itself declares the relevant
-  predicate. For a claim whose status is `supported`, `supporting_evidence` is the authoritative support field: the claim
-  must have at least one existing supporting EVD in `reviewed` state. `extracted`, `disputed`, and `superseded` EVDs do not
-  satisfy that support requirement. Extracted or superseded EVDs listed as current supporting evidence are errors. A
-  disputed EVD may remain listed only as an explicitly visible warning when at least one reviewed supporting EVD still
-  qualifies; disputed evidence alone cannot support a `supported` claim. `counterevidence` and `field_evidence` remain
-  structurally validated but do not automatically enter the positive-support gate. Decision `related_claims` remains
-  structural/contextual until a dependency-specific relation is defined. EVD/source fingerprint checks verify exact
-  identity agreement only when comparable deterministic fingerprints are actually declared; they never infer truth,
-  quality, support, legal status, or reviewer independence. Legacy source `status` must not be expanded as a trust gate;
-  existing compatibility behavior should be narrowed or retired in favor of DEC-0007 semantics when a concrete consumer
-  is migrated.
+  ACCEPTED. Research Integrity V1.2 enforces positive-support state only for claims whose literal state is `supported`.
+  Such a claim must name at least one resolvable EVD in `supporting_evidence` whose literal EVD state is `reviewed`.
+  Other EVD states do not count toward that minimum, but their mere presence in `supporting_evidence` is a warning rather
+  than an independent error because the field does not yet encode active-versus-historical membership. `counterevidence`
+  and `field_evidence` remain reference-checked but do not inherit the positive-support state gate. Generic decision
+  `related_claims` and `related_sources` remain structural/contextual relations and do not acquire claim-state or legacy
+  source-trust gates. Fingerprint mismatch errors require an explicit same-object binding: V1.2 currently compares an EVD
+  locator's `repository_file + commit + artifact_sha256` only against a linked source repository-file receipt for that same
+  file and commit. Missing same-object receipts are informational. Hash agreement or review state never establishes truth,
+  sufficiency, independence, quality, rights, maturity, or current availability.
 
 why:
-  - "A field named supporting_evidence makes a narrower machine-checkable assertion than a generic relation to evidence."
-  - "A supported claim with zero reviewed supporting EVDs is structurally inconsistent with the project's own evidence-state vocabulary."
-  - "Counterevidence and field evidence can remain useful even when they do not qualify as positive support."
-  - "A disputed support item is materially different from an extracted or superseded item: it can remain visible as contested support while not satisfying the support gate by itself."
-  - "DEC-0007 requires authority to live at the scope where the assertion is true and prohibits legacy source status from becoming a new trust lifecycle."
-  - "Fingerprint equality can establish object/representation agreement but cannot establish semantic truth or evidential support."
-  - "`related_claims` does not currently distinguish context from dependency, so claim-state gating there would invent semantics not encoded by the schema."
+  - "A supported claim with zero reviewed EVDs in its positive-support field is mechanically inconsistent with the ledger's own evidence-state vocabulary."
+  - "The field does not currently declare that every supporting_evidence member is active/current, so non-reviewed members cannot be made per-item errors without inventing temporal semantics."
+  - "Counterevidence and field evidence express different relations and therefore must not inherit positive-support qualification rules."
+  - "Generic decision relations do not distinguish context/history from dependency, so state gating them would invent authority not encoded by the schema."
+  - "Legacy source status is explicitly non-authoritative under DEC-0007 and therefore cannot invalidate accepted decisions merely by appearing in related_sources."
+  - "Different SHA-256 fields can identify different objects; mismatch is deterministic only when the same object and representation are explicitly bound on both sides."
 
 rejected_because:
-  - "A universal status staircase is rejected because record relationship fields encode different predicates."
-  - "Requiring every evidence reference on a claim to be reviewed is rejected because it would erase the distinction between support, counterevidence, and field observations."
-  - "Gating accepted decisions on `related_claims` is deferred because the field is not dependency-specific."
+  - "Universal status staircases are rejected because relation semantics differ."
+  - "Per-item errors for extracted/disputed/superseded support are rejected until active-versus-historical support is encoded."
+  - "A source-wide bag of hashes is rejected as a fingerprint-comparability rule because it can create both false mismatches and false reassurance."
+  - "Accepted-decision source-status errors are rejected for generic related_sources because legacy source status no longer carries trust authority."
 
 supersedes: []
 superseded_by: []
@@ -77,70 +72,70 @@ related_sources: []
 related_evidence: []
 related_commits:
   - 36104b38c97ee3bb1277aea5a40629f84d444cfd
+  - 17ceabe808d4c6478414f9684a323eff9f9b18b3
+  - ebeabb22aa29fdf65afc7a37ee40783e160fc4a1
+  - 83dc8eb4f69ec238e7ca1637914d2df8df4310bd
+  - 5cea86640e44a392999400f6d0fa9b82a2faa298
 ```
 
-## Proposed acceptance matrix
+## Accepted V1.2 matrix
 
-| Record / field condition | Deterministic interpretation | V1.2 action |
+| Condition | V1.2 action | What it means |
 | --- | --- | --- |
-| `CLM.status == supported` and `supporting_evidence` empty | no declared positive support | error (existing rule retained) |
-| `CLM.status == supported` and zero resolvable `supporting_evidence` EVDs are `reviewed` | no current qualifying support | error |
-| supported claim lists an `extracted` EVD in `supporting_evidence` | unreviewed extraction is being asserted as current support | error |
-| supported claim lists a `superseded` EVD in `supporting_evidence` | stale evidence is being asserted as current support | error |
-| supported claim lists a `disputed` EVD in `supporting_evidence`, with at least one reviewed support also present | contested support remains visible but is not silently counted | warning |
-| supported claim lists only disputed support | no qualifying reviewed support | error; disputed-support warning may also be emitted |
-| `counterevidence` points to reviewed/disputed/extracted/superseded EVD | field records counter-pressure, not positive support | existence/type validation only in V1.2 |
-| `field_evidence` points to reviewed/disputed/extracted/superseded EVD | field records observation/context, not positive support | existence/type validation only in V1.2 |
-| accepted DEC `related_claims` points to proposed/contested/rejected/superseded claim | relation is not explicitly dependency-bearing | structural existence/type only; no state gate |
-| EVD declares multiple fingerprint fields that disagree with each other | provenance identity is internally inconsistent | error |
-| EVD declares a fingerprint and linked source declares a comparable exact fingerprint set, but no exact match exists | EVD is bound to an object not represented by the linked source's comparable fingerprint receipts | error |
-| EVD declares a fingerprint but linked source has no comparable exact fingerprint receipt | identity cannot be deterministically checked | informational finding, not error |
-| reviewed EVD declares no fingerprint | review provenance lacks deterministic object binding | informational finding (existing behavior retained) |
-| accepted DEC references a source whose legacy `status` is merely `candidate` | legacy source status no longer establishes source weakness/trust | do not create or preserve an authority-bearing error solely from `candidate` |
-| evidence references a source whose legacy `status` is `rejected` | legacy narrow exclusion behavior exists but is not a new trust ontology | retain only as explicit compatibility warning until a DEC-0007 disposition consumer replaces it |
+| supported claim has empty `supporting_evidence` | error | no declared positive support |
+| supported claim has zero resolvable reviewed EVDs in `supporting_evidence` | error | no qualifying reviewed positive support |
+| supported claim contains extracted/disputed/superseded support but also at least one reviewed EVD | warning for each nonqualifying item | item remains visible but does not count toward the minimum |
+| `counterevidence` or `field_evidence` points to any valid EVD state | reference/type validation only | not positive support |
+| accepted DEC `related_claims` points to any valid claim state | reference/type validation only | relation is not dependency-specific |
+| accepted DEC `related_sources` points to legacy `candidate` or `rejected` source | no source-trust error | legacy scalar is not authoritative |
+| accepted DEC `related_evidence` points to extracted/superseded evidence | existing error retained | this pre-existing relation already acts as an evidence dependency in current policy |
+| accepted DEC `related_evidence` points to disputed evidence | existing warning retained | dependency is explicitly disputed |
+| EVD repository locator and source repository-file receipt name same file+commit but hashes differ | error | explicit same-object identity disagreement |
+| EVD repository locator names file+commit+hash but source has no same-file/same-commit receipt | info `FINGERPRINT_LINK_UNVERIFIABLE` | comparison is unavailable, not failed |
+| reviewed EVD has no exact fingerprint anywhere in its record | info `MISSING_EVIDENCE_FINGERPRINT` | no deterministic identity receipt recorded |
+| evidence references legacy `rejected` source | existing compatibility warning retained | bounded legacy consumer pending a narrow DEC-0007 disposition replacement |
 
-## Comparable fingerprint contract for V1.2
+## REV-0014 result and adjudication
 
-V1.2 should compare hashes only when their record semantics are explicit enough for deterministic identity checking.
+Controlled run `20260906T192631Z-41794974` executed exactly one blind and one informed stateless GPT-5.6 Sol / High trial with no retries. Both returned `REVISE`. The calls are provenance-distinct same-model observations, not independent evidence.
 
-An EVD-side declared fingerprint may come from:
+Accepted objections were:
 
-- top-level `source_fingerprint`;
-- `extraction.source_fingerprint`;
-- review receipts' `source_fingerprint` where present;
-- locator `artifact_sha256` when the locator explicitly names the extracted artifact.
+- the candidate incorrectly treated `supporting_evidence` as current-only;
+- EVD fingerprint roles were conflated across possibly different objects;
+- the proposed source-wide comparable hash set lacked same-object scope;
+- the candidate did not explicitly remove the accepted-decision error for legacy `rejected` related sources;
+- `unverifiable` needed a fingerprint-link-specific label.
 
-If more than one of these is present on the same EVD, V1.2 should require agreement unless the schema later adds explicit multi-object extraction semantics.
+Detailed adjudication: `reviews/REV-0014-research-integrity-v1-2-policy-review/adjudication-v1.md`.
 
-A linked source's comparable exact fingerprint set may be assembled from existing explicit receipts such as:
+No follow-up model review was run because the accepted changes are direct contractions of the reviewed policy rather than new stronger claims.
 
-- `reviewed_object.reviewed_representation_sha256`;
-- `reviewed_object.repository_file_fingerprints[].sha256`;
-- `artifact_manifest[].sha256`;
-- legacy `provenance.sha256` only as an exact recorded object fingerprint, not as trust/quality state;
-- `review_provenance.checked_against_fingerprint` as a recorded exact-check target.
+## Corpus and implementation gate
 
-Membership in this set means only that the source record declares that exact fingerprint somewhere with object/provenance meaning. It does not mean every member was reviewed, authoritative for every EVD, legally redistributable, current upstream, or evidentially sufficient.
+Before acceptance, V1.2 was implemented behind deterministic tests and run over the full current ledger. The test suite reached 101 passing tests after the historical DEC-0007 audit was correctly frozen against later validator/test evolution. The first full-ledger V1.2 execution found no new claim-support, decision-source, or fingerprint mismatch errors; its only error was this decision file's pre-existing YAML backtick quoting defect, corrected by the acceptance commit.
+
+The current corpus has five supported claims. Their existing positive-support sets already contain reviewed EVDs, so the new minimum does not force a claim rewrite merely to satisfy the validator. The validator is testing a state invariant, not re-adjudicating whether those claims are substantively warranted.
 
 ## Explicit non-goals
 
-V1.2 must not deterministically decide:
+V1.2 does not decide:
 
-- whether a reviewed EVD is intellectually correct;
-- whether enough reviewed EVDs exist for a claim in a substantive sense;
+- whether reviewed evidence is true, fair, sufficient, or independently reviewed;
+- how many EVDs substantively warrant a claim;
 - whether counterevidence outweighs support;
-- whether a disputed EVD should ultimately be accepted or rejected;
-- whether a reviewer is independent;
-- whether fingerprint agreement proves truth;
-- whether a source is high quality because it has a hash;
-- whether an accepted decision's generic `related_claims` are dependencies.
+- whether disputed evidence should ultimately be accepted;
+- whether a generic decision relation is a dependency when the schema does not say so;
+- whether two differently scoped fingerprint fields identify the same object;
+- whether a source is trustworthy because it has a hash or a historical status label;
+- whether hash agreement establishes support, quality, legal clearance, or current availability.
 
-## Acceptance gate
+## Reconsideration triggers
 
-Before this decision is accepted and the validator is changed:
+Revisit this policy when the ledger adds any of the following:
 
-1. run a bounded adversarial blind/informed review of this policy and matrix;
-2. adjudicate criticisms by underlying issue rather than reviewer vote;
-3. inspect current corpus impact so V1.2 does not silently make existing accepted records impossible for accidental reasons;
-4. add deterministic tests for every accepted invariant before changing the validator;
-5. preserve semantic interpretation outside the integrity engine.
+- explicit active-versus-historical support membership;
+- dependency-specific decision fields;
+- typed source-object IDs or representation bindings usable across EVD/source records;
+- DEC-0007 narrow source-disposition assertions replacing the legacy rejected-source consumer;
+- evidence that the warning/error policy creates material false positives, stale-state failures, or excessive maintenance cost.
