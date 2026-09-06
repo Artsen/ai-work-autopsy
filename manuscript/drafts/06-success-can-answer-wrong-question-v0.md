@@ -145,7 +145,7 @@ Again: real local benefits.
 
 But the researchers did not detect a broad change in measured task quantity or composition over the study horizon.
 
-That does not prove Copilot failed at the organizational level. Adoption was incomplete. The telemetry could only observe certain things. Individual access is not the same intervention as coordinated organizational redesign. An organization may need to change processes before local time savings become visible as different work at a larger scale.
+That does not prove Copilot failed at the organizational level. Adoption was incomplete. The telemetry could only observe certain things. Individual tool provision is not the same intervention as coordinated organizational redesign, so this study does not tell us what a broader redesign would produce.
 
 The result is useful precisely because it refuses both easy stories.
 
@@ -271,7 +271,7 @@ A result from expert radiologists, Kenyan microentrepreneurs, high-school math s
 
 **What exactly is the assistance?**
 
-Do not hide highlighting, feedback, generation, routing, automation, tutoring, and prediction disclosure under one checkbox called `AI` if the design is part of what might cause the result.
+Do not hide highlighting, feedback, generation, routing, automation, tutoring, and prediction disclosure under one checkbox called `AI` if the design is part of the intervention being compared.
 
 **What is the comparison?**
 
@@ -279,11 +279,13 @@ Human + AI beating human alone is not the same question as human + AI beating AI
 
 **What level are you measuring?**
 
-Individual, team, organization, collective, market, system — moving up a level requires new evidence, not a confident transition sentence.
+Individual, team, organization, collective, market, system — these are examples of different decision levels, not one outcome ladder. Changing the level changes the evidentiary question; a favorable local measurement does not answer a broader one automatically.
 
 **What is the time horizon?**
 
 During the task, next week, after the tool is removed, after the process is redesigned, six months later — these can be different outcomes.
+
+This is not a new six-part framework. It is a checklist for catching outcome slippage before a favorable metric grows into a claim it never measured.
 
 This does not require a forty-seven-cell evaluation matrix for every email you write with a chatbot.
 
