@@ -1,0 +1,1394 @@
+{
+  "schema": "exp-0009-framework-blind-corpus-v1",
+  "purpose": "framework-blind inductive clustering stimulus",
+  "selection_rule": "all canonical EVD records with literal status reviewed at the freeze commit",
+  "ordering": {
+    "method": "deterministic_shuffle_then_alias",
+    "seed": 9009
+  },
+  "fields": [
+    "blind_id",
+    "source_family_id",
+    "evidence_type",
+    "source_statement",
+    "what_was_measured_or_examined",
+    "authors_interpretation",
+    "scope"
+  ],
+  "record_count": 98,
+  "source_family_count": 73,
+  "records": [
+    {
+      "blind_id": "B001",
+      "source_family_id": "S001",
+      "evidence_type": "framework",
+      "source_statement": "RAGChecker proposes a suite of fine-grained metrics intended to diagnose both retrieval and generation modules rather than only whole-response quality.",
+      "what_was_measured_or_examined": "RAG evaluation framework and meta-evaluation; this candidate records the design, not a reproduced ranking.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "RAG evaluation framework and meta-evaluation; this candidate records the design, not a reproduced ranking.",
+        "model_or_tool": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+        "time_context": "2408.08067v2"
+      }
+    },
+    {
+      "blind_id": "B002",
+      "source_family_id": "S002",
+      "evidence_type": "framework",
+      "source_statement": "The survey defines execution provenance as a typed graph of an agent execution and evidence tracing as the projection onto evidence-support relations.",
+      "what_was_measured_or_examined": "Survey authors' organizing definitions, not an empirical equivalence test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Survey authors' organizing definitions, not an empirical equivalence test.",
+        "model_or_tool": "From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents",
+        "time_context": "2606.04990v4"
+      }
+    },
+    {
+      "blind_id": "B003",
+      "source_family_id": "S003",
+      "evidence_type": "limitation",
+      "source_statement": "The report intentionally selected 51 AI deployments that had moved beyond pilot stage and were delivering measurable value. The authors explicitly acknowledge selection bias toward positive outcomes and state that their findings describe what success looks like rather than how common success is across the broader economy.\n",
+      "what_was_measured_or_examined": "Structured interviews and supporting documentation from 41 organizations meeting operational stability, sustained adoption, quantified value creation, and scalability/replicability criteria.\n",
+      "authors_interpretation": "The sample is intended to surface implementation patterns among mature successful deployments, including failures that preceded them.\n",
+      "scope": {
+        "population_or_domain": "51 successful enterprise deployments across 41 organizations",
+        "task_or_setting": "enterprise AI implementation",
+        "model_or_tool": "mixed AI and agentic systems",
+        "time_context": "interviews August 2025-February 2026; report April 2026"
+      }
+    },
+    {
+      "blind_id": "B004",
+      "source_family_id": "S004",
+      "evidence_type": "experimental-result",
+      "source_statement": "The SodaMem store-of-record setup uses deepseek-v4-flash for planner, reader, and judge; the paper explicitly describes the evaluation as self-grading and notes that absolute accuracy may shift under an independent GPT-4o judge.",
+      "what_was_measured_or_examined": "Reported store-of-record planner, reader and judge identities and the paper's self-grading disclosure; no independent re-grading performed by this operator.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Reported store-of-record planner, reader and judge identities and the paper's self-grading disclosure; no independent re-grading performed by this operator.",
+        "model_or_tool": "SodaMem: Evidence-Grounded Temporal Graph Memory for LLM Agents",
+        "time_context": "2608.08055v1"
+      }
+    },
+    {
+      "blind_id": "B005",
+      "source_family_id": "S005",
+      "evidence_type": "experimental-result",
+      "source_statement": "Across multi-document question answering and key-value retrieval experiments, model performance often followed a U-shaped pattern: relevant information placed near the beginning or end of long contexts was used more effectively than the same information placed in the middle. In the open-domain QA case study, adding substantially more retrieved documents produced only marginal gains after performance saturated.\n",
+      "what_was_measured_or_examined": "Controlled changes to context length and the position of answer-bearing information, including a multi-document QA setup based on 2,655 NaturalQuestions-Open queries and a synthetic retrieval task.\n",
+      "authors_interpretation": "Context-window capacity should not be confused with robust use of everything inside that window. Longer inputs create a tradeoff between supplying more potentially useful information and increasing the amount of material the model must reason over.\n",
+      "scope": {
+        "population_or_domain": "language-model long-context evaluation",
+        "task_or_setting": "multi-document QA, key-value retrieval, and open-domain QA",
+        "model_or_tool": "models evaluated included GPT-3.5-Turbo and Claude 1.3 among others",
+        "time_context": "published 2024; model generation is older than current frontier systems"
+      }
+    },
+    {
+      "blind_id": "B006",
+      "source_family_id": "S006",
+      "evidence_type": "framework",
+      "source_statement": "ARES evaluates context relevance, answer faithfulness and answer relevance using lightweight judges finetuned on synthetic training data.",
+      "what_was_measured_or_examined": "Automated RAG evaluation method.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Automated RAG evaluation method.",
+        "model_or_tool": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "time_context": "2024.naacl-long.20"
+      }
+    },
+    {
+      "blind_id": "B007",
+      "source_family_id": "S007",
+      "evidence_type": "experimental-result",
+      "source_statement": "On QuALITY comprehension tasks, expert LLM debaters could access the source text while non-expert judges could not. Debate raised non-expert human judge accuracy to 88% from a 60% naive baseline and LLM judge accuracy to 76% from 48%; consultancy reached 78% and 54% respectively. More persuasive debaters improved truth identification under debate.\n",
+      "what_was_measured_or_examined": "Human and LLM judge accuracy when stronger/expert models present evidence through naive, consultancy, debate, and interactive-debate protocols under deliberately asymmetric access to the underlying text.\n",
+      "authors_interpretation": "Adversarial competition can expose useful evidence to a weaker overseer and may support scalable oversight when the judge cannot independently solve the task.\n",
+      "scope": {
+        "population_or_domain": "Reading comprehension with human and LLM judges",
+        "task_or_setting": "Controlled asymmetric access to source evidence",
+        "model_or_tool": "Expert LLM debaters; weaker LLM/human judges",
+        "time_context": "ICML 2024"
+      }
+    },
+    {
+      "blind_id": "B008",
+      "source_family_id": "S008",
+      "evidence_type": "experimental-result",
+      "source_statement": "Across nine models from six families, no single auditor performs best across all tested biases. GPT-4o leads on bandwagon, authority, and distraction, but performs worse than the no-audit baseline on one sycophancy slice where GLM-5 is strongest. A calibrated per-bias selector reaches 0.884 accuracy versus 0.824 for the strongest fixed auditor and 0.805 for no audit.\n",
+      "what_was_measured_or_examined": "A second model receives the original task plus the first model's reasoning trace and answer, then audits the judgment under bandwagon, authority, distraction, and sycophancy manipulations.\n",
+      "authors_interpretation": "Functional diversity and empirically calibrated audit effectiveness matter more than simply choosing the strongest model or a different family everywhere.\n",
+      "scope": {
+        "population_or_domain": "Factual and preference-judging benchmarks with injected cognitive-bias cues",
+        "task_or_setting": "Sequential cross-model reasoning-trace audit",
+        "model_or_tool": "Nine models from six families",
+        "time_context": "arXiv v1 May 2026"
+      }
+    },
+    {
+      "blind_id": "B009",
+      "source_family_id": "S009",
+      "evidence_type": "survey-result",
+      "source_statement": "In a survey of 319 knowledge workers contributing 936 first-hand examples of GenAI-assisted work, higher task-specific confidence in GenAI was associated with less reported critical thinking, while higher confidence in one's own task ability was associated with more reported critical thinking.\n",
+      "what_was_measured_or_examined": "Self-reported examples of real GenAI use at work, task-specific confidence, perceived critical-thinking effort and behavior, and related user/task factors.\n",
+      "authors_interpretation": "Confidence calibration matters: users who trust AI more may engage less critically, while users who trust their own ability more may invest more effort in evaluating and applying outputs.\n",
+      "scope": {
+        "population_or_domain": "319 knowledge workers who regularly used GenAI at work",
+        "task_or_setting": "936 reported workplace examples across professions",
+        "model_or_tool": "mixed GenAI tools",
+        "time_context": "published 2025"
+      }
+    },
+    {
+      "blind_id": "B010",
+      "source_family_id": "S010",
+      "evidence_type": "framework",
+      "source_statement": "PROV-DM defines an entity as a physical, digital, conceptual or other thing with fixed aspects.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "PROV-DM: The PROV Data Model",
+        "time_context": "W3C Recommendation 2013-04-30"
+      }
+    },
+    {
+      "blind_id": "B011",
+      "source_family_id": "S002",
+      "evidence_type": "framework",
+      "source_statement": "The survey's taxonomy considers trace sources, evidence/execution units, relations, granularity/timing, representation forms, and trust functions.",
+      "what_was_measured_or_examined": "Literature organization along explicitly proposed dimensions.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "execution tracing",
+        "task_or_setting": "Literature organization along explicitly proposed dimensions.",
+        "model_or_tool": "From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents",
+        "time_context": "2606.04990v4"
+      }
+    },
+    {
+      "blind_id": "B012",
+      "source_family_id": "S011",
+      "evidence_type": "framework",
+      "source_statement": "The Python PROV library documents import/export support for PROV-O, PROV-XML, PROV-JSON and PROV-JSONLD.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "PROV Python library",
+        "time_context": "d276e16d64a21393158689f10313cc6979e97abb"
+      }
+    },
+    {
+      "blind_id": "B013",
+      "source_family_id": "S012",
+      "evidence_type": "framework",
+      "source_statement": "Google's AI Skills Playbook begins by asking organizations to establish their current AI baseline and define clear success metrics such as productivity gains and time saved before scaling training and adoption.\n",
+      "what_was_measured_or_examined": "Organizational guidance; the playbook itself does not experimentally test this recommendation.\n",
+      "authors_interpretation": "AI upskilling should connect to business objectives and measurable outcomes rather than training completion alone.\n",
+      "scope": {
+        "population_or_domain": "organizational AI adoption",
+        "task_or_setting": "workforce skilling and deployment",
+        "model_or_tool": "GenAI broadly / Google Cloud ecosystem",
+        "time_context": "2025-era guidance"
+      }
+    },
+    {
+      "blind_id": "B014",
+      "source_family_id": "S013",
+      "evidence_type": "framework",
+      "source_statement": "YesWorkflow recovers workflow-like module and dataflow structure from specially annotated script comments without requiring execution inside a workflow engine.",
+      "what_was_measured_or_examined": "Prospective workflow-information extraction from author-supplied annotations.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "research-compendium practice",
+        "task_or_setting": "Prospective workflow-information extraction from author-supplied annotations.",
+        "model_or_tool": "YesWorkflow: A User-Oriented, Language-Independent Tool for Recovering Workflow Information from Scripts",
+        "time_context": "1502.02403v1"
+      }
+    },
+    {
+      "blind_id": "B015",
+      "source_family_id": "S009",
+      "evidence_type": "survey-result",
+      "source_statement": "Knowledge workers described GenAI-assisted critical thinking less as producing material from scratch and more as setting goals, inspecting responses, cross-checking information, integrating useful pieces, steering the system, and taking responsibility for the resulting task.\n",
+      "what_was_measured_or_examined": "Qualitative and quantitative analysis of 936 first-hand examples supplied by 319 GenAI-using knowledge workers.\n",
+      "authors_interpretation": "GenAI changes the nature of critical thinking toward information verification, response integration, and task stewardship rather than eliminating critical thinking outright.\n",
+      "scope": {
+        "population_or_domain": "knowledge workers",
+        "task_or_setting": "self-reported workplace GenAI use",
+        "model_or_tool": "mixed GenAI tools",
+        "time_context": "2025"
+      }
+    },
+    {
+      "blind_id": "B016",
+      "source_family_id": "S014",
+      "evidence_type": "framework",
+      "source_statement": "AgentTrace describes operational, cognitive and contextual telemetry surfaces, with operational method events and contextual external-system interactions linked through trace context.",
+      "what_was_measured_or_examined": "System/schema description in Methodology; not a measured security guarantee.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "execution tracing",
+        "task_or_setting": "System/schema description in Methodology; not a measured security guarantee.",
+        "model_or_tool": "AgentTrace: A Structured Logging Framework for Agent System Observability",
+        "time_context": "2602.10133v1"
+      }
+    },
+    {
+      "blind_id": "B017",
+      "source_family_id": "S015",
+      "evidence_type": "framework",
+      "source_statement": "FActScore decomposes generated text into atomic facts and computes the fraction supported by a designated knowledge source.",
+      "what_was_measured_or_examined": "Proposed evaluation metric with human and automated implementations.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Proposed evaluation metric with human and automated implementations.",
+        "model_or_tool": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+        "time_context": "2305.14251v2"
+      }
+    },
+    {
+      "blind_id": "B018",
+      "source_family_id": "S016",
+      "evidence_type": "experimental-result",
+      "source_statement": "NoisyBench evaluates modern reasoning models across 11 datasets with random documents, irrelevant chat history, and hard-negative distractors. The authors report performance drops of up to 80% in evaluated models and find that contextual noise can misdirect reasoning rather than merely increase token cost.\n",
+      "what_was_measured_or_examined": "Task performance on RAG, reasoning, alignment, and tool-use tasks under clean versus controlled noisy-context conditions.\n",
+      "authors_interpretation": "Sanitized context benchmarks overstate real-world robustness; models need mechanisms that identify and suppress irrelevant or misleading contextual information.\n",
+      "scope": {
+        "population_or_domain": "11 benchmark datasets across RAG/reasoning/alignment/tool use",
+        "task_or_setting": "Controlled contextual distractors",
+        "model_or_tool": "Modern reasoning models including Gemini 2.5 Pro and multiple DeepSeek/Qwen variants in uploaded v1",
+        "time_context": "Uploaded local copy: arXiv v1, January 2026"
+      }
+    },
+    {
+      "blind_id": "B019",
+      "source_family_id": "S017",
+      "evidence_type": "framework",
+      "source_statement": "PROV-JSONLD specifies a JSON-LD serialization of PROV with a mapping to Linked Data.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "The PROV-JSONLD Serialization",
+        "time_context": "W3C Member Submission 2024-08-25"
+      }
+    },
+    {
+      "blind_id": "B020",
+      "source_family_id": "S018",
+      "evidence_type": "experimental-result",
+      "source_statement": "In a preregistered experiment with 758 knowledge workers, participants given GPT-4 completed 12.2% more of a set of 18 realistic consulting tasks, completed them 25.1% faster on average, and produced significantly higher-quality work than participants without AI.\n",
+      "what_was_measured_or_examined": "Performance on realistic management-consulting tasks deliberately selected to fall within the tested model's capability frontier. Participants were randomized to no AI, GPT-4, or GPT-4 plus a prompt-engineering overview.\n",
+      "authors_interpretation": "AI can substantially improve productivity and quality when the task fits current model capabilities.\n",
+      "scope": {
+        "population_or_domain": "758 knowledge workers in a management-consulting setting",
+        "task_or_setting": "18 realistic consulting tasks selected as inside the frontier",
+        "model_or_tool": "GPT-4",
+        "time_context": "study conducted in the GPT-4 era; published 2026"
+      }
+    },
+    {
+      "blind_id": "B021",
+      "source_family_id": "S019",
+      "evidence_type": "framework",
+      "source_statement": "PaperTrail's interface decomposes answers and source documents into claims and evidence and maps them to expose support, unsupported assertions, and omissions.",
+      "what_was_measured_or_examined": "Interface and argument-extraction pipeline description.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Interface and argument-extraction pipeline description.",
+        "model_or_tool": "PaperTrail: A Claim-Evidence Interface for Grounding Provenance in LLM-based Scholarly Q&A",
+        "time_context": "2602.21045v1"
+      }
+    },
+    {
+      "blind_id": "B022",
+      "source_family_id": "S020",
+      "evidence_type": "experimental-result",
+      "source_statement": "In an RCT involving 16 experienced open-source developers and 246 real repository tasks, developers forecast that AI would reduce task time by 24% and later estimated that it had reduced time by 20%, while measured completion time was 19% longer when AI use was allowed.\n",
+      "what_was_measured_or_examined": "Task completion time on pre-defined real issues in mature repositories familiar to the participants. Tasks were randomized to AI-allowed or AI-disallowed conditions.\n",
+      "authors_interpretation": "The study reveals a substantial disconnect between perceived and measured productivity in this setting.\n",
+      "scope": {
+        "population_or_domain": "16 experienced open-source developers",
+        "task_or_setting": "246 real tasks in mature repositories; average participant familiarity about 5 years",
+        "model_or_tool": "primarily Cursor Pro with Claude 3.5/3.7 Sonnet",
+        "time_context": "February-June 2025 frontier tools"
+      }
+    },
+    {
+      "blind_id": "B023",
+      "source_family_id": "S021",
+      "evidence_type": "experimental-result",
+      "source_statement": "UTBoost reports 36 SWE-Bench task instances with insufficient test cases and 345 erroneous generated patches that the original benchmark had incorrectly labeled as passing. Correcting these errors affected 40.9% of SWE-Bench Lite and 24.4% of SWE-Bench Verified leaderboard entries and changed 18 and 11 rankings respectively.\n",
+      "what_was_measured_or_examined": "The authors audited SWE-Bench test adequacy, generated additional tests, and re-evaluated agent-generated patches against stronger issue-related test oracles.\n",
+      "authors_interpretation": "The manually written tests used by SWE-Bench can be too narrow to reliably establish that an agent patch actually resolves the underlying issue; stronger test augmentation improves benchmark rigor.\n",
+      "scope": {
+        "population_or_domain": "AI coding agents evaluated on SWE-Bench Python software-engineering tasks",
+        "task_or_setting": "Generated patches tested against issue-specific executable test suites",
+        "model_or_tool": "UTGenerator/UTBoost plus SWE-Bench agent patches",
+        "time_context": "Published ACL 2025"
+      }
+    },
+    {
+      "blind_id": "B024",
+      "source_family_id": "S022",
+      "evidence_type": "experimental-result",
+      "source_statement": "Across five representative multi-agent-debate methods, nine benchmarks, and four foundation models, the paper reports that multi-agent debate often fails to outperform simpler single-agent baselines such as chain-of-thought and self-consistency while using substantially more inference-time computation. Heterogeneous-model variants improve several debate methods, but the improvement is not universal.\n",
+      "what_was_measured_or_examined": "Comparative benchmark performance, robustness, and inference efficiency of representative multi-agent debate protocols versus stronger single-agent baselines, plus homogeneous-versus-heterogeneous model configurations.\n",
+      "authors_interpretation": "The field has overvalued multi-agent debate partly because evaluations used weak baselines and narrow setups; model heterogeneity is a useful design variable but requires systematic evaluation.\n",
+      "scope": {
+        "population_or_domain": "LLM benchmark tasks across knowledge, reasoning, math/programming-style domains",
+        "task_or_setting": "Multi-agent debate/discussion at inference time",
+        "model_or_tool": "Four foundation-model backbones evaluated in v3",
+        "time_context": "arXiv v3, June 2025"
+      }
+    },
+    {
+      "blind_id": "B025",
+      "source_family_id": "S023",
+      "evidence_type": "framework",
+      "source_statement": "SWHID line qualifiers use one-based line numbers and inclusive line ranges within a content object.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "SWHID: Software Heritage identifiers, specification 1.2",
+        "time_context": "SWHID specification 1.2 plus acquired landing page; not ISO full text"
+      }
+    },
+    {
+      "blind_id": "B026",
+      "source_family_id": "S024",
+      "evidence_type": "experimental-result",
+      "source_statement": "The paper reports that the optimal policy automates cases where AI is confident and delegates uncertain cases to humans while disclosing the AI prediction. In the experiment, this Full Disclosure + Automation policy was statistically indistinguishable from a simpler policy that automated confident cases and sent the rest to humans without AI assistance; the authors characterize the incremental benefit of assisting humans with AI predictions beyond selective automation as negligible in this setting.\n",
+      "what_was_measured_or_examined": "A preregistered fact-checking experiment estimated human responses to AI probability assessments, then predicted and experimentally validated the performance of five human-AI allocation policies.\n",
+      "authors_interpretation": "Human-AI system design should choose automation, delegation, and disclosure policies based on the information structure and human behavioral response rather than assuming blanket AI assistance is optimal.\n",
+      "scope": {
+        "population_or_domain": "Online participants performing binary fact-checking/classification",
+        "task_or_setting": "AI probability predictions plus human private signals",
+        "model_or_tool": "Predictive AI used in the study; exact implementation should remain source-specific",
+        "time_context": "Working paper revised August 2026"
+      }
+    },
+    {
+      "blind_id": "B027",
+      "source_family_id": "S025",
+      "evidence_type": "framework",
+      "source_statement": "The CWLProv BagIt profile requires payload checksums in every manifest and does not permit consumers to assume content-derived filenames.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "CWLProv: workflow-run provenance profile",
+        "time_context": "845196b7c34a965b3c86dd4aaf25eaf1181c4fbc"
+      }
+    },
+    {
+      "blind_id": "B028",
+      "source_family_id": "S026",
+      "evidence_type": "framework",
+      "source_statement": "Nanopublication guidelines separate assertion content, assertion provenance and publication information into named RDF graphs.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "Nanopublication Guidelines",
+        "time_context": "working_draft URL; exact acquired HTML SHA-256, no immutable release identified"
+      }
+    },
+    {
+      "blind_id": "B029",
+      "source_family_id": "S027",
+      "evidence_type": "framework",
+      "source_statement": "The acquired GenAI inference-span convention marks input-message content as an opt-in attribute.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "execution tracing",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "OpenTelemetry GenAI Semantic Conventions",
+        "time_context": "94f432d7126f5884d30a2cdde6f4e89908ebb6fd"
+      }
+    },
+    {
+      "blind_id": "B030",
+      "source_family_id": "S028",
+      "evidence_type": "framework",
+      "source_statement": "RAGChecker exposes separate claim-extractor and checker configuration and selects an NLI, AlignScore or LLM checker in its constructor.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "RAGChecker: official implementation",
+        "time_context": "6091f08c00e676e87a970f2aeb4a23a484746348"
+      }
+    },
+    {
+      "blind_id": "B031",
+      "source_family_id": "S029",
+      "evidence_type": "framework",
+      "source_statement": "PROV-AGENT extends W3C PROV to integrate agent interactions with end-to-end workflow provenance using MCP concepts and data observability.",
+      "what_was_measured_or_examined": "Proposed provenance model and runtime system for scientific agentic workflows.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Proposed provenance model and runtime system for scientific agentic workflows.",
+        "model_or_tool": "PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows",
+        "time_context": "2508.02866v3"
+      }
+    },
+    {
+      "blind_id": "B032",
+      "source_family_id": "S030",
+      "evidence_type": "limitation",
+      "source_statement": "ECP explicitly limits its evidence to small deterministic curated ontology-driven pilots rather than arbitrary natural-language truth validation.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "Executable Claim Provenance for Agentic ML Research Artifacts",
+        "time_context": "08bf910909384c3cd52ca65f32d3a664b165e7f1"
+      }
+    },
+    {
+      "blind_id": "B033",
+      "source_family_id": "S031",
+      "evidence_type": "experimental-result",
+      "source_statement": "Across six model families and several tasks/languages, the authors find persistent self-bias: LLMs favor their own generations during evaluation. Self-refinement can improve fluency and understandability while further amplifying that bias instead of improving the task target. More accurate external feedback reduces bias and can improve downstream performance.\n",
+      "what_was_measured_or_examined": "Model evaluations of self-generated versus other-generated text and the effects of iterative self-feedback on translation, constrained generation, and mathematical reasoning.\n",
+      "authors_interpretation": "Self-feedback is not a neutral evaluator; models can optimize toward their own biased assessment unless supplied with a better external signal.\n",
+      "scope": {
+        "population_or_domain": "Six LLM families across bounded NLP/reasoning tasks",
+        "task_or_setting": "Self-evaluation and iterative self-refinement",
+        "model_or_tool": "GPT-4, GPT-3.5, Gemini, LLaMA2, Mixtral, DeepSeek",
+        "time_context": "ACL 2024"
+      }
+    },
+    {
+      "blind_id": "B034",
+      "source_family_id": "S032",
+      "evidence_type": "framework",
+      "source_statement": "OpenLineage distinguishes runtime RunEvents from design-time JobEvents and DatasetEvents that are not associated with a Run.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "Object Model | OpenLineage",
+        "time_context": "Object Model documentation; page displays 1.53.0; acquired HTML fingerprint"
+      }
+    },
+    {
+      "blind_id": "B035",
+      "source_family_id": "S033",
+      "evidence_type": "observational-result",
+      "source_statement": "In a staggered deployment covering 5,179 customer-support agents, access to a generative-AI assistant increased issues resolved per hour by 14% on average. The estimated gain was 34% for novice and lower-skilled workers, with minimal productivity impact for the most experienced and highly skilled workers.\n",
+      "what_was_measured_or_examined": "Workplace productivity measured primarily as successfully resolved customer issues per hour during the rollout of an AI assistant that suggested responses in live support chats.\n",
+      "authors_interpretation": "Generative AI may diffuse patterns associated with high-performing workers and compress some experience gaps.\n",
+      "scope": {
+        "population_or_domain": "5,179 customer-support agents",
+        "task_or_setting": "live customer-support chat",
+        "model_or_tool": "generative AI conversational assistant",
+        "time_context": "2023 working paper, revised November 2023"
+      }
+    },
+    {
+      "blind_id": "B036",
+      "source_family_id": "S018",
+      "evidence_type": "experimental-result",
+      "source_statement": "On a complex managerial task selected to be outside GPT-4's tested capability frontier, participants using AI were 19% less likely to produce a correct solution than participants working without AI.\n",
+      "what_was_measured_or_examined": "Correctness on a managerial strategy task with an objectively correct recommendation. The task was designed so that simply handing the instructions to the model would not reliably solve it.\n",
+      "authors_interpretation": "Knowledge workers can over-rely on AI when the location of the capability frontier is not obvious, degrading combined human-machine performance.\n",
+      "scope": {
+        "population_or_domain": "management consultants / knowledge workers",
+        "task_or_setting": "one complex managerial task selected as outside the frontier",
+        "model_or_tool": "GPT-4",
+        "time_context": "GPT-4-era capability boundary"
+      }
+    },
+    {
+      "blind_id": "B037",
+      "source_family_id": "S034",
+      "evidence_type": "framework",
+      "source_statement": "SodaMem source-span storage includes turn identity, character offsets, text hash and alignment-method/confidence fields.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "memory/state provenance",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "SodaMem: memory implementation",
+        "time_context": "5c953a105b1bd772e747a51d3cc5bb9a31e32c16"
+      }
+    },
+    {
+      "blind_id": "B038",
+      "source_family_id": "S035",
+      "evidence_type": "framework",
+      "source_statement": "RO-Crate describes research objects through a JSON-LD metadata document connecting data entities and contextual entities.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "research-compendium practice",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "RO-Crate Metadata Specification 1.2.0",
+        "time_context": "RO-Crate Metadata Specification 1.2.0 (Zenodo 13751027)"
+      }
+    },
+    {
+      "blind_id": "B039",
+      "source_family_id": "S036",
+      "evidence_type": "synthesis",
+      "source_statement": "The review synthesizes older human-automation research with newer GenAI studies into four recurring productivity-loss mechanisms: a shift from production to evaluation, unhelpful workflow restructuring, interruptions, and task-complexity polarization in which easy work gets easier while difficult work can become harder.\n",
+      "what_was_measured_or_examined": "Narrative review of established Human Factors literature plus emerging GenAI usability studies, with particular attention to programming and supporting examples from other domains.\n",
+      "authors_interpretation": "Many apparent GenAI usability problems are not wholly new; they resemble long-known ironies of automation. The paper recommends design responses including continuous feedback, personalization, ecological interface design, task stabilization, and clearer task allocation.\n",
+      "scope": {
+        "population_or_domain": "human-AI interaction; strongest GenAI evidence base in programming",
+        "task_or_setting": "multiple domains synthesized through Human Factors",
+        "model_or_tool": "various GenAI systems",
+        "time_context": "published 2024"
+      }
+    },
+    {
+      "blind_id": "B040",
+      "source_family_id": "S037",
+      "evidence_type": "framework",
+      "source_statement": "Flowcept documents mapping PROV-AGENT provenance into Workflow, Task and Blob/Object record types.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "Flowcept: runtime provenance for distributed scientific and AI workflows",
+        "time_context": "c000b10ea49659af6c5821b61918f3893bd46a92"
+      }
+    },
+    {
+      "blind_id": "B041",
+      "source_family_id": "S038",
+      "evidence_type": "framework",
+      "source_statement": "Web Annotation TextQuoteSelector identifies selected text using a required normalized exact quote and optional surrounding context.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "Web Annotation Data Model",
+        "time_context": "W3C Recommendation 2017-02-23"
+      }
+    },
+    {
+      "blind_id": "B042",
+      "source_family_id": "S039",
+      "evidence_type": "limitation",
+      "source_statement": "For the AgentDojo/AgentDyn summary, the abstract states 95.1% benign executions allowed, whereas the introduction states 95.4%; both passages report 94.3% of successful injections blocked.",
+      "what_was_measured_or_examined": "Comparison of the paper's abstract and introduction, not a recomputation of benchmark results.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Comparison of the paper's abstract and introduction, not a recomputation of benchmark results.",
+        "model_or_tool": "Agent-Sentry: Bounding LLM Agents via Execution Provenance",
+        "time_context": "2603.22868v2"
+      }
+    },
+    {
+      "blind_id": "B043",
+      "source_family_id": "S040",
+      "evidence_type": "survey-result",
+      "source_statement": "Microsoft's 2026 Work Trend Index presents a four-mode framework for AI work: asking, exploration, collaboration, and delegation. The report says what distinguishes its \"Frontier Professionals\" is not a single preferred mode but choosing modes intentionally based on the task. The broader survey covered 20,000 AI-using knowledge workers across 10 markets; 3,233 respondents met the report's Frontier Professional definition.\n",
+      "what_was_measured_or_examined": "A 20-minute online survey plus anonymized Microsoft 365 productivity signals. The four-mode placement itself is explicitly described as an illustrative conceptual framework informed by usage patterns and survey findings, not a quantitative data visualization.\n",
+      "authors_interpretation": "Effective AI use increasingly involves deciding when to ask, explore, collaborate, or delegate rather than treating AI as one generic assistant relationship.\n",
+      "scope": {
+        "population_or_domain": "20,000 AI-using knowledge workers across 10 markets",
+        "task_or_setting": "self-reported workplace AI use plus Microsoft 365 usage signals",
+        "model_or_tool": "Microsoft workplace AI ecosystem / GenAI broadly",
+        "time_context": "survey conducted February-April 2026"
+      }
+    },
+    {
+      "blind_id": "B044",
+      "source_family_id": "S041",
+      "evidence_type": "framework",
+      "source_statement": "The ARES scoring setup documents a human-annotated validation set of at least 50 examples, with several hundred preferred.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "ARES: official implementation",
+        "time_context": "c7c9018a755faf8347c4da415632bae1593ef104"
+      }
+    },
+    {
+      "blind_id": "B045",
+      "source_family_id": "S042",
+      "evidence_type": "framework",
+      "source_statement": "The workshop paper identifies an emerging research line in which GenAI supports cognition by acting antagonistically, as a provocateur or coach, or by prompting metacognitive reflection. It cites early empirical work in individual and collaborative contexts and frames this as a promising direction for protecting and augmenting human thought.\n",
+      "what_was_measured_or_examined": "Research agenda and literature map, not a new experiment.\n",
+      "authors_interpretation": "GenAI may be useful not only for producing content but for challenging assumptions, reframing problems, and supporting reflection.\n",
+      "scope": {
+        "population_or_domain": "human cognition and GenAI research",
+        "task_or_setting": "critical thinking, learning, creativity, sensemaking",
+        "model_or_tool": "GenAI broadly",
+        "time_context": "2025 workshop paper"
+      }
+    },
+    {
+      "blind_id": "B046",
+      "source_family_id": "S025",
+      "evidence_type": "framework",
+      "source_statement": "CWLProv separates execution-resource packaging, Research Object relationships and W3C PROV execution provenance into three profile parts.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "research-compendium practice",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "CWLProv: workflow-run provenance profile",
+        "time_context": "845196b7c34a965b3c86dd4aaf25eaf1181c4fbc"
+      }
+    },
+    {
+      "blind_id": "B047",
+      "source_family_id": "S001",
+      "evidence_type": "limitation",
+      "source_statement": "The limitations section states that its metrics do not distinguish RefChecker's Neutral and Contradiction outcomes when evaluating generated responses.",
+      "what_was_measured_or_examined": "Explicit limitation in Appendix H.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Explicit limitation in Appendix H.",
+        "model_or_tool": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+        "time_context": "2408.08067v2"
+      }
+    },
+    {
+      "blind_id": "B048",
+      "source_family_id": "S030",
+      "evidence_type": "framework",
+      "source_statement": "ECP represents report claims with typed fields including claim type, subject, relation, object and required evidence.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "Executable Claim Provenance for Agentic ML Research Artifacts",
+        "time_context": "08bf910909384c3cd52ca65f32d3a664b165e7f1"
+      }
+    },
+    {
+      "blind_id": "B049",
+      "source_family_id": "S043",
+      "evidence_type": "framework",
+      "source_statement": "The Trusty URI overview describes URIs containing a hash value for verifying the referenced resource.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "Trusty URIs",
+        "time_context": "acquired overview/example HTML; no immutable release identified"
+      }
+    },
+    {
+      "blind_id": "B050",
+      "source_family_id": "S044",
+      "evidence_type": "framework",
+      "source_statement": "OPMW represents both workflow templates and workflow execution traces.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "The OPMW-PROV Ontology",
+        "time_context": "OPMW-PROV ontology release 2014-12-22"
+      }
+    },
+    {
+      "blind_id": "B051",
+      "source_family_id": "S023",
+      "evidence_type": "framework",
+      "source_statement": "SWHID core identifiers bind software objects to cryptographic hashes with object-type-specific construction rules.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "SWHID: Software Heritage identifiers, specification 1.2",
+        "time_context": "SWHID specification 1.2 plus acquired landing page; not ISO full text"
+      }
+    },
+    {
+      "blind_id": "B052",
+      "source_family_id": "S004",
+      "evidence_type": "experimental-result",
+      "source_statement": "For the store-of-record LongMemEval-S configuration, SodaMem reports 464/500 (92.8%) as the best of N=3 runs, with a reported median accuracy of 90.6%.",
+      "what_was_measured_or_examined": "Reported best-of-three store-of-record LongMemEval-S accuracy and reported median across the three runs.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Reported best-of-three store-of-record LongMemEval-S accuracy and reported median across the three runs.",
+        "model_or_tool": "SodaMem: Evidence-Grounded Temporal Graph Memory for LLM Agents",
+        "time_context": "2608.08055v1"
+      }
+    },
+    {
+      "blind_id": "B053",
+      "source_family_id": "S006",
+      "evidence_type": "framework",
+      "source_statement": "ARES incorporates a human-annotated sample through prediction-powered inference to mitigate judge prediction error and provide uncertainty estimates.",
+      "what_was_measured_or_examined": "Prediction-powered evaluation protocol; not human-free verification.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Prediction-powered evaluation protocol; not human-free verification.",
+        "model_or_tool": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "time_context": "2024.naacl-long.20"
+      }
+    },
+    {
+      "blind_id": "B054",
+      "source_family_id": "S045",
+      "evidence_type": "experimental-result",
+      "source_statement": "CriticBench evaluates 17 LLMs across 15 datasets in five reasoning domains and finds generation, critique, and correction capabilities related but non-identical. Critique-focused training improves critique performance; correction effectiveness varies by task; and inter-model patterns show stronger models usually critique weaker models better while weaker models can sometimes outperform stronger models at self-critique.\n",
+      "what_was_measured_or_examined": "Correctness on the same underlying problems when models generate answers, critique reasoning, and correct errors, including cross-model reviewer/producer pairings.\n",
+      "authors_interpretation": "Critical reasoning should be evaluated independently rather than inferred from general generation performance.\n",
+      "scope": {
+        "population_or_domain": "15 reasoning datasets across math, commonsense, symbolic, coding, and algorithmic tasks",
+        "task_or_setting": "Generation/critique/correction benchmark",
+        "model_or_tool": "17 LLMs evaluated in 2024",
+        "time_context": "Findings of ACL 2024"
+      }
+    },
+    {
+      "blind_id": "B055",
+      "source_family_id": "S046",
+      "evidence_type": "framework",
+      "source_statement": "VeriGraph defines structural traceability through graph reachability from raw sources to terminal claims, while assessing semantic support separately through claim-level evidence evaluation.",
+      "what_was_measured_or_examined": "Framework's explicit separation of graph connectivity and semantic assessment.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Framework's explicit separation of graph connectivity and semantic assessment.",
+        "model_or_tool": "VeriGraph: Towards Verifiable Data-Analytic Agents",
+        "time_context": "2606.16603v1"
+      }
+    },
+    {
+      "blind_id": "B056",
+      "source_family_id": "S047",
+      "evidence_type": "framework",
+      "source_statement": "in-toto Test Result v0.1 models one test-suite invocation and can include results for multiple individual tests.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "in-toto Predicate type: Test Result",
+        "time_context": "Test Result v0.1.0 at 2dcd055e9f72e746687c306e35f4e59720ff45be"
+      }
+    },
+    {
+      "blind_id": "B057",
+      "source_family_id": "S048",
+      "evidence_type": "framework",
+      "source_statement": "FActScore implementation applies a gamma-dependent fact-count penalty to supported-fact precision when gamma is enabled.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "FActScore: official implementation",
+        "time_context": "f28272deffcf33efc1f1117d5479c10bb75221a9"
+      }
+    },
+    {
+      "blind_id": "B058",
+      "source_family_id": "S049",
+      "evidence_type": "framework",
+      "source_statement": "FEVER annotates claims as supported, refuted, or not enough information; supported and refuted judgments are accompanied by evidential sentences.",
+      "what_was_measured_or_examined": "Dataset annotation protocol for claims generated by modifying Wikipedia sentences.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Dataset annotation protocol for claims generated by modifying Wikipedia sentences.",
+        "model_or_tool": "FEVER: a Large-scale Dataset for Fact Extraction and VERification",
+        "time_context": "N18-1074"
+      }
+    },
+    {
+      "blind_id": "B059",
+      "source_family_id": "S019",
+      "evidence_type": "experimental-result",
+      "source_statement": "In a within-subjects study with 26 researchers doing two scholarly editing tasks, the authors report lower trust with PaperTrail than a baseline but no corresponding behavioral change in continued reliance on generated edits.",
+      "what_was_measured_or_examined": "Within-subjects user study; trust and reliance are distinct reported outcomes.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Within-subjects user study; trust and reliance are distinct reported outcomes.",
+        "model_or_tool": "PaperTrail: A Claim-Evidence Interface for Grounding Provenance in LLM-based Scholarly Q&A",
+        "time_context": "2602.21045v1"
+      }
+    },
+    {
+      "blind_id": "B060",
+      "source_family_id": "S016",
+      "evidence_type": "experimental-result",
+      "source_statement": "In NoisyBench's agentic comparisons, tools improve performance in clean conditions but agentic workflows perform worse than their underlying reasoning-model baselines under several noisy conditions. The authors attribute this to overtrust in tool/context signals, error propagation through multi-step planning, and contaminated tool routing that accumulates additional irrelevant information.\n",
+      "what_was_measured_or_examined": "Base reasoning-model performance versus agentic tool-using workflows under clean and noisy context conditions.\n",
+      "authors_interpretation": "Agentic scaffolding can magnify contextual-noise failures because erroneous partial hypotheses and tool outputs are reintroduced into later planning steps.\n",
+      "scope": {
+        "population_or_domain": "NoisyBench agentic benchmark conditions",
+        "task_or_setting": "Tool-using multi-step workflows",
+        "model_or_tool": "Qwen/DeepSeek reasoning backbones in the uploaded study",
+        "time_context": "arXiv v1 January 2026"
+      }
+    },
+    {
+      "blind_id": "B061",
+      "source_family_id": "S050",
+      "evidence_type": "experimental-result",
+      "source_statement": "The paper calibrates when an LLM judge should be trusted versus abstain/escalate. On a ChatArena subset, its cascade achieves over 80% agreement with human preferences while evaluating 79.1% of samples without abstention; 88.1% of those covered samples are handled by cheaper Mistral-7B or GPT-3.5 judges rather than GPT-4.\n",
+      "what_was_measured_or_examined": "Human-agreement risk and coverage under confidence-calibrated selective evaluation, including cascades from weaker judges to stronger judges.\n",
+      "authors_interpretation": "Automated evaluation should treat uncertainty as a routing decision rather than forcing a verdict from every judge.\n",
+      "scope": {
+        "population_or_domain": "Pairwise preference evaluation, including summarization and chatbot-response comparison",
+        "task_or_setting": "LLM-as-a-judge with calibration and abstention",
+        "model_or_tool": "Mistral-7B, GPT-3.5, GPT-4 cascade among evaluated judges",
+        "time_context": "arXiv 2024"
+      }
+    },
+    {
+      "blind_id": "B062",
+      "source_family_id": "S051",
+      "evidence_type": "framework",
+      "source_statement": "in-toto Link v0.3 models one supply-chain step with product subjects and input materials.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "in-toto Predicate type: Link",
+        "time_context": "Link v0.3 at 2dcd055e9f72e746687c306e35f4e59720ff45be"
+      }
+    },
+    {
+      "blind_id": "B063",
+      "source_family_id": "S014",
+      "evidence_type": "framework",
+      "source_statement": "The implementation describes JSONL persistence for operational and cognitive events and primarily OpenTelemetry export for contextual events, with optional local mirroring.",
+      "what_was_measured_or_examined": "Implementation description under Log Schema and Local Sinks.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "execution tracing",
+        "task_or_setting": "Implementation description under Log Schema and Local Sinks.",
+        "model_or_tool": "AgentTrace: A Structured Logging Framework for Agent System Observability",
+        "time_context": "2602.10133v1"
+      }
+    },
+    {
+      "blind_id": "B064",
+      "source_family_id": "S052",
+      "evidence_type": "framework",
+      "source_statement": "Google's prompting guide teaches Persona, Task, Context, and Format as four basic prompt components and separately recommends specificity, constraints, iteration, conversational refinement, use of personal documents, and reviewing outputs for clarity, relevance, and accuracy before use.\n",
+      "what_was_measured_or_examined": "Instructional guidance and role-based examples, not an experiment.\n",
+      "authors_interpretation": "Better prompting is treated as a learnable conversational skill rather than a single perfect-prompt formula.\n",
+      "scope": {
+        "population_or_domain": "general Google Workspace users",
+        "task_or_setting": "prompting across workplace roles",
+        "model_or_tool": "Gemini / Google Workspace",
+        "time_context": "current guide in project corpus"
+      }
+    },
+    {
+      "blind_id": "B065",
+      "source_family_id": "S003",
+      "evidence_type": "observational-result",
+      "source_statement": "In the report's selected successful cases, escalation-based models in which AI handled 80%+ autonomously and humans reviewed exceptions showed a reported median productivity gain of 71%, versus 30% for approval models where humans reviewed every output. The authors explicitly note that this partly reflects task selection: escalation was used for high-volume, recoverable work while approval/collaboration served higher-stakes or regulated work.\n",
+      "what_was_measured_or_examined": "Cross-case classification of human-in-the-loop patterns and reported productivity outcomes among successful enterprise deployments.\n",
+      "authors_interpretation": "Human oversight should be designed around error tolerance, regulation, and task complexity rather than treated as a universal constant.\n",
+      "scope": {
+        "population_or_domain": "selected successful enterprise AI deployments",
+        "task_or_setting": "mixed enterprise workflows",
+        "model_or_tool": "mixed systems",
+        "time_context": "2025-2026 deployments"
+      }
+    },
+    {
+      "blind_id": "B066",
+      "source_family_id": "S053",
+      "evidence_type": "framework",
+      "source_statement": "F(AI)2R proposes an AI-assisted authoring pass and a separate machine-readable audit pass recording artifact production provenance.",
+      "what_was_measured_or_examined": "Method proposal demonstrated through production of the paper itself.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "research-compendium practice",
+        "task_or_setting": "Method proposal demonstrated through production of the paper itself.",
+        "model_or_tool": "F(AI)2R: Who Did What, and Who Checked? Verifiable AI Provenance as an Executable Skill",
+        "time_context": "2607.25637v2"
+      }
+    },
+    {
+      "blind_id": "B067",
+      "source_family_id": "S004",
+      "evidence_type": "limitation",
+      "source_statement": "The limitations section explicitly disclaims a unified rerun of baselines and describes many peer cost figures as reconstructed, order-of-magnitude estimates.",
+      "what_was_measured_or_examined": "Authors' disclosure of comparison provenance.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Authors' disclosure of comparison provenance.",
+        "model_or_tool": "SodaMem: Evidence-Grounded Temporal Graph Memory for LLM Agents",
+        "time_context": "2608.08055v1"
+      }
+    },
+    {
+      "blind_id": "B068",
+      "source_family_id": "S054",
+      "evidence_type": "framework",
+      "source_statement": "The authors argue that GenAI use creates metacognitive demands around understanding and expressing goals, decomposing tasks, evaluating outputs, calibrating confidence, deciding whether and how to rely on AI, and adapting workflows when the current strategy is not working.\n",
+      "what_was_measured_or_examined": "Conceptual synthesis drawing on psychology, cognitive science, prior GenAI user studies, and HCI research.\n",
+      "authors_interpretation": "GenAI usability can be improved either by strengthening users' metacognitive abilities or by designing systems that reduce unnecessary metacognitive burden through better support, explainability, and customizability.\n",
+      "scope": {
+        "population_or_domain": "general GenAI users; examples drawn from multiple domains",
+        "task_or_setting": "prompting, evaluation, reliance, and workflow integration",
+        "model_or_tool": "GenAI systems broadly",
+        "time_context": "published 2024"
+      }
+    },
+    {
+      "blind_id": "B069",
+      "source_family_id": "S055",
+      "evidence_type": "framework",
+      "source_statement": "PROV-O provides qualified relations for describing additional aspects of provenance relationships.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "PROV-O: The PROV Ontology",
+        "time_context": "W3C Recommendation 2013-04-30"
+      }
+    },
+    {
+      "blind_id": "B070",
+      "source_family_id": "S004",
+      "evidence_type": "framework",
+      "source_statement": "SodaMem's FactEvents retain provenance spans, mention time, occurrence time and validity, with supersedes/contradicts/updates relations.",
+      "what_was_measured_or_examined": "Evidence-grounded temporal memory design.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "memory/state provenance",
+        "task_or_setting": "Evidence-grounded temporal memory design.",
+        "model_or_tool": "SodaMem: Evidence-Grounded Temporal Graph Memory for LLM Agents",
+        "time_context": "2608.08055v1"
+      }
+    },
+    {
+      "blind_id": "B071",
+      "source_family_id": "S056",
+      "evidence_type": "experimental-result",
+      "source_statement": "DELEGATE-52 evaluates 19 LLMs on repeated document-editing workflows across 52 professional domains. The authors report that even frontier models including Gemini 3.1 Pro, Claude 4.6 Opus, and GPT-5.4 corrupt an average of roughly 25% of document content by the end of long workflows. Agentic tool use does not eliminate the problem, and degradation worsens with document size, interaction length, and distractor files.\n",
+      "what_was_measured_or_examined": "Fidelity of structured/textual work artifacts as models execute sequences of requested edits, restorations, and transformations over twenty interactions.\n",
+      "authors_interpretation": "Current LLMs are not reliable unattended delegates for long document workflows because sparse errors silently compound across repeated edits.\n",
+      "scope": {
+        "population_or_domain": "52 professional document/work-artifact domains",
+        "task_or_setting": "20-interaction delegated editing sequences",
+        "model_or_tool": "19 LLMs including frontier 2026 models",
+        "time_context": "arXiv v1 April 2026; preprint under review"
+      }
+    },
+    {
+      "blind_id": "B072",
+      "source_family_id": "S038",
+      "evidence_type": "framework",
+      "source_statement": "Web Annotation TextPositionSelector represents text selections with an inclusive start and exclusive end position.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "Web Annotation Data Model",
+        "time_context": "W3C Recommendation 2017-02-23"
+      }
+    },
+    {
+      "blind_id": "B073",
+      "source_family_id": "S057",
+      "evidence_type": "experimental-result",
+      "source_statement": "STALE evaluates 400 expert-validated implicit-conflict scenarios with 1,200 queries probing State Resolution, Premise Resistance, and Implicit Policy Adaptation. The paper reports a persistent gap between finding updated evidence and actually acting on it: evaluated systems frequently accept outdated premises embedded in later queries, and the best evaluated model achieves only 55.2% overall accuracy in the benchmark.\n",
+      "what_was_measured_or_examined": "Long-term-memory behavior when later observations implicitly invalidate earlier memories, including downstream questions that presuppose outdated state.\n",
+      "authors_interpretation": "Robust agent memory requires active state adjudication/revision rather than passive accumulation plus retrieval.\n",
+      "scope": {
+        "population_or_domain": "400 curated everyday-state conflict scenarios; 1,200 queries; 100+ topics",
+        "task_or_setting": "Persistent-memory conflict and downstream premise testing",
+        "model_or_tool": "Frontier LLMs and memory frameworks evaluated in the paper",
+        "time_context": "arXiv v1 May 2026"
+      }
+    },
+    {
+      "blind_id": "B074",
+      "source_family_id": "S058",
+      "evidence_type": "experimental-result",
+      "source_statement": "In a preregistered field experiment with 776 Procter & Gamble professionals, individuals using GenAI produced solutions at a quality level comparable to two-person teams without AI. AI users also produced solutions that crossed normal R&D/commercial functional boundaries more than workers without AI.\n",
+      "what_was_measured_or_examined": "A 2x2 design comparing individuals versus two-person cross-functional teams, each with or without GenAI, on real product-innovation challenges tied to participants' business units.\n",
+      "authors_interpretation": "GenAI can replicate some performance and expertise-sharing benefits traditionally attributed to human teamwork.\n",
+      "scope": {
+        "population_or_domain": "776 experienced P&G professionals in R&D and Commercial roles",
+        "task_or_setting": "new-product-development challenges",
+        "model_or_tool": "GenAI used in the experiment",
+        "time_context": "working paper published 2025"
+      }
+    },
+    {
+      "blind_id": "B075",
+      "source_family_id": "S059",
+      "evidence_type": "framework",
+      "source_statement": "Graphiti EntityEdge stores source episode references alongside validity and invalidation timestamps.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "memory/state provenance",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "Graphiti: temporal context graphs",
+        "time_context": "547422865cca9fb5a82915c074d899428c145ff4"
+      }
+    },
+    {
+      "blind_id": "B076",
+      "source_family_id": "S060",
+      "evidence_type": "framework",
+      "source_statement": "Ragas SingleTurnSample represents retrieved contexts separately from reference contexts and generated response separately from reference answer.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "Ragas evaluation toolkit",
+        "time_context": "298b68274234c060deacab3cf5fb52aa3a20e885"
+      }
+    },
+    {
+      "blind_id": "B077",
+      "source_family_id": "S061",
+      "evidence_type": "framework",
+      "source_statement": "MemIR represents memory using distinct grounded-atom roles for raw evidence, retrieval cues and claims, with factual authorization restricted to supported claim atoms.",
+      "what_was_measured_or_examined": "Typed memory representation proposed for long-term agents.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "memory/state provenance",
+        "task_or_setting": "Typed memory representation proposed for long-term agents.",
+        "model_or_tool": "Mitigating Provenance-Role Collapse in Long-Term Agents via Typed Memory Representation",
+        "time_context": "2605.25869v1"
+      }
+    },
+    {
+      "blind_id": "B078",
+      "source_family_id": "S062",
+      "evidence_type": "framework",
+      "source_statement": "The OpenTelemetry overview describes correlating traces, metrics and logs through shared context.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "execution tracing",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "OpenTelemetry",
+        "time_context": "acquired overview HTML; no immutable release identified"
+      }
+    },
+    {
+      "blind_id": "B079",
+      "source_family_id": "S015",
+      "evidence_type": "limitation",
+      "source_statement": "The limitations section identifies people biographies and Wikipedia as the main experimental setting; broader-domain applicability is not established by that main evaluation.",
+      "what_was_measured_or_examined": "Authors' explicit experimental-scope limitation, with broader proof-of-concept work discussed separately.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Authors' explicit experimental-scope limitation, with broader proof-of-concept work discussed separately.",
+        "model_or_tool": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+        "time_context": "2305.14251v2"
+      }
+    },
+    {
+      "blind_id": "B080",
+      "source_family_id": "S053",
+      "evidence_type": "framework",
+      "source_statement": "F(AI)2R specifies verification rungs that only humans may grant rather than allowing the agent to grant them.",
+      "what_was_measured_or_examined": "Normative protocol rule in the proposed method, not a measured assurance level.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Normative protocol rule in the proposed method, not a measured assurance level.",
+        "model_or_tool": "F(AI)2R: Who Did What, and Who Checked? Verifiable AI Provenance as an Executable Skill",
+        "time_context": "2607.25637v2"
+      }
+    },
+    {
+      "blind_id": "B081",
+      "source_family_id": "S063",
+      "evidence_type": "experimental-result",
+      "source_statement": "On 492 AI-generated HumanEval code blocks, with problem descriptions included, GPT-4o correctly classified code correctness 68.50% of the time and repaired faulty code 67.83% of the time; Gemini 2.0 Flash reached 63.89% and 54.26% respectively. Performance declined without problem descriptions and differed on 164 canonical solutions.\n",
+      "what_was_measured_or_examined": "LLM approval/rejection of code against unit-test-derived labels and whether proposed corrections subsequently pass the same test suite.\n",
+      "authors_interpretation": "LLM review can assist code review but is unreliable for full automation; the authors recommend a human-in-the-loop process.\n",
+      "scope": {
+        "population_or_domain": "HumanEval-style Python code blocks",
+        "task_or_setting": "Automated code approval and repair",
+        "model_or_tool": "GPT-4o; Gemini 2.0 Flash",
+        "time_context": "arXiv v1 May 2025"
+      }
+    },
+    {
+      "blind_id": "B082",
+      "source_family_id": "S064",
+      "evidence_type": "framework",
+      "source_statement": "MLflow dataset documentation distinguishes dataset name, digest, source, schema and profile metadata.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "ML Dataset Tracking | MLflow AI Platform",
+        "time_context": "latest documentation snapshot; exact release not identified"
+      }
+    },
+    {
+      "blind_id": "B083",
+      "source_family_id": "S027",
+      "evidence_type": "framework",
+      "source_statement": "The acquired GenAI span convention recommends covering a logical operation including all automatic retries within one span.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "execution tracing",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "OpenTelemetry GenAI Semantic Conventions",
+        "time_context": "94f432d7126f5884d30a2cdde6f4e89908ebb6fd"
+      }
+    },
+    {
+      "blind_id": "B084",
+      "source_family_id": "S033",
+      "evidence_type": "observational-result",
+      "source_statement": "During periods when the AI system stopped supplying suggestions, previously exposed workers still performed above their pre-AI baseline. The gains during outages were larger among workers with more prior exposure to the assistant or higher adherence to its recommendations.\n",
+      "what_was_measured_or_examined": "Worker productivity during software outages, using prior exposure and recommendation adherence to investigate whether benefits persisted when AI assistance temporarily disappeared.\n",
+      "authors_interpretation": "The pattern is suggestive evidence that workers learned from the AI rather than receiving only transient output assistance.\n",
+      "scope": {
+        "population_or_domain": "customer-support agents",
+        "task_or_setting": "support chats during assistant outages",
+        "model_or_tool": "workplace generative-AI assistant",
+        "time_context": "2023"
+      }
+    },
+    {
+      "blind_id": "B085",
+      "source_family_id": "S065",
+      "evidence_type": "framework",
+      "source_statement": "PROV-CONSTRAINTS defines validation intended to ensure that a PROV instance represents a consistent history.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "Constraints of the PROV Data Model",
+        "time_context": "W3C Recommendation 2013-04-30"
+      }
+    },
+    {
+      "blind_id": "B086",
+      "source_family_id": "S066",
+      "evidence_type": "framework",
+      "source_statement": "CiTO defines a citation relation for a citing entity disagreeing with statements, ideas or conclusions in a cited entity.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evidence semantics",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "CiTO, the Citation Typing Ontology",
+        "time_context": "CiTO 2.9.0 ontology plus acquired landing page"
+      }
+    },
+    {
+      "blind_id": "B087",
+      "source_family_id": "S067",
+      "evidence_type": "framework",
+      "source_statement": "in-toto Statement v1 binds attestations to subject artifacts matched by digest and identifies the predicate type.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "in-toto Statement layer specification",
+        "time_context": "Statement v1 at 2dcd055e9f72e746687c306e35f4e59720ff45be"
+      }
+    },
+    {
+      "blind_id": "B088",
+      "source_family_id": "S049",
+      "evidence_type": "experimental-result",
+      "source_statement": "The paper reports best baseline accuracy of 31.87% when claim labeling must include correct evidence, compared with 50.91% when evidence is ignored.",
+      "what_was_measured_or_examined": "Reported baseline pipeline evaluation, not current-system performance.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Reported baseline pipeline evaluation, not current-system performance.",
+        "model_or_tool": "FEVER: a Large-scale Dataset for Fact Extraction and VERification",
+        "time_context": "N18-1074"
+      }
+    },
+    {
+      "blind_id": "B089",
+      "source_family_id": "S047",
+      "evidence_type": "framework",
+      "source_statement": "in-toto Test Result requires both the run result and the configuration used for the test invocation.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "evaluation/verification",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "in-toto Predicate type: Test Result",
+        "time_context": "Test Result v0.1.0 at 2dcd055e9f72e746687c306e35f4e59720ff45be"
+      }
+    },
+    {
+      "blind_id": "B090",
+      "source_family_id": "S046",
+      "evidence_type": "framework",
+      "source_statement": "VeriGraph's heterogeneous evidence DAG connects raw data, interpreter variables, computed results and natural-language claims through computational, grounding and derivational expansion.",
+      "what_was_measured_or_examined": "Neuro-symbolic data-analytic agent architecture, not a general research-ledger standard.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Neuro-symbolic data-analytic agent architecture, not a general research-ledger standard.",
+        "model_or_tool": "VeriGraph: Towards Verifiable Data-Analytic Agents",
+        "time_context": "2606.16603v1"
+      }
+    },
+    {
+      "blind_id": "B091",
+      "source_family_id": "S068",
+      "evidence_type": "framework",
+      "source_statement": "MLflow Tracking organizes execution metadata and output artifacts around runs.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "execution tracing",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "ML Experiment Tracking | MLflow AI Platform",
+        "time_context": "latest documentation snapshot; exact release not identified"
+      }
+    },
+    {
+      "blind_id": "B092",
+      "source_family_id": "S069",
+      "evidence_type": "framework",
+      "source_statement": "The acquired ro-crate-py implementation defaults metadata to RO-Crate 1.2 and enumerates supported 1.0, 1.1 and 1.2 variants.",
+      "what_was_measured_or_examined": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "research-compendium practice",
+        "task_or_setting": "Static targeted reading at the acquired immutable commit; not runtime verification or a whole-repository audit.",
+        "model_or_tool": "ro-crate-py: Research Object Crate library",
+        "time_context": "05effe591443934e48e3fe59c53d7bc01a3334e0"
+      }
+    },
+    {
+      "blind_id": "B093",
+      "source_family_id": "S061",
+      "evidence_type": "limitation",
+      "source_statement": "MemIR's limitations section says complex cross-claim reasoning remains heavily dependent on the downstream generation model.",
+      "what_was_measured_or_examined": "Authors' stated limitation of the proposed representation.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "memory/state provenance",
+        "task_or_setting": "Authors' stated limitation of the proposed representation.",
+        "model_or_tool": "Mitigating Provenance-Role Collapse in Long-Term Agents via Typed Memory Representation",
+        "time_context": "2605.25869v1"
+      }
+    },
+    {
+      "blind_id": "B094",
+      "source_family_id": "S070",
+      "evidence_type": "experimental-result",
+      "source_statement": "The experiment included 227 professional radiologists recruited through teleradiology companies. AI assistance did not improve average diagnostic quality even though the AI predictions were more accurate than 78% of participants; contextual clinical history did improve diagnostic quality. The paper attributes the unrealized AI gains to a mix of underweighting AI and neglecting dependence between human and AI signals. Under the estimated environment, the majority of cases are optimally assigned either to a radiologist or the AI alone rather than routinely to a radiologist with AI assistance.\n",
+      "what_was_measured_or_examined": "Professional radiologists diagnosed retrospective patient cases under experimentally varied access to chest X-rays, AI pathology probabilities, and contextual clinical-history information. Performance was compared to an aggregated diagnostic standard produced by five highly experienced board-certified radiologists.\n",
+      "authors_interpretation": "Human-AI complementarity depends not only on each side's raw accuracy but on whether humans correctly combine correlated information sources. When that combination is biased, selective delegation can dominate blanket assistance.\n",
+      "scope": {
+        "population_or_domain": "227 professional radiologists",
+        "task_or_setting": "Retrospective chest-X-ray diagnostic decisions with AI predictions and contextual clinical information",
+        "model_or_tool": "Neural-net image classifier based on Irvin et al. (2019), trained on roughly 250,000 labeled X-rays",
+        "time_context": "NBER working paper revised August 2026"
+      }
+    },
+    {
+      "blind_id": "B095",
+      "source_family_id": "S071",
+      "evidence_type": "framework",
+      "source_statement": "SLSA provenance separates buildDefinition inputs from runDetails for the particular build execution.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "SLSA v1.1: Provenance",
+        "time_context": "SLSA specification v1.1 provenance page (retired); predicate https://slsa.dev/provenance/v1"
+      }
+    },
+    {
+      "blind_id": "B096",
+      "source_family_id": "S072",
+      "evidence_type": "framework",
+      "source_statement": "PROV-JSON describes a compact JSON representation of PROV designed for efficient access to provenance information.",
+      "what_was_measured_or_examined": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "provenance/lineage",
+        "task_or_setting": "Targeted reading of the acquired specification/documentation passage; no implementation conformance or empirical test.",
+        "model_or_tool": "The PROV-JSON Serialization",
+        "time_context": "W3C Member Submission 2013-04-24"
+      }
+    },
+    {
+      "blind_id": "B097",
+      "source_family_id": "S073",
+      "evidence_type": "experimental-result",
+      "source_statement": "Across 29 tasks and two OpenAI judge models, repeated pairwise preferences flip 13.6% on average; 28% of questions exceed a 20% flip rate and one reaches 56%. Cross-judge agreement is 76% (kappa 0.51), semantically equivalent prompt templates change majority outcomes in 25% of tested cases, and deterministic decoding reduces but does not eliminate inconsistency. In this dataset, 11 repeated trials are needed on average to recover the 50-trial reference majority with 95% probability.\n",
+      "what_was_measured_or_examined": "Fifty repeated pairwise and pointwise evaluation trials under fixed candidate responses, plus prompt-template, temperature, and order sensitivity analyses.\n",
+      "authors_interpretation": "High-stakes LLM judging should report uncertainty and use repeated/aggregated evaluation rather than treating a single stochastic verdict as a stable measurement.\n",
+      "scope": {
+        "population_or_domain": "29 evaluation tasks across 10 categories",
+        "task_or_setting": "LLM-as-a-judge pairwise/pointwise evaluation",
+        "model_or_tool": "GPT-4o-mini and GPT-4.1-mini",
+        "time_context": "arXiv v1 April 2026"
+      }
+    },
+    {
+      "blind_id": "B098",
+      "source_family_id": "S039",
+      "evidence_type": "framework",
+      "source_statement": "Agent-Sentry describes a three-layer runtime defense: provenance/structure classification, sensitive-argument allowlist checks, and an LLM judge for residual ambiguous actions.",
+      "what_was_measured_or_examined": "Runtime enforcement system learned from legitimate executions and tested on agent attack benchmarks.",
+      "authors_interpretation": "Not separately imported as an established conclusion. The source-statement field identifies reported observations or proposed rules; see source for broader interpretation.",
+      "scope": {
+        "population_or_domain": "integrity/attestation",
+        "task_or_setting": "Runtime enforcement system learned from legitimate executions and tested on agent attack benchmarks.",
+        "model_or_tool": "Agent-Sentry: Bounding LLM Agents via Execution Provenance",
+        "time_context": "2603.22868v2"
+      }
+    }
+  ]
+}
