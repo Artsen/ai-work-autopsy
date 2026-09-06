@@ -1,0 +1,28 @@
+experiment: REV-0013
+harness_version: v0.1-review-reuse
+model: gpt-5.6-sol
+reasoning_effort: high
+service_tier: default
+max_output_tokens: 24000
+store: false
+truncation: disabled
+trials_per_condition: 1
+random_seed: 70013
+
+developer_message_path: reviews/REV-0013-dec-0007-scoped-state-review/developer-v1.md
+blind_stimulus_path: reviews/REV-0013-dec-0007-scoped-state-review/blind-stimulus-v1.md
+informed_appendix_path: reviews/REV-0013-dec-0007-scoped-state-review/informed-appendix-v1.md
+results_root: reviews/REV-0013-dec-0007-scoped-state-review/results/api
+
+conditions:
+  blind:
+    include_informed_appendix: false
+  informed:
+    include_informed_appendix: true
+
+pricing:
+  status: informational_only
+  note: >
+    Replacement run after the first REV-0013 run was invalid because the informed response exhausted
+    the 10,000-token output ceiling. Prompts, model, reasoning effort, statelessness, trial count, seed,
+    storage policy, and conditions are unchanged; only the execution ceiling is raised to 24,000 tokens.
