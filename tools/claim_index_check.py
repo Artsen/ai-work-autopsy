@@ -2,9 +2,9 @@
 """Deterministically validate the human-facing claim ledger index.
 
 Claim records are canonical. `research/claims/README.md` is a convenience index,
-so its IDs, statuses, and confidence values must agree with the structured claim
-records. The prose claim summary in the table is intentionally not compared:
-it is a human-facing compression, not duplicated canonical claim text.
+so its IDs and statuses must agree with the structured claim records. The prose
+claim summary in the table is intentionally not compared: it is a human-facing
+compression, not duplicated canonical claim text.
 """
 
 from __future__ import annotations
@@ -21,14 +21,13 @@ import yaml
 YAML_FENCE = re.compile(r"```ya?ml\s*\n(.*?)\n```", re.IGNORECASE | re.DOTALL)
 CLAIM_ID = re.compile(r"^CLM-\d{4,}$")
 CLAIM_ROW = re.compile(
-    r"^\|\s*(CLM-\d{4,})\s*\|\s*(.*?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$"
+    r"^\|\s*(CLM-\d{4,})\s*\|\s*(.*?)\s*\|\s*([^|]+?)\s*\|\s*$"
 )
 
 
 @dataclass(frozen=True)
 class ClaimState:
     status: str
-    confidence: str
 
 
 @dataclass(frozen=True)
@@ -66,10 +65,7 @@ def load_claim_states(root: Path) -> dict[str, ClaimState]:
             raise ValueError(f"{path}: invalid or missing claim id {claim_id!r}")
         if claim_id in states:
             raise ValueError(f"duplicate claim id {claim_id}")
-        states[claim_id] = ClaimState(
-            status=str(data.get("status", "")).strip(),
-            confidence=str(data.get("confidence", "")).strip(),
-        )
+        states[claim_id] = ClaimState(status=str(data.get("status", "")).strip())
     return states
 
 
@@ -84,11 +80,11 @@ def load_index_states(root: Path) -> tuple[dict[str, ClaimState], list[IndexIssu
         match = CLAIM_ROW.match(line)
         if not match:
             continue
-        claim_id, _summary, status, confidence = match.groups()
+        claim_id, _summary, status = match.groups()
         if claim_id in states:
             issues.append(IndexIssue("DUPLICATE_CLAIM_INDEX_ROW", f"duplicate row for {claim_id}"))
             continue
-        states[claim_id] = ClaimState(status=status.strip(), confidence=confidence.strip())
+        states[claim_id] = ClaimState(status=status.strip())
     return states, issues
 
 
@@ -109,13 +105,6 @@ def check_claim_index(root: Path) -> list[IndexIssue]:
                 IndexIssue(
                     "CLAIM_INDEX_STATUS_MISMATCH",
                     f"{claim_id}: index status {found.status!r} != record status {expected.status!r}",
-                )
-            )
-        if expected.confidence != found.confidence:
-            issues.append(
-                IndexIssue(
-                    "CLAIM_INDEX_CONFIDENCE_MISMATCH",
-                    f"{claim_id}: index confidence {found.confidence!r} != record confidence {expected.confidence!r}",
                 )
             )
     return issues

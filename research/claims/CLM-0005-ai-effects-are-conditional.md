@@ -17,7 +17,6 @@ scope: >
   performance; they are not treated as one common outcome variable. This is not a claim that the same allocation rule
   applies across domains, that capability frontiers are easy to observe prospectively, or that worker experience is a
   universal moderator of AI value.
-confidence: medium
 
 supporting_evidence:
   - EVD-0001

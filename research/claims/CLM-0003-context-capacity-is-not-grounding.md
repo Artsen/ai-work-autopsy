@@ -15,7 +15,6 @@ scope: >
   conflict benchmark represented by EVD-0010 and EVD-0024 through EVD-0026. This does not claim that real accumulated
   project state was directly studied, that context quantity is a common causal variable, that current models share identical
   positional behavior, or that one context-management intervention solves all of the observed failures.
-confidence: medium
 
 supporting_evidence:
   - EVD-0010

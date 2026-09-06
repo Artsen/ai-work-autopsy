@@ -13,7 +13,6 @@ scope: >
   critique, multi-agent debate, and LLM-as-a-judge settings. This is not a universal claim about all professional review
   tasks. `Independent scrutiny` is an operational warning about what call count/configuration labels do not establish,
   not a measured statistical-independence coefficient.
-confidence: medium
 
 supporting_evidence:
   - EVD-0022
