@@ -1,0 +1,19 @@
+experiment: REV-0016
+harness_version: v0.1-research
+model: gpt-5.6-sol
+reasoning_effort: high
+service_tier: default
+store: false
+truncation: disabled
+results_root: reviews/REV-0016-section-6-zero-context-reader/results/api
+conditions:
+  - name: zero_context_reader
+    developer_message_path: reviews/REV-0016-section-6-zero-context-reader/developer-v1.md
+    user_prompt_path: reviews/REV-0016-section-6-zero-context-reader/reader-user-v1.md
+    append_input_path: manuscript/drafts/06-success-can-answer-wrong-question-v0.md
+    tool_mode: none
+    max_output_tokens: 16000
+    require_json: true
+pricing:
+  status: informational_only
+  note: "Actual provider billing is external to the repository. Token usage is preserved in the raw run record."
