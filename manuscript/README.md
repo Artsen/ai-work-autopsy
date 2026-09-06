@@ -25,6 +25,24 @@ A manuscript sentence does not need to reproduce the ledger, but important empir
 
 Methodological claims about *this project* should point to the relevant experiment, review, decision, or commit-level receipt rather than being rewritten as folklore after the fact.
 
+## Receipt map
+
+A reader should be able to move down from prose into progressively lower-level receipts:
+
+- **Current claims:** [`research/claims/README.md`](../research/claims/README.md)
+- **Claim records:** [`research/claims/`](../research/claims/)
+- **Atomic evidence:** [`research/evidence/`](../research/evidence/)
+- **Source provenance:** [`research/sources/`](../research/sources/)
+- **Research map/gaps:** [`research/literature-map.md`](../research/literature-map.md), [`research/research-gaps.md`](../research/research-gaps.md)
+- **Experiments:** [`experiments/`](../experiments/)
+- **Adversarial reviews:** [`reviews/`](../reviews/)
+- **Decisions / framework graveyard:** [`decisions/`](../decisions/), especially `DEC-0009`
+- **Verification architecture:** [`workflow/VERIFICATION.md`](../workflow/VERIFICATION.md)
+- **Integrity tooling:** [`tools/research_integrity.py`](../tools/research_integrity.py)
+- **Method-cost work:** [`experiments/EXP-0001/`](../experiments/EXP-0001/)
+
+The existence of receipts is not proof that the conclusions are correct. It is an invitation to inspect how they were produced and attack them at the right layer.
+
 ## The graveyard stays visible
 
 The original five-verb scaffold — `Choose -> Ground -> Collaborate -> Verify -> Compound` — is historical material, not the current manuscript outline.
@@ -69,6 +87,10 @@ The repository itself: source provenance, EVDs, claims, reviews, experiments, de
 
 The manuscript should point downward into the archaeology rather than trying to reproduce all of it.
 
-## Current status
+## Current working documents
 
-`outline-v0.md` and `claim-map-v0.md` are architectural working documents, not polished report prose. Their job is to expose missing logic and bad narrative shortcuts before we spend time making sentences pretty.
+- `outline-v0.md` — report architecture, not polished prose.
+- `claim-map-v0.md` — editorial relationship map for the seven supported claims; explicitly not an ontology.
+- `support-audit-v0.md` — section-by-section check of which parts are claim-backed, method-backed, interpretation-heavy, or genuinely open.
+
+The architecture has now cleared the first support audit for **prose pilots**, not for an unchecked full-report generation pass. Evidence-heavy sections should be drafted first so the synthesis-heavy opening/conclusion cannot quietly outrun them.
