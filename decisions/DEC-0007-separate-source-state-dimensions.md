@@ -1,68 +1,78 @@
-# DEC-0007 — Separate source state dimensions instead of overloading one status
+# DEC-0007 — Replace overloaded source status with scoped state and provenance
 
 ```yaml
 id: DEC-0007
 date: 2026-09-05
 status: proposed
-title: "Separate review, version, artifact, publication, and rights state for sources"
+title: "Replace overloaded source status with scoped state and provenance"
 
 context: >
   The current source schema uses one overloaded status field (`candidate`, `reviewed`, `canonical`, `rejected`). That field
-  cannot safely communicate several different facts that diverge in real research use: whether a source has been reviewed,
-  whether the exact reviewed version is pinned, whether the reviewed artifact is locally retained or only externally
-  available, what publication/maturity state the work has, and what redistribution/use rights have actually been established.
-  DR-0002 made the problem concrete across 47 source records: exact work identity, reviewed-version identity, artifact
-  availability, review completion, publication/maturity, historical citation correspondence, and redistribution permission
-  repeatedly differed. A single scalar invites downstream systems and readers to infer properties that were never checked.
+  cannot safely communicate work identity, exact reviewed-object identity, artifact retention, review completion,
+  publication/maturity, redistribution posture, or historical correspondence. DR-0002 made those distinctions concrete.
+  A first read-only migration dry run across all 77 current sources then tested an attempted replacement using five flat
+  source-level dimensions. Only 28/77 sources mapped completely under conservative rules; 49 had at least one unresolved
+  cell. More importantly, the failures were not merely missing metadata. The dry run showed that review is target-scoped,
+  version and artifact state can belong to individual reviewed representations, publication type and maturity are different
+  properties, rights can vary by component/scope, and a recorded local-retention assertion is not the same thing as a fresh
+  physical verification. Replacing one overloaded scalar with five new overloaded scalars would repeat the original error.
 
 options_considered:
-  - option: "Keep one source status field and explain caveats in prose"
+  - option: "Keep the legacy source status field and explain caveats in prose"
     advantages:
       - no migration
       - compact records
     problems:
-      - makes machine validation and filtering ambiguous
-      - encourages `canonical` or `reviewed` to be overread as exact-version, rights, maturity, or artifact guarantees
-      - DR-0002 already required supplemental fields to avoid exactly this ambiguity
+      - machine validation and filtering remain ambiguous
+      - `canonical` and `reviewed` continue to invite unsupported trust/version/rights implications
+      - observed source records already require supplemental provenance to avoid those implications
 
-  - option: "Replace the scalar with one large lifecycle state machine"
+  - option: "Replace status with five mandatory flat source-level enums"
     advantages:
-      - one machine-readable field
-      - explicit transitions
+      - simple filtering
+      - superficially orthogonal review/version/artifact/publication/rights fields
     problems:
-      - creates a combinatorial pseudo-order among properties that are not one lifecycle
-      - implies, for example, that publication maturity determines review completion or that rights clearance follows artifact pinning
-      - makes legitimate mixed states difficult to represent
+      - the 77-source dry run showed that several properties do not live at source-record scope
+      - a source can contain multiple reviewed representations with different version/availability/rights facts
+      - source-level `reviewed` can silently roll up EVD review, source-record review, extraction, and independent review
+      - one publication scalar conflates source kind with venue/version maturity
+      - one artifact scalar conflates a historical retention assertion with current physical verification
 
-  - option: "Use orthogonal state dimensions plus explicit provenance relations"
+  - option: "Use scoped assertions and provenance, with derived summaries only where lossless"
     advantages:
-      - separates independent assertions
-      - permits deterministic validation without pretending one dimension entails another
-      - supports exact source/EVD dependency checks
-      - accommodates papers, standards, mutable documentation, repositories, and locally retained artifacts without one false hierarchy
+      - matches the levels at which the repository actually records facts
+      - permits deterministic integrity checks without inventing entailments
+      - represents composite sources, mutable documentation, repositories, standards, papers, and corrected citations
+      - allows unknown/unassessed legacy facts without fabricating state
+      - preserves exact review and artifact targets instead of hiding them behind roll-ups
     problems:
-      - requires a corpus migration and compatibility period
-      - adds fields that must have precise semantics or they become new paperwork
-      - some source-specific correspondence facts belong in provenance rather than global enums
+      - more structured than five top-level enums
+      - requires a compatibility migration and explicit target identifiers
+      - some useful summary fields may need to be derived rather than hand-authored
 
 decision: >
-  PROPOSED. Deprecate the single source `status` field as an authority-bearing summary and replace it with orthogonal source
-  state dimensions. The minimum canonical dimensions are `review_status`, `version_status`, `artifact_status`,
-  `publication_status`, and `rights_status`. Treat exact historical/discovery correspondence as provenance rather than another
-  global lifecycle status. Do not use the word `canonical` as a source trust state. A downstream record may depend on an exact
-  source/version/artifact assertion only under the explicit fields and identifiers actually present. Migration must be
-  mechanical, inspectable, reversible during the transition, and must emit unresolved cases instead of inventing state.
+  PROPOSED. Deprecate the single source `status` field as an authority-bearing trust/lifecycle summary, but do not replace it
+  with either one larger lifecycle state machine or five mandatory flat source-level enums. Canonical source records should
+  instead preserve scoped assertions at the level where the fact is true: review events identify their exact target;
+  reviewed-object records carry version/representation identity and artifact availability assertions; source kind remains
+  distinct from publication/maturity metadata; rights posture is explicit and scope-bearing; and historical/discovery
+  correspondence remains process-specific provenance. Derived summary fields are allowed only when their derivation and
+  target set are explicit and lossless for the consumer. No source-state field may be treated as evidence that a proposition
+  is true or supported. Migration must be mechanical where possible, preserve unresolved/unassessed facts rather than infer
+  them, and retain legacy values during a compatibility window.
 
 why:
-  - "A work identifier, reviewed version, reviewed bytes, review completion, publication maturity, and redistribution permission are different assertions."
-  - "DR-0002 produced real combinations that one scalar cannot represent without loss or misleading implication."
-  - "Rights/redistribution is operationally consequential and must not remain hidden in free-text license notes while other dimensions become structured."
-  - "Historical Deep Research citation correspondence is provenance about the relationship between artifacts, not a universal source lifecycle stage."
-  - "Orthogonal state makes later integrity policy possible without turning structural checks into semantic truth judgments."
+  - "The dry run falsified the proposed five-flat-dimension schema as a safe automatic migration target."
+  - "Review state is meaningless without saying what was reviewed: source packet, exact source representation, EVD set, claim, or decision."
+  - "A fingerprinted project snapshot and an immutable upstream release are different version assertions."
+  - "A recorded retention assertion and a fresh local byte/hash verification are different artifact assertions."
+  - "Source kind and publication/maturity are different properties; W3C Recommendation, Development convention, retired specification, preprint, repository, and peer-reviewed article do not form one universal lifecycle."
+  - "Rights classifications are only interpretable with scope, conditions, terms, and component boundaries."
+  - "Historical research-artifact correspondence is provenance about two objects/processes, not a source lifecycle stage."
 
 rejected_because:
-  - "Keeping the existing scalar was rejected because observed source states already violate its implied ordering."
-  - "A larger single state machine was rejected because the relevant properties are independent dimensions, not one progression."
+  - "Keeping the legacy scalar is rejected because observed states already violate its implied trust ordering."
+  - "The five-flat-enum replacement is rejected because the read-only dry run exposed scope collapse and 49/77 partially unresolved records."
 
 supersedes: []
 superseded_by: []
@@ -77,128 +87,188 @@ related_evidence:
   - EVD-0096
 related_commits:
   - 104adac53892a111a1cae3919eb34f29c1231bed
+  - 4226d5bc3fc5fd2b86492b866cd4c53c8f5f8506
 ```
 
-## Proposed source-state model
+## Proposed scoped model
 
-The enums below are candidate migration policy, not yet accepted schema. The dry-run acceptance gate may require renaming or splitting values if real records do not map cleanly.
+This section defines the minimum semantics the next dry run must test. It is still proposed policy, not an accepted migration schema.
+
+### 1. Legacy `status` becomes compatibility data, not authority
+
+During migration, preserve the exact legacy value and its original record fingerprint. Do not mechanically translate `canonical` into `reviewed`, `pinned`, `peer_reviewed`, or any other trust-bearing property.
+
+If the project later needs a simple source-selection/disposition field, define it only for that narrow purpose. It must not imply review completion, evidence support, version pinning, publication quality, rights, or artifact availability.
+
+### 2. Review is provenance with an explicit target
+
+`review_provenance` remains authoritative. A review receipt must identify what it actually reviewed, for example:
 
 ```yaml
-review_status: discovered | screened | extracted | reviewed | rejected
-version_status: pinned | mutable | superseded | unknown
-artifact_status: locally_retained | externally_available | unavailable | unknown
-publication_status: peer_reviewed | working_paper | preprint | standard | documentation | repository | vendor | framework | other
-rights_status: redistribution_confirmed | limited_excerpt_only | metadata_only | unclear
+review_provenance:
+  reviews:
+    - target:
+        kind: source_record | source_representation | evidence_set | other
+        ids: []
+        fingerprints: []
+      actor: human | model | mixed | unknown
+      model: ""
+      run_id: ""
+      blind_to_prior_reasoning: true | false | unknown
+      criteria: ""
+      result: pass | revise | dispute | unknown
+      reviewed_at: ""
 ```
 
-### `review_status`
+Do **not** infer a source-global `reviewed` state merely because all currently known EVDs have review receipts. Adding or removing an EVD would silently change the target set. Source-to-EVD adjudication, source-record review, independent review, extraction, and claim use remain different events.
 
-This describes **what review work has been completed on this source record**, not whether the underlying source is true or high quality.
+A derived review summary may exist for display/query only if it records the exact target set and derivation rule used.
 
-- `discovered` — identified but not meaningfully screened;
-- `screened` — identity/relevance screened, but no evidence extraction completed;
-- `extracted` — source-bounded evidence or structured notes extracted, but no source-to-EVD adjudication completed;
-- `reviewed` — the source-derived evidence used by the project has undergone the project's current review/adjudication requirement;
-- `rejected` — source is intentionally excluded from active evidentiary use under recorded reason.
+### 3. Version and artifact assertions attach to reviewed objects/representations
 
-Do not encode `independent` into the enum. Independence is review provenance and reviewer relationship, not a lifecycle state.
+A source can have one or more relevant reviewed objects. Preserve them separately rather than forcing a bundle-wide scalar.
 
-### `version_status`
+At minimum, a reviewed-object assertion should be able to record:
 
-This describes whether the **reviewed version identity** is stable enough to resolve later.
+```yaml
+reviewed_objects:
+  - role: primary | metadata | repository | specification | other
+    version:
+      identifier: ""
+      upstream_status: immutable | mutable | superseded | unknown
+    representation:
+      sha256: []
+      immutable_commit: ""
+      external_locator: ""
+    retention:
+      status: asserted_retained | not_retained | unknown
+      asserted_at: ""
+      last_physically_verified_at: ""
+    external_availability:
+      status: available | unavailable | unknown
+      checked_at: ""
+```
 
-- `pinned` — exact immutable version/release/commit/document identity is recorded;
-- `mutable` — the reviewed representation is fingerprinted or dated, but its public locator is mutable and no immutable upstream version was identified;
-- `superseded` — the recorded reviewed version remains part of provenance but a later version is now the active project target;
-- `unknown` — version identity cannot currently be resolved adequately.
+The exact field names may change after review/dry-run validation. The required distinctions may not.
 
-`pinned` does not imply that the artifact bytes are locally retained, that the publication is peer reviewed, or that redistribution is allowed.
+Important non-entailments:
 
-### `artifact_status`
+- a project SHA-256 snapshot does not prove the upstream locator is immutable;
+- `asserted_retained` does not mean the bytes were freshly rechecked in the current run;
+- an upstream immutable version does not mean a local copy exists;
+- an externally resolvable landing page does not establish exact reviewed-artifact availability.
 
-This describes availability of the **exact reviewed representation or a project-verifiable copy**, not work identity.
+### 4. Source kind is not publication maturity
 
-- `locally_retained` — exact reviewed bytes/snapshot are retained in the project's controlled local/private corpus with recorded fingerprint;
-- `externally_available` — exact reviewed representation can currently be resolved externally, but is not retained locally under project control;
-- `unavailable` — exact reviewed representation is known but unavailable to the project;
-- `unknown` — exact artifact availability is unresolved.
+Keep the broad source/work classification (`type`, or a future normalized `source_kind`) separate from publication/version maturity.
 
-Whether an artifact may be committed or redistributed is `rights_status`, not `artifact_status`.
+Do not create one universal `publication_status` enum that mixes `repository`, `framework`, `vendor`, `preprint`, `peer_reviewed`, `standard`, `Development`, and `retired` as though they were mutually exclusive states on one axis.
 
-### `publication_status`
+Where maturity matters, preserve the source-native assertion with enough structure to query it, for example:
 
-This records the source/work's **publication or maturity class** at the reviewed version. It is descriptive, not a quality ranking.
+```yaml
+publication:
+  venue_or_body: ""
+  form: paper | standard | documentation | repository | report | framework | other | unknown
+  maturity_label: ""   # e.g. peer reviewed, preprint, W3C Recommendation, Member Submission, Development, retired
+  maturity_basis: ""
+```
 
-`peer_reviewed | working_paper | preprint | standard | documentation | repository | vendor | framework | other`
+A later controlled vocabulary can be added only if real consumers require one and mappings are tested against the corpus.
 
-Where a standard/specification has its own maturity vocabulary (for example Recommendation, Member Submission, Development, retired), preserve that exact status in source-specific metadata rather than pretending this enum captures all standards maturity.
+### 5. Rights posture must distinguish unassessed from assessed-but-unclear
 
-### `rights_status`
+The project-level distribution posture is:
 
-This records the project's established **redistribution/use posture for tracked research artifacts and excerpts**, not an abstract copyright conclusion.
+```yaml
+rights:
+  project_posture: unassessed | redistribution_confirmed | limited_excerpt_only | metadata_only | unclear
+  scope: ""
+  license: ""
+  conditions: ""
+  terms_urls: []
+  scoped_components: []
+```
 
-- `redistribution_confirmed` — explicit first-party terms establish the relevant redistribution permission subject to recorded conditions;
-- `limited_excerpt_only` — project policy permits only the bounded excerpts/locators currently relied upon; no general redistribution grant is asserted;
-- `metadata_only` — retain bibliographic/provenance metadata but no source text as project-distributed evidence;
-- `unclear` — terms/scope are unresolved; do not infer permission from public availability.
+`unassessed` means the project has not completed the relevant rights classification. `unclear` means the project assessed the available terms/scope and retained unresolved uncertainty. Those are not interchangeable.
 
-The exact license, terms URLs, conditions, and third-party scope remain structured metadata alongside this classification.
+When code, documentation, paper, dataset, or bundled third-party material have different terms, retain scoped component assertions rather than flattening them into a falsely precise whole-source license. A conservative aggregate posture may be derived for publishing decisions, but the scoped receipts remain canonical.
 
-## Provenance that must not become another global status
+### 6. Historical/discovery correspondence remains process-specific provenance
 
-DR-0002 exposed a separate question: **is the artifact now in hand the same artifact/version that an earlier research process actually reviewed?**
-
-That is not a lifecycle stage. Record it as an explicit provenance/correspondence assertion when relevant, for example:
+For relationships such as the DR-0002 discovery citation versus the exact object later acquired/reviewed, use an explicit relation such as:
 
 ```yaml
 historical_correspondence:
-  target_process: DR-0002-discovery
-  status: exact | version_correspondence_only | unresolved | mismatch
-  basis: "..."
+  - target_process: DR-0002-discovery
+    status: exact | version_correspondence_only | unresolved | mismatch
+    basis: ""
+    source_object_fingerprints: []
+    target_object_fingerprints: []
 ```
 
-This block is optional and process-specific. `unresolved` must not block use of a newly pinned source when the project clearly states which object it actually reviewed; it only prevents a false historical-equivalence claim.
+A wrong-work discovery artifact can therefore remain preserved as mismatch evidence without making the corrected current source `rejected` or `superseded`.
 
-## Invariants this decision is intended to enable
+## Integrity policy this decision may enable
 
-If accepted and implemented, downstream code may rely on the following **non-entailment rules**:
+If accepted, deterministic code may check that required assertions exist and that identifiers/fingerprints/enum values are internally consistent. It must continue to avoid semantic truth judgments.
 
-1. `review_status: reviewed` does not imply `version_status: pinned`.
-2. `version_status: pinned` does not imply `artifact_status: locally_retained`.
-3. `artifact_status: locally_retained` does not imply redistribution permission.
-4. `rights_status: redistribution_confirmed` does not imply source quality, truth, or review completion.
-5. `publication_status: peer_reviewed` does not imply project support for any proposition.
-6. a matching DOI/work identity does not imply exact historical artifact correspondence.
-7. no combination of these structural states establishes that an EVD supports a CLM; support remains an epistemic judgment recorded elsewhere.
+In particular:
+
+1. evidence review gates should inspect EVD state and its exact source-object/fingerprint dependency, not a source-global `reviewed` shortcut;
+2. accepted decisions may require stronger source/evidence provenance, but the exact policy belongs in Research Integrity V1.2 rather than being guessed from this decision;
+3. a fingerprint check can establish object agreement, not source truth or evidence support;
+4. rights posture controls redistribution behavior, not epistemic weight;
+5. publication/maturity metadata must not become a surrogate evidence-quality score;
+6. no derived source summary may silently become canonical truth when the underlying scoped assertions disagree.
+
+## What the first dry run established
+
+The read-only V2 audit is preserved at:
+
+- `research/audits/DEC-0007-source-state-dry-run.md`
+- `research/audits/DEC-0007-source-state-dry-run.json`
+- commit `4226d5bc3fc5fd2b86492b866cd4c53c8f5f8506`
+
+It parsed all 77 sources without mutating them. Under the superseded five-flat-dimension proposal:
+
+- 28/77 sources mapped completely;
+- 49/77 had at least one unresolved cell;
+- unresolved cells: review 29, version 25, artifact 30, publication 30, rights 30;
+- 47 DR-0002 records had tracked local-retention assertions, but those assertions were not fresh physical existence/hash checks;
+- all 47 DR-0002 rights classifications mapped, but only while license/scope/conditions remained attached;
+- the other 30 legacy sources did not contain enough explicit metadata for lossless automatic rights/review/artifact migration;
+- composite version targets and publication type/maturity conflicts were observed directly.
+
+The correct conclusion is not `fill in 49 records by hand`. It is that the proposed schema must represent missing, unassessed, scoped, and composite facts without pretending they were known.
 
 ## Compatibility and migration policy
 
-Do **not** hand-edit the corpus one record at a time.
+Do **not** hand-edit all source records or authorize a migrator yet.
 
-The migration should:
+A later migration must:
 
-1. parse every existing source record under the current schema;
-2. propose the five new dimensions from explicit existing metadata only;
-3. preserve the legacy `status` during a compatibility window as deprecated/non-authoritative data;
-4. emit an unresolved-record report for any mapping that requires interpretation;
-5. make no silent rights, version, or review promotions;
-6. update templates, indexes, and deterministic validation in the same bounded migration or an explicitly sequenced follow-up;
-7. preserve exact pre-migration values so rollback/diff inspection is possible;
-8. separate mechanical state derivation from semantic source adjudication.
+1. preserve legacy `status` and all pre-migration source fingerprints during a compatibility window;
+2. add only assertions supported by explicit existing metadata or an explicit new adjudication receipt;
+3. preserve `unassessed`, `unknown`, and unresolved correspondence as legitimate information states rather than migration failures;
+4. never roll EVD review up into source review without an explicit target-set rule and receipt;
+5. preserve multiple reviewed objects when one source packet contains multiple relevant representations/components;
+6. retain rights scope/conditions and component differences;
+7. generate a proposed patch and migration receipt before changing canonical files;
+8. update templates/validator/tests only after the policy is accepted;
+9. make no claim-support, EVD-state, or decision-state changes as a side effect;
+10. keep the migration deterministic and reversible until the compatibility window closes.
 
-## Acceptance gate before changing 47+ records
+## Revised acceptance gate
 
-Do not accept this decision or migrate the corpus from prose alone.
+The first dry run rejected the five-flat-enum implementation hypothesis but strengthened the underlying principle that one overloaded source status must go.
 
-Before changing `status` semantics:
+Before accepting this revised decision or changing canonical source records:
 
-- run a **read-only local dry run** across the complete current source corpus;
-- produce a per-source proposed mapping for all five dimensions, with the exact fields used as evidence;
-- report every unresolved/ambiguous mapping instead of choosing a convenient value;
-- quantify how many existing records need interpretation versus deterministic migration;
-- verify that the DR-0002 rights classifications map without information loss;
-- verify that repository, paper, standard/specification, mutable documentation, and corrected-citation cases are all representable;
-- run a bounded adversarial review of this decision plus the dry-run report before changing the canonical schema;
-- only then decide whether to accept, revise, or reject DEC-0007 and authorize the mechanical migration.
+1. subject this revised scoped model **and the first dry-run report** to a bounded adversarial review using the controlled API reviewer harness;
+2. adjudicate every material objection without treating same-model calls as independent evidence;
+3. if the reviewed policy survives, update the read-only dry-run tool to test the revised scoped model across all 77 sources;
+4. acceptance does **not** require every legacy fact to become known; it requires every legacy record to be representable without fabricated state, silent scope collapse, or loss of material provenance;
+5. only after that second read-only dry run should DEC-0007 be accepted/rejected and a separate mechanical migration be authorized.
 
-This gate deliberately requires local execution. The orchestrator should prepare the policy/review question; Astra/Codex should perform the read-only corpus inspection and migration planning. No source files should be mutated during the dry run.
+The orchestrator owns policy, review design, and adjudication. Astra/Codex performs local corpus simulation and later mechanical migration only when explicitly authorized.
