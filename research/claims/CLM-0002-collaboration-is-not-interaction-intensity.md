@@ -14,7 +14,6 @@ scope: >
   Human-AI task allocation and assistance design in the reviewed product-innovation, binary fact-checking, and professional
   radiology experiments. This is a bounded synthesis of three unlike settings, not a universal claim that less interaction is
   better and not evidence for a common scalar called collaboration or interaction intensity.
-confidence: medium
 
 supporting_evidence:
   - EVD-0011
