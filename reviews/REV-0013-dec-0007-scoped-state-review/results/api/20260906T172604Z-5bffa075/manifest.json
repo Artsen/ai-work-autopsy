@@ -1,0 +1,46 @@
+{
+  "experiment": "REV-0013",
+  "harness_version": "v0.1-review-reuse",
+  "model_requested": "gpt-5.6-sol",
+  "reasoning_effort": "high",
+  "service_tier": "default",
+  "application_state": "stateless",
+  "store": false,
+  "max_retries": 0,
+  "timeout_seconds": 600.0,
+  "client_lifetime": "one_request",
+  "validity_rule": "response-envelope-v1",
+  "developer_sha256": "f975d3b9ae6a40f9d351525e9f516356e221180e703017ac8b8770cc9ea327d6",
+  "blind_sha256": "c07d75ed1424927e91e462458193a068cec8726cf218ba72b223d2f871c0b198",
+  "informed_appendix_sha256": "fa6df6965712541815d75720f5dacd2a76e17596fab94bdb319205b92bcab314",
+  "schedule": [
+    {
+      "condition": "informed",
+      "trial": 1,
+      "execution_order": 1
+    },
+    {
+      "condition": "blind",
+      "trial": 1,
+      "execution_order": 2
+    }
+  ],
+  "run_id": "20260906T172604Z-5bffa075",
+  "started_at": "2026-09-06T17:26:04.705005+00:00",
+  "sdk_version": "3.8.0",
+  "harness_git_sha": "7fe437845a587294c3af11a5e2f2f167ba07d3f6",
+  "config_path": "reviews\\REV-0013-dec-0007-scoped-state-review\\config.yaml",
+  "config_sha256": "759cc217b609eb923ce3a90f3dc26a935e98ae0aa6996082cb620eb04e320b42",
+  "status": "stopped_on_failed_trial",
+  "scheduled_trials": 2,
+  "attempted_trials": 1,
+  "valid_trials": 0,
+  "failure_policy": "stop_on_first_invalid_or_error; no automatic retry or replacement",
+  "security": {
+    "api_key_serialized": false,
+    "api_key_source": "OPENAI_API_KEY environment variable"
+  },
+  "failed_execution_order": 1,
+  "failure_class": "output_budget_exhausted",
+  "finished_at": "2026-09-06T17:29:37.906948+00:00"
+}
