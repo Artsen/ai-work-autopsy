@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from tools.research_integrity import extract_yaml
-from tools.source_state_dry_run import ROOT, REPORT, ENUMS, build_report, map_source, outputs, pointer
+from tools.source_state_dry_run import ROOT, REPORT, ENUMS, build_report, map_source, outputs, pointer, render_markdown
 
 
 class SourceStateDryRunTests(unittest.TestCase):
@@ -24,9 +24,32 @@ class SourceStateDryRunTests(unittest.TestCase):
             self.assertEqual(set(counts), set(ENUMS[dim]) | {'UNRESOLVED'})
             self.assertEqual(sum(counts.values()), 77)
 
-    def test_generated_reports_exactly_reproduce_committed_outputs(self):
-        for file, text in outputs().items():
-            self.assertEqual((ROOT / file).read_text(encoding='utf-8'), text)
+    def test_historical_report_reproduces_or_only_policy_input_has_advanced(self):
+        """Freeze the V1 audit once DEC-0007 itself advances beyond the audited policy.
+
+        Before the policy revision, exact regeneration is required. After the policy
+        revision, the committed audit is a historical receipt: every original input
+        except DEC-0007 must still match, and the frozen JSON/Markdown pair must remain
+        internally reproducible from the committed receipt.
+        """
+        json_path = ROOT / (REPORT + '.json')
+        md_path = ROOT / (REPORT + '.md')
+        committed = json.loads(json_path.read_text(encoding='utf-8'))
+        frozen_inputs = committed['input_sha256_lf_utf8']
+        current_inputs = self.report['input_sha256_lf_utf8']
+        self.assertEqual(set(current_inputs), set(frozen_inputs))
+        changed = {path for path, digest in frozen_inputs.items() if current_inputs[path] != digest}
+
+        if not changed:
+            for file, text in outputs().items():
+                self.assertEqual((ROOT / file).read_text(encoding='utf-8'), text)
+            return
+
+        self.assertEqual(changed, {'decisions/DEC-0007-separate-source-state-dimensions.md'})
+        self.assertEqual(committed['schema'], 'dec-0007-read-only-audit-v1')
+        self.assertEqual(committed['baseline_commit'], 'ef51b48c384c51a801c244e7d66feef4a3c544ac')
+        self.assertEqual(json_path.read_text(encoding='utf-8'), json.dumps(committed, ensure_ascii=False, indent=2) + '\n')
+        self.assertEqual(md_path.read_text(encoding='utf-8'), render_markdown(committed))
 
     def test_every_receipt_resolves_to_exact_current_metadata(self):
         cache = {}
