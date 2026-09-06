@@ -117,6 +117,35 @@ The original 65-candidate Astra intake was adjudicated by [REV-0010](../../revie
 | EVD-0098 | The CWLProv BagIt profile requires payload checksums in every manifest and does not permit consumers to assume content-derived filenames | dr-0002-cwlprov | Reviewed / REV-0010 |
 | EVD-0099 | SodaMem evaluates its store-of-record answers with the same Flash model used as reader | dr-0002-sodamem-paper | Reviewed / REV-0010 |
 
+## EXP-0009 follow-up reviewed evidence
+
+Issue #24 processes the highest-value omitted or unprogressed studies found by EXP-0009. These EVDs are reviewed as source-bounded evidence but have **not** been promoted into claim-support edges merely by being ingested.
+
+| ID | Topic | Source | State |
+| --- | --- | --- | --- |
+| EVD-0100 | No statistically distinguishable average revenue/profit gain | Otis entrepreneurial field experiment | Reviewed / Issue #24 |
+| EVD-0101 | Entrepreneur effects differ sharply by baseline business performance | Otis entrepreneurial field experiment | Reviewed / Issue #24 |
+| EVD-0102 | Advice selection and implementation help explain heterogeneous outcomes | Otis entrepreneurial field experiment | Reviewed / Issue #24 |
+| EVD-0103 | Copilot users spent about two fewer hours per week on email | Dillon multi-firm field experiment | Reviewed / Issue #24 |
+| EVD-0104 | Local time savings did not produce a detected broad task reorganization | Dillon multi-firm field experiment | Reviewed / Issue #24 |
+| EVD-0105 | Pooled developer trials report higher completed-task output | Cui three-company field experiments | Reviewed / Issue #24 |
+| EVD-0106 | Adoption and measured gains were larger for less-experienced developers | Cui three-company field experiments | Reviewed / Issue #24 |
+| EVD-0107 | AI highlighting reduced legal-task completion time without detected quality loss | Nielsen legal-work experiment | Reviewed / Issue #24 |
+| EVD-0108 | AI summaries alone produced no reported performance change | Nielsen legal-work experiment | Reviewed / Issue #24 |
+| EVD-0109 | Summary plus highlighting was less efficient than highlighting alone | Nielsen legal-work experiment | Reviewed / Issue #24 |
+| EVD-0110 | GPT Base and GPT Tutor substantially improved assisted math practice | Bastani mathematics field experiment | Reviewed / Issue #24 |
+| EVD-0111 | Unrestricted GPT Base reduced later unassisted exam performance | Bastani mathematics field experiment | Reviewed / Issue #24 |
+| EVD-0112 | Teacher-designed tutor guardrails largely removed the later exam penalty | Bastani mathematics field experiment | Reviewed / Issue #24 |
+| EVD-0113 | GPT-4 story ideas improved evaluated individual creative output | Doshi & Hauser creativity experiment | Reviewed / Issue #24 |
+| EVD-0114 | AI-assisted stories became more similar to one another | Doshi & Hauser creativity experiment | Reviewed / Issue #24 |
+| EVD-0115 | Just-in-time AI feedback increased conversational empathy | Sharma et al. HAILEY trial | Reviewed / Issue #24 |
+| EVD-0116 | Empathy gain was larger for supporters reporting difficulty | Sharma et al. HAILEY trial | Reviewed / Issue #24 |
+| EVD-0117 | Human-AI augmentation did not imply human-AI synergy | Vaccaro et al. meta-analysis | Reviewed / Issue #24 |
+| EVD-0118 | Human-AI synergy varied materially by task type | Vaccaro et al. meta-analysis | Reviewed / Issue #24 |
+| EVD-0119 | Relative standalone capability strongly moderated synergy | Vaccaro et al. meta-analysis | Reviewed / Issue #24 |
+| EVD-0120 | ChatGPT cut professional-writing time while raising rated quality | Noy & Zhang writing experiment | Reviewed / Issue #24 |
+| EVD-0121 | Lower initial performers received larger writing-quality gains | Noy & Zhang writing experiment | Reviewed / Issue #24 |
+
 ## Previously adjudicated intake context
 
 DR-0001 is now doing what the project wanted: changing the operating model rather than merely making the bibliography look expensive.
