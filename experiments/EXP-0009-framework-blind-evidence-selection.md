@@ -26,6 +26,7 @@ model_policy:
   automatic_retries: 0
 
 cost_record: experiments/EXP-0001/runs/EXP-0009-method-cost-v2.md
+trial_validity: experiments/EXP-0009/trial-validity.md
 ```
 
 ## Why this experiment exists
@@ -66,22 +67,21 @@ The conditions are stateless and provenance-distinct. They are **not** independe
 
 Use **every canonical EVD whose literal status is `reviewed` at the freeze commit**, rather than selecting a hand-picked representative subset.
 
-A deterministic builder produces a sanitized shuffled corpus containing only fields that can be useful without exposing project interpretation:
+A deterministic builder first selects those reviewed records, then shuffles them with a frozen seed and replaces canonical identifiers with opaque aliases. The blind model receives only:
 
-- EVD ID;
-- source ID;
+- opaque `blind_id`;
+- opaque `source_family_id` that preserves same-source dependence without exposing the source slug;
 - evidence type;
-- title;
 - `source_statement`;
 - `what_was_measured_or_examined`;
 - `authors_interpretation` when present;
-- scope;
-- caveats;
-- `does_not_show`.
+- scope.
 
-It excludes `our_use`, tags, `related_claims`, extraction/review prose, current claim links, and any project-ontology labels. The exact builder, output SHA-256, freeze commit, included/excluded record IDs, and field list must be preserved.
+The model does **not** receive canonical EVD IDs, source slugs, project-created titles, `our_use`, tags, `related_claims`, caveats, `does_not_show`, extraction/review prose, current claim links, or project-ontology labels. Those fields can encode producer framing even when they are useful elsewhere in the ledger.
 
-The record order is deterministically shuffled with a frozen seed so chronology and EVD numbering do not become the primary grouping cue. EVD IDs remain present so the output can be compared later.
+A private manifest preserves the reversible `blind_id -> EVD` and `source_family_id -> source` mappings for post-run unblinding. It also preserves the builder fingerprint, exact EVD-input fingerprints, corpus fingerprint, selection rule, excluded non-reviewed records, field list, and leak checks. The manifest is not supplied to the model.
+
+The builder receipt deliberately fingerprints its inputs rather than embedding live Git HEAD, so it remains reproducible after the generated files are committed. The exact experiment freeze commit is recorded separately once the generated corpus itself has been committed.
 
 ### Task
 
@@ -90,17 +90,17 @@ The fresh model must build an inductive map of the corpus rather than fill a sup
 Required output should include:
 
 - emergent clusters and boundaries;
-- EVD membership per cluster;
-- unique-source count per cluster;
+- opaque evidence-record membership per cluster;
+- opaque source-family count/membership per cluster;
 - important within-cluster heterogeneity;
 - tensions/counterevidence;
 - cross-cutting relationships;
-- orphan/unassigned EVDs;
+- orphan/unassigned records;
 - records that appear forced or awkward under any compact grouping;
 - missing-evidence questions suggested by the corpus;
 - whether a hierarchy/top-level model is actually justified by the evidence.
 
-Artifact count must not be treated as evidence independence. Several EVDs from one work remain one source family for support-count interpretation.
+Artifact count must not be treated as evidence independence. Several records from one opaque source family remain one source family for support-count interpretation.
 
 ## Condition B — blind external discovery
 
@@ -123,6 +123,8 @@ The discovery output must:
 
 The result is a discovery candidate set, not an automatically trusted EVD batch. Material new candidates must be checked against primary sources before they can change claims or enter canonical evidence.
 
+The prompt requests JSON for comparability, but JSON parseability is not a hard trial-validity gate for this web-enabled condition. A completed discovery response with preserved web-search/source receipts is not automatically discarded because citation/tool rendering makes the visible text non-JSON. See `experiments/EXP-0009/trial-validity.md`.
+
 ## Pre-registered comparison
 
 Unblinding happens only after both valid condition outputs exist.
@@ -133,12 +135,12 @@ The orchestrator then compares the frozen blind outputs against the canonical re
 
 For the clustering condition record:
 
-- reviewed EVD count in the stimulus;
-- EVDs assigned to at least one cluster;
-- orphan/unassigned EVD count;
-- multi-cluster EVD count;
+- reviewed EVD count in the stimulus after unblinding;
+- records assigned to at least one cluster;
+- orphan/unassigned record count;
+- multi-cluster record count;
 - cluster count;
-- EVD count and unique-source count per cluster;
+- evidence-record count and unique source-family count per cluster;
 - clusters dominated by one source family;
 - explicit forced-fit/heterogeneity warnings.
 
@@ -199,9 +201,10 @@ The only unacceptable outcome is pretending that disagreement did not happen bec
 
 - One model call is not a human qualitative-analysis gold standard.
 - The clustering condition can only reorganize evidence the project already selected; it cannot detect missing literature.
+- Even after pseudonymization, a pretrained model may recognize famous studies or concepts from the evidence text itself; `framework-blind` is not model-prior-blind.
 - The discovery condition still depends on search-engine/tool coverage and model query choices.
 - The same model family is used for both conditions, so shared model priors may shape both.
-- The full reviewed corpus is imbalanced: a large DR-0002 prior-art batch may occupy more EVD rows than empirical human-AI studies. Counts therefore cannot be treated as importance weights.
+- The full reviewed corpus is imbalanced: a large DR-0002 prior-art batch may occupy more evidence rows than empirical human-AI studies. Counts therefore cannot be treated as importance weights.
 - One deterministic shuffled order does not measure order sensitivity.
 - Search results and publication availability are time-sensitive.
 - Primary-source verification occurs after discovery; unverified search candidates cannot directly revise canonical claims.
@@ -212,14 +215,14 @@ The only unacceptable outcome is pretending that disagreement did not happen bec
 - No automatic replacement/retry of a valid but inconvenient output.
 - If a request fails before a valid response, stop and adjudicate the execution anomaly before authorizing a replacement.
 - Do not show the first condition output to the second condition.
-- Do not alter the frozen corpus, prompts, or config after seeing a valid result.
+- Do not alter the frozen corpus, prompts, config, or mechanical validity policy after seeing a valid result.
 
 ## Completion gate
 
 EXP-0009 is complete only when:
 
-1. the sanitized corpus and its manifest are frozen and validated;
-2. both condition inputs are frozen;
+1. the sanitized corpus and its private unblinding manifest are frozen and validated;
+2. both condition inputs and mechanical validity rules are frozen;
 3. one valid stateless run exists for each condition;
 4. raw run provenance/usage/tool-source receipts are preserved;
 5. comparison/adjudication is recorded without rewriting the blind outputs;
