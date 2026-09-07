@@ -10,7 +10,9 @@ The metric may be legitimate. The trouble comes when the claim grows larger than
 
 `Better individual output` becomes `better for the organization`.
 
-Two recurring mistakes matter especially in the evidence reviewed here: performance **while assistance is present** is a different outcome from performance **after assistance is removed**, and improvement at the **individual or local level** does not by itself establish improvement at the **collective or organizational level**.
+**A success metric is not a success definition.**
+
+Two mistakes matter especially in the evidence reviewed here: performance **while assistance is present** is different from performance **after assistance is removed**, and improvement at the **individual or local level** is different from improvement at the **collective or organizational level**.
 
 ## Better with the tool can diverge from later unaided performance
 
@@ -22,21 +24,21 @@ Then the AI was removed.
 
 On the later unassisted exam, the unrestricted-GPT group performed significantly worse than control. The guardrailed tutor avoided that penalty, but it did not produce a positive unassisted-exam effect over control.
 
-That experiment does not establish a general deskilling law. It shows that assisted-practice performance did not answer what students would do later without the system.
+The immediate lesson is powerful and narrow at the same time: **the score you get with the tool does not tell you what the person can do without it.**
 
-There is counter-pressure in workplace evidence. In a customer-support deployment studied by Brynjolfsson and colleagues, previously exposed workers remained above their pre-AI productivity baseline during periods when the assistant stopped supplying suggestions. The authors treated that pattern as suggestive evidence that some reusable behavior had been learned.
+Workplace evidence pushes the other way. In a customer-support deployment studied by Brynjolfsson and colleagues, previously exposed workers remained above their pre-AI productivity baseline during periods when the assistant stopped supplying suggestions. The authors treated that pattern as suggestive evidence that some reusable behavior had been learned.
 
-The designs are not directly comparable. Together they make the measurement rule clearer: if later unaided capability matters, measure it.
+Those designs are different, which is exactly why the measurement rule matters. If later unaided capability matters, measure it directly.
 
 ## A local win may not roll up
 
 Doshi and Hauser provide a clean example because two outcomes moved differently in the same experiment. Writers who received GPT-4-generated story ideas produced stories that evaluators rated more highly. At the same time, the AI-assisted stories became more similar to one another than the human-only stories.
 
-That similarity result is not a verdict on culture or long-run creativity. It shows that individual-quality and distribution-level diversity can move in different directions.
+Individual quality improved while a distribution-level property moved in another direction.
 
-A Microsoft 365 Copilot field experiment gives a messier version of the same warning. Users spent roughly two fewer hours per week on email during the latter part of the experiment and reduced work outside normal hours. The researchers did not detect a broad change in measured task quantity or composition over the study horizon.
+A Microsoft 365 Copilot field experiment gives a workplace version of the same warning. Users spent roughly two fewer hours per week on email during the latter part of the experiment and reduced work outside normal hours. The researchers did not detect a broad change in measured task quantity or composition over the study horizon.
 
-Those local benefits are real. They simply do not answer every organization-level question someone may want to attach to them.
+Those local benefits are real. They just live at the level that was measured.
 
 If the decision concerns one worker's output, measure that. If it concerns diversity across a pool, measure the pool. If it concerns organizational change, define an organization-level outcome before a local proxy quietly becomes the answer.
 
@@ -46,7 +48,7 @@ Across the reviewed studies, researchers measured completion time, throughput, e
 
 Those measures are not interchangeable.
 
-A useful success statement usually makes six coordinates visible:
+A useful success statement makes six coordinates visible:
 
 - **Outcome** — speed, quality, correctness, later capability, diversity, or something else;
 - **Population** — who was actually studied;
@@ -55,30 +57,30 @@ A useful success statement usually makes six coordinates visible:
 - **Level** — individual, team, pool, organization, or another unit;
 - **Horizon** — during the task, immediately after, after the tool is removed, or months later.
 
-These are not stages. They are enough information for somebody else to know what the result applies to.
-
 Compare:
 
 > **Mushy:** `AI increased productivity.`
 
 with:
 
-> **Bounded:** `For this group, using this assistance design reduced time spent on this task over this measurement period compared with the prior workflow. We did not measure later unaided capability or organization-level output.`
+> **Useful:** `For this group, using this assistance design reduced time spent on this task over this measurement period compared with the prior workflow.`
 
-The second sentence is less headline-friendly and much more useful.
+If later unaided capability or organization-level output was not measured, say that once and move on. The point of scope is to make the result legible, not to apologize for having a result.
 
 ## Population can reverse the story
 
 Several studies in the corpus found larger gains among lower-experience, lower-baseline, or self-identified-difficulty groups in their settings. Another entrepreneurship experiment showed the opposite directional pattern: lower-baseline entrepreneurs did worse while higher-baseline entrepreneurs improved.
 
-That does not produce a universal novice-versus-expert rule. Experience, baseline performance, skill, and self-identified difficulty are different measures, and effects can change by task and environment.
+There is no honest universal rule here that `AI helps novices more` or `AI helps experts more`.
 
-Keep the population inside the claim until transport to another group has evidence behind it.
+Keep the population inside the claim until you have evidence for transport.
 
-The same discipline applies to negative findings. `AI made this metric worse` does not become `AI harms workers`, `AI harms learning`, or `AI harms organizations` without the same work on outcome, population, intervention, comparator, level, and horizon.
+The same discipline applies to negative findings. `AI made this metric worse` should not become `AI harms workers`, `AI harms learning`, or `AI harms organizations` unless those are the outcomes actually measured.
 
 Nobody needs a giant evaluation matrix for every chatbot-assisted email. Expensive deployments, job redesigns, ROI claims, and claims about human capability deserve more than `the dashboard moved while the tool was on`.
 
 A favorable metric can be completely real and still answer the wrong question.
 
-Before celebrating or panicking, ask the smaller one first: **better at what, exactly?**
+Before celebrating or panicking, ask the smaller one first:
+
+**Better at what, exactly?**
