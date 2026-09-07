@@ -24,6 +24,7 @@ FILES = [
     "07-DID-THE-AUTOPSY-EARN-ITS-KEEP-v0.md",
     "08-WHAT-I-WOULD-ACTUALLY-DO-v0.md",
     "09-SO-WHAT-THE-HELL-DID-WE-LEARN-v0.md",
+    "REFERENCES.md",
 ]
 
 
@@ -34,7 +35,7 @@ def clean(text: str, *, first: bool) -> str:
 
     lines = text.strip().splitlines()
     cleaned = []
-    for i, line in enumerate(lines):
+    for line in lines:
         stripped = line.strip()
         if stripped.startswith("*V3 "):
             continue
@@ -42,14 +43,7 @@ def clean(text: str, *, first: bool) -> str:
             continue
         cleaned.append(line)
 
-    text = "\n".join(cleaned).strip()
-
-    if not first:
-        # Every chapter already begins with one H1. Keep it as the chapter heading.
-        return text
-
-    # The opening owns the document title.
-    return text
+    return "\n".join(cleaned).strip()
 
 
 def build() -> str:
