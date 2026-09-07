@@ -4,6 +4,19 @@ This directory is the reader-facing synthesis layer of AI Work Autopsy.
 
 It is deliberately **not** the canonical evidence ledger, source archive, experiment log, or decision graveyard. Those layers already exist elsewhere in the repository. The manuscript's job is to explain what survived them.
 
+## Current reader-facing manuscript
+
+The current materially edited manuscript is **V1 / EDIT-0003** under [`manuscript/v1/`](v1/).
+
+Start with:
+
+- [`v1/README.md`](v1/README.md) — version, title, reading order, and authority boundary;
+- [`v1/AI-WORK-AUTOPSY-V1.md`](v1/AI-WORK-AUTOPSY-V1.md) — assembled manuscript;
+- [`v1/REFERENCES.md`](v1/REFERENCES.md) — reader-facing source navigation;
+- [`v1/EDIT-0003-AUDIT.md`](v1/EDIT-0003-AUDIT.md) — REV-0019 adjudication implementation and semantic-drift audit.
+
+The earlier section drafts remain under [`drafts/`](drafts/) as preserved manuscript history. They should not be silently rewritten to make V1 look inevitable.
+
 ## What belongs here
 
 Reader-facing material may use four kinds of assertions:
@@ -87,10 +100,10 @@ The repository itself: source provenance, EVDs, claims, reviews, experiments, de
 
 The manuscript should point downward into the archaeology rather than trying to reproduce all of it.
 
-## Current working documents
+## Preserved architecture documents
 
-- `outline-v0.md` — report architecture, not polished prose.
+- `outline-v0.md` — the architecture used to start the prose phase, not the V1 manuscript.
 - `claim-map-v0.md` — editorial relationship map for the seven supported claims; explicitly not an ontology.
-- `support-audit-v0.md` — section-by-section check of which parts are claim-backed, method-backed, interpretation-heavy, or genuinely open.
+- `support-audit-v0.md` — the original section-by-section support audit before full-manuscript editing.
 
-The architecture has now cleared the first support audit for **prose pilots**, not for an unchecked full-report generation pass. Evidence-heavy sections should be drafted first so the synthesis-heavy opening/conclusion cannot quietly outrun them.
+V1 is downstream of those documents and REV-0019. The canonical evidence authority still lives below the manuscript layer.
