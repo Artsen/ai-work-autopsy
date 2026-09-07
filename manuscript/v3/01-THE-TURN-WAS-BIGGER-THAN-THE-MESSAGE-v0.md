@@ -12,37 +12,23 @@ A lot of the time I would type something offensively small like:
 
 and then nothing visible would happen for a while. Behind the answer box, the orchestrator would inspect GitHub, check CI, read issues, compare current state to the handoff, edit files, merge or open work, decide what dependency came next, and only then come back with a response explaining what it had already done.
 
-The visible conversation makes that look like one sentence followed by one sentence-shaped answer.
+The repository tells you the turn was much larger than the message.
 
-The repository tells you the turn was much larger.
+In that particular `take a wheel` episode, ADAM finished the prior-art lane, merged PR #18, closed its issue, opened the next source-state branch, rewrote the candidate decision, stopped before mutating the corpus, and handed me an exact prompt for the local run it had decided was now justified.
 
-In the `take a wheel` episode, ADAM did not answer with a motivational paragraph about project management. It finished the prior-art lane, merged PR #18, closed its issue, opened the next source-state branch, rewrote the candidate decision, stopped before mutating the corpus, and handed me an exact prompt for the local Astra run it had decided was now justified.
+I supplied twenty-six characters of management wisdom.
 
-I supplied twenty-six characters of management wisdom. The system supplied a work breakdown structure.
+The system supplied a work breakdown structure.
 
 That sounds like a good advertisement for autonomous agents until you look at the turns that came before it.
 
 The reason ADAM knew what kind of work it was allowed to do was that I had already spent the project throwing boundaries at it.
 
-When I noticed we were running supposedly controlled reviewer experiments by manually copying prompts into ChatGPT, I asked the obvious question: **do we actually control the context here?** I suggested using the API, then immediately added a second constraint: before we decide the API is cleaner and therefore better, shouldn't we make that decision go through the same skeptical machinery we are building for everything else?
-
-I did not design the resulting experiment.
-
-ADAM did.
-
-It turned that complaint into a calibration protocol: frozen blind and informed conditions, explicit application-supplied context, stateless calls, repeated trials, exact model/configuration logging, no automatic replacement of inconvenient outputs, blinded proposition coding, and a decision record explaining what API control did and did not buy us.
-
-That is a recurring pattern in these logs.
-
-I often contributed the **smell**.
-
-ADAM contributed the plumbing required to find out whether the smell came from a gas leak or somebody microwaving fish.
-
 ## The human was not writing the checklist
 
-This distinction matters because the finished repository makes me look much more methodical than I was.
+The finished repository makes me look much more methodical than I was.
 
-A clean decision record has fields for context, alternatives, evidence, caveats, reconsideration triggers, related claims, and review provenance. A frozen experiment has a question, controls, validity rules, success conditions, kill conditions, and a run receipt. Once those artifacts exist, it is easy to read history backward and imagine that somebody conceived the whole apparatus in that language.
+A decision record has context, alternatives, evidence, caveats, reconsideration triggers, and review provenance. An experiment has a question, controls, validity rules, success conditions, kill conditions, and a run receipt. Once those artifacts exist, it is easy to read history backward and imagine somebody conceived the whole apparatus in that language.
 
 Usually I did not.
 
@@ -60,89 +46,88 @@ They are boundary detections.
 
 Some were good. Some were late. Some were wrong. But a surprising amount of the project's decomposition happened after one of those interventions changed what the orchestrator thought the next problem was.
 
-The prior-art audit is the clearest example. We had become very good at building machinery to inspect evidence, track provenance, preserve model calls, and challenge claims. At some point I looked at the growing structure and asked the engineering version of checking behind the couch before buying another couch:
+When I noticed our supposedly controlled reviewer experiment was based on manually pasting packets into ChatGPT, I asked whether we actually controlled the context. ADAM turned that concern into a bounded API-calibration experiment with frozen conditions, explicit application-supplied context, repeated trials, recorded configuration, and a decision about what the cleaner execution environment did and did not establish.
 
-**Has somebody already built this shit?**
+When I looked at our growing provenance/evidence machinery and asked **has somebody already built this shit?**, ADAM turned that into DR-0002, a wheel audit rather than another generic AI-productivity search. Deep Research did discovery. Local tooling acquired exact artifacts where needed. ADAM reviewed and adjudicated the result.
 
-That question became DR-0002.
+I often contributed the **smell**.
 
-Not `search for more papers about AI productivity`. A wheel audit.
+ADAM contributed the plumbing required to find out whether the smell came from a gas leak or somebody microwaving fish.
 
-ADAM scoped the work around provenance standards, execution tracing, claim-evidence systems, evaluation tooling, research packaging, identifiers, source locators, and adjacent infrastructure. Deep Research did discovery. Astra acquired and hashed local artifacts where that mattered. ADAM reviewed and adjudicated the resulting evidence and used it to change the project's build-versus-borrow policy.
+## Short prompts were not small tasks
 
-One human question created a research branch because the orchestrator could turn the question into a sequence of narrower questions.
+The ADAM 2 export is sequential enough to quantify the shape of this without pretending word count equals intellectual contribution.
 
-But the opposite direction happened too.
+Across 32 human-to-ADAM turn pairs, the median human turn was 58 words. The median visible ADAM response was 757 words. Twelve of the 32 human turns were 25 words or fewer.
 
-ADAM would sometimes build a beautiful formal object and I would respond, approximately, **what the fuck are you talking about?**
+Several of the shortest turns were followed by responses reporting substantial completed project work:
 
-That was also decomposition.
+- `Great! Now what?`
+- `Sounds good, please continue`
+- `nice lets keep going!`
+- `Okay my dude, take a wheel`
 
-If the human cannot understand the project well enough to decide whether to continue, the orchestration has failed at one of its own interfaces.
+A coarse exploratory coding of those 32 human turns put 13 in `returning a local/execution receipt` and 7 in `continue/delegate/approve`. Together that is 20 of 32 turns.
 
-Late in the weekend I asked ADAM to dumb the entire recent history down:
+Do **not** read that as `the human only did 37.5% of the thinking` or any other fake precision. The rare boundary/correction turns were often more consequential than the common transport turns. Token volume is a terrible proxy for who changed the branch.
 
-> **what has happened, what did we do, what did we learn, what did we change, what is left, and what is next**
+The useful observation is simpler:
 
-The question exists because the repository had become more legible to a validator than the investigation had become to me.
+> **The visible human message was often a steering or transport interface to a much larger orchestrated work interval.**
 
-That is not a small problem.
+That is why prompt-by-prompt storytelling misrepresents the project.
 
-Auditability and intelligibility are different properties.
+## Who actually did what?
 
-You can preserve every receipt and still bury the result.
+The logs forced me to separate four questions I had previously mashed into `who did the work?`
 
-The first two manuscripts did a pretty good job proving that.
+**Who noticed or introduced the problem?**
 
-## The local worker was not the brain
+**Who decomposed it into executable pieces?**
 
-There was another layer underneath the chat that becomes easy to misattribute if you only look at who made a commit.
+**Who executed each piece?**
 
-Some work genuinely needed the local machine: private PDFs, full source directories, filesystem hashes, bulk transformations, local tests, API credentials, or a code runner with access the chat did not have. We used Codex sessions running Astra for those jobs.
+**Who decided what the result changed?**
 
-Early on I told ADAM:
+Those answers often belonged to different actors.
 
-> **lets make sure we only use astra when we need to (i gotta pay to use it :'( )**
+The human could notice that reviewer context was uncontrolled.
 
-This was not the most dignified resource-allocation policy ever written, but it worked.
+ADAM could design the experiment.
 
-ADAM started treating Astra as expensive local hands rather than a second research brain. If the job was GitHub-side reasoning, issue management, evidence adjudication, sequencing, or a safe textual edit, ADAM kept it. If the job required my checkout, credentials, private corpus, or a large deterministic mechanical operation, it stopped and gave me an exact Astra prompt.
+A local worker could execute the harness.
 
-I would paste that prompt into the local session, wait for it to finish, and bring the receipt back.
+I could return the receipt.
 
-Then ADAM would decide what the result meant.
+ADAM could adjudicate the result.
 
-That last part is important.
+I could then decide whether to keep going, redirect, or tell it the whole interpretation still felt wrong.
 
-Astra could report:
+Calling all of that `the AI did it` is lazy.
 
-> 49 of 77 sources do not map safely to the proposed state model.
+Calling it `human supervised AI` is not much better.
 
-The research result was not `Astra says the schema is bad`.
+The task moved between us.
 
-The orchestrator compared the failure pattern to the proposed semantics, noticed that the unresolved cases were not random missing fields but scope collisions, and concluded that our proposed five neat state dimensions had failed their dry run. We had replaced one overloaded box with five more sophisticated overloaded boxes.
+## The local worker was an executor, not an oracle
 
-So the policy changed before the corpus did.
+Some jobs genuinely needed the local machine: private PDFs, hashes, bulk transformations, scripts, tests, credentials, or filesystem state the chat did not have.
 
-That is a much better description of the division of labor than `AI wrote code`.
+ADAM would stop at that boundary, give me an exact command or Astra/Codex prompt, and I would return the result.
 
-Who noticed the original source-state smell? Mixed.
+Then the result still had to be interpreted.
 
-Who formalized the candidate policy? ADAM.
+When a read-only source-state dry run reported that 49 of 77 sources did not map safely to our proposed new schema, the research conclusion was not `Astra says no`.
 
-Who ran the read-only migration pressure test? Astra locally.
+ADAM looked at **why** the mappings failed and concluded that the neat replacement schema had repeated the scope-collapse problem we were trying to fix. The policy changed before the corpus did.
 
-Who brought the result back? Me.
+Execution and adjudication were separate jobs.
 
-Who decided the result falsified the proposed representation? ADAM, under the constraints we had already established.
+That distinction becomes important whenever people compare agents by counting the files they changed.
 
-Who authorized continuing? Me, usually with something like `sounds good, please continue`.
+## Sometimes my highest-value contribution was being annoying
 
-The task did not belong to one actor. It moved.
-
-## Sometimes the human's highest-value contribution was being annoying
-
-There is a temptation in AI collaboration writing to make the human contribution sound noble: strategic judgment, domain expertise, values, leadership.
+There is a temptation in AI-collaboration writing to make the human contribution sound noble: strategic judgment, domain expertise, values, leadership.
 
 Sometimes, sure.
 
@@ -150,7 +135,7 @@ Sometimes my contribution was noticing that the fancy thing did not make sense.
 
 The API-harness debugging episode is the purest example.
 
-We had a controlled-review harness we wanted to validate. The API kept throwing bare 400s. ADAM isolated SDK behavior, endpoint behavior, model IDs, request shapes, service tiers, environment variables, project routing, raw HTTPS, and other increasingly credible suspects. Astra built diagnostics. I ran them. We generated a respectable little pile of failure receipts.
+We had a controlled-review harness we wanted to validate. The API kept throwing bare 400s. ADAM isolated SDK behavior, endpoint behavior, model IDs, request shapes, service tiers, environment variables, project routing, raw HTTPS, and other increasingly credible suspects. Local tooling built diagnostics. I ran them. We generated a respectable little pile of failure receipts.
 
 Then I wrote:
 
@@ -166,7 +151,7 @@ The second is `the methodology worked because it eventually found the human erro
 
 Neither is earned.
 
-What the episode actually shows is smaller and more useful: the working system had to tolerate a completely ordinary operator mistake, and once the cause was known, we needed to distinguish the diagnostics that were useful controls from the hypotheses that turned out not to explain the failure.
+The useful lesson is smaller: the workflow had to tolerate an ordinary operator mistake, and once the cause was known we had to separate diagnostics that remained useful controls from hypotheses that turned out not to explain the failure.
 
 That distinction later mattered in less funny places.
 
@@ -174,53 +159,39 @@ A review can correctly identify a manuscript defect without the edit actually fi
 
 A test can pass while testing the wrong property.
 
-A paper can exist in the repository without being active in the synthesis that needed it.
+A paper can exist in the repository without being active in the synthesis that needs it.
 
-A handoff can accurately summarize yesterday's state while being stale today.
-
-A model can complete the requested action while misunderstanding what the human thinks the project is for.
+A handoff can summarize yesterday accurately and still be stale today.
 
 `something happened` and `the thing we needed happened` are different statements.
 
-## The brain swap made the architecture visible
+## The human could also reject the decomposition
 
-The first orchestrator conversation eventually gave way to a successor session. I called the handoff `Brain Swap`, because I am apparently incapable of naming anything like an adult.
+The loop did not run only one direction.
 
-ADAM 2 began by refusing to trust the handoff as the authoritative project state.
+ADAM would sometimes build a beautiful formal object and I would respond, approximately, **what the fuck are you talking about?**
 
-> **Brain swapped. I checked Git before trusting the handoff, and the handoff was already slightly stale.**
+Late in the weekend I asked it to dumb the recent history down:
 
-That line is funny because the underlying behavior is exactly what we had been trying to teach the project to do elsewhere: do not let a convenient summary silently outrank the object it summarizes.
+> **what has happened, what did we do, what did we learn, what did we change, what is left, and what is next**
 
-The successor inspected GitHub, found that the review lane had progressed beyond the handoff, continued from the newer state, adjudicated the review, revised the decision, and then reported back.
+That question existed because the repository had become more legible to a validator than the investigation had become to me.
 
-Then I corrected ADAM 2 because it had recovered one kind of state and missed another.
+Auditability and intelligibility are different properties.
 
-It knew what had happened in the repository.
+The first two manuscripts did a pretty good job proving that.
 
-It did not fully know how the work was supposed to be divided between itself, Astra, local commands, and me.
+The biggest correction came when V2 described the formal protocol as though I had consciously executed it. I rejected the premise, not the punctuation. That forced us back into the raw interaction and Git history you are reading about now.
 
-So we recovered the operating context conversationally.
+Human oversight in this project therefore often looked less like approving every step and more like periodically saying:
 
-That is the point where I stopped thinking of `context` as one big bucket.
+> **No. That is not what happened / not what I meant / not worth the cost / not understandable / not actually fixed.**
 
-The project had at least three very different things that people casually call context:
+Sparse oversight can miss things. Ours did.
 
-1. **durable project state**: what exists, what was accepted, what failed, what is current;
-2. **task context**: which subset of that state should control the current decision;
-3. **operating context**: who is supposed to do what, with which tools, under which constraints.
+But it is more accurate than pretending I was the meticulous protocol operator the repository makes me look like.
 
-Git was excellent at recovering the first.
-
-It did not automatically supply the other two.
-
-Later literature on long-context use, distractors, stale information, and conflict helped us make the broader empirical claim more carefully. But the handoff scene is what made the distinction concrete for this project.
-
-No science-fiction memory metaphor required.
-
-The new chat knew a lot. It still needed to know the right things for the job it was doing.
-
-## So who actually broke down the task?
+## So who broke down the task?
 
 After reading the logs, I do not think there is a satisfying one-word answer.
 
@@ -230,7 +201,7 @@ ADAM usually did.
 
 But ADAM's decomposition was repeatedly redirected by constraints and failure detections that came from me.
 
-A rough description of the loop is:
+A rough description of the observed loop is:
 
 1. I notice, want, reject, misunderstand, constrain, or return something.
 2. ADAM checks what state actually exists.
@@ -251,20 +222,18 @@ The orchestrator was not operating without human constraints.
 
 The local worker was not deciding what counted as a finding.
 
-And Git was not `memory` in the magical sense; it was the place where enough durable state survived that another participant could challenge, resume, and revise the work.
+And Git was not `memory` in the magical sense; it was the durable state surface that let another participant resume and challenge the work.
 
 ## What changed because of this
 
-If I were starting this project again, I would make the operating relationship explicit much earlier.
+If I were starting again, I would make the operating relationship explicit much earlier with four boring questions:
 
-Not with a fifty-page governance framework. With four boring questions:
-
-- **Who is deciding what the next problem is?**
+- **Who decides what the next problem is?**
 - **Who can execute it from where they are?**
 - **What state has to survive after the turn ends?**
 - **Who decides what the result means?**
 
-Those questions would have prevented several moments where we confused the person who ran something with the person who designed it, the model that criticized something with an independent authority, or a polished repository record with the way the work had actually been conceived.
+Those questions would have prevented several moments where we confused the person who ran something with the person who designed it, a critic with an authority, or a polished repository record with the way the work had actually been conceived.
 
 They also change how I think about prompts.
 
