@@ -48,13 +48,11 @@ That self-inspection changed the substance. We ended up with seven bounded claim
 
 Those are not seven new stages. I am not replacing the dead framework with **The Seven Sacred Not-Equals Signs™**. They are boundaries that survived because the evidence kept punishing us whenever we tried to erase them.
 
-## The project was useful partly because it could embarrass us
+## The project became willing to preserve ugly failures
 
-Preserving the process also meant preserving undignified failures. While building the controlled API-review harness, for example, we went through increasingly elaborate technical explanations for a series of HTTP 400 errors. We investigated request shapes, model IDs, SDK behavior, raw HTTP, environment variables, project routing, and several hypotheses that sounded much smarter than the eventual cause.
+One thing the repository did better than a normal chat was make it harder to clean up history after the fact. Failed runs stayed failed; superseded decisions remained visible; a useful diagnostic could survive even when the theory that motivated it turned out to be wrong. We did not always get that right, but the project increasingly treated `something happened` and `the thing we needed happened` as different statements.
 
-The eventual cause was me pasting the API key wrong.
-
-That incident does not prove some grand theory about human oversight. It proves that I can paste a key incorrectly. What mattered was that the project could keep the failed probes, distinguish useful diagnostics from explanations that turned out not to be causal, and continue without rewriting history so everybody looked clairvoyant. The same distinction later mattered in less funny places: detecting a bug is not verifying the repair; finding a paper is not using it; retrieving an update is not letting it win; producing another review is not automatically adding new assurance.
+That distinction became one of the book's recurring themes. Detecting a bug is not verifying the repair. Finding a paper is not using it. Retrieving an update is not letting it win. Producing another review is not automatically adding new assurance. The later chapters contain the embarrassing examples; the important point here is that the project began preserving enough history to tell the difference.
 
 This is where the word **autopsy** became more than a title. We were not just collecting good practices. We were preserving enough failed and superseded state to see what had broken, why it had broken, and whether the repair actually changed the thing we cared about.
 
@@ -78,7 +76,6 @@ Then, if you think I am full of shit, the receipts are there. That is what the a
 - link claim boundaries to CLM-0001 through CLM-0007 without exposing ledger IDs in every sentence;
 - validate exact repository counts/timing against `ORCHESTRATOR-WEEKEND-CHRONOLOGY.md`;
 - preserve `ADAM` as chat-label terminology, not anthropomorphic identity;
-- ensure the API-key quote or paraphrase is publication-approved before finalization;
 - do not turn the observed human-orchestrator allocation into a general empirical prescription;
 - retain the distinction between durable project state, task state, and operating context;
-- keep Cui out of the opening unless it later earns a concrete downstream role.
+- keep detailed API-key, Brain Swap, Astra-cost, and Cui scenes in their dedicated chapters rather than re-expanding them here.
