@@ -1,6 +1,6 @@
 # 5. Verification is not a magic second opinion
 
-Status: **prose pilot V0 — reader-facing draft, not final manuscript**
+Status: **prose pilot V1 — reader-facing draft, not final manuscript**
 
 There is a comforting ritual in AI-assisted work:
 
@@ -92,7 +92,7 @@ Maybe.
 
 But `different provider` or `different model family` is still only a provenance fact until you know something about the failures.
 
-Two systems can be trained on overlapping data, optimize toward similar preferences, inherit the same bad premise from the prompt, rely on the same incomplete evidence, or simply find the same wrong answer plausible.
+Two reviewers can inherit the same bad premise from the prompt, rely on the same incomplete evidence, or simply find the same wrong answer plausible.
 
 Conversely, the same model can sometimes be useful on a second pass because stochastic sampling, a different prompt, withheld producer context, or an adversarial role exposes a different error.
 
