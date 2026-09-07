@@ -1,6 +1,6 @@
 # 3. Configuration is a hypothesis, not a default
 
-Status: **prose pilot V0 — reader-facing draft, not final manuscript**
+Status: **prose pilot V1 — reader-facing draft, not final manuscript**
 
 A lot of AI advice contains an unstated default:
 
@@ -94,7 +94,7 @@ The lesson is:
 
 Sometimes the important design choice is which cases should be automated, which should be delegated, and what information each actor should receive.
 
-The smartest human-AI workflow can, in some settings, involve **less** human-AI interaction.
+An effective human-AI policy can, in some settings, involve **less** direct human-AI interaction.
 
 This was one reason the old `Collaborate` box lost top-level status in this project. Collaboration is a configuration you can choose. It is not automatically the advanced form of AI use.
 
@@ -114,21 +114,19 @@ Contextual clinical history helped. The AI prediction, on average, did not impro
 
 Under the study's estimated environment, conditional assignment among human, AI, and assisted-human configurations was preferable for many cases to simply giving the AI output to every radiologist.
 
-Again, this does not prove a universal routing rule.
+Again, this does not establish a universal routing rule.
 
-It does not prove radiologists should be replaced by AI.
+It does not establish that radiologists should be replaced by AI.
 
-It does not even prove the same result would survive a different interface, different calibration, different case mix, or different model.
+It does not even establish that the same result would survive a different interface, different calibration, different case mix, or different model.
 
-It proves something much less cinematic:
+It shows something much less cinematic in this setting:
 
 > A strong component does not guarantee a strong combination.
 
-Human and AI errors, information, incentives, confidence, and decision rights interact.
-
 The system is not just `human accuracy + AI accuracy`.
 
-How information moves between them matters.
+How information is presented and how decision responsibility is allocated can change the resulting system performance.
 
 ---
 
@@ -188,7 +186,7 @@ Prediction disclosure is not routing.
 
 Automation is not tutoring.
 
-A system can fail because the model is weak. It can also fail because a perfectly capable model has been inserted into a bad information or decision arrangement.
+A system can fail because the model is weak. It can also fail because an individually strong model has been inserted into an information or decision arrangement that does not improve the combined outcome.
 
 That distinction matters because the fix is different.
 
@@ -208,13 +206,13 @@ It appeared in some software-development evidence.
 
 It appeared in peer support among people who said they had more difficulty providing support.
 
-Then another experiment with entrepreneurs showed the direction reversing: lower-baseline participants worsened while stronger businesses improved.
+Then another experiment with entrepreneurs showed the direction reversing: lower-baseline entrepreneurs did worse while higher-baseline entrepreneurs improved.
 
 That does not mean the earlier pattern was fake.
 
 It means `experience`, `skill`, `baseline performance`, and `self-identified difficulty` are not one universal moderator hiding under four names.
 
-Different tasks demand different kinds of judgment. Different assistance designs remove different bottlenecks. Different users may be better or worse at noticing when the AI is helping versus confidently driving into a ditch.
+The tasks are different. The assistance designs are different. The measured outcomes are different.
 
 The current evidence is enough to kill the shortcut:
 
@@ -249,7 +247,7 @@ The possible arrangements might include:
 - sustained human-AI iteration;
 - different interfaces exposing the same underlying model.
 
-That list is not a taxonomy of every possible system.
+That list is illustrative, not a taxonomy of every possible system.
 
 It is a reminder that `human + AI` is not one treatment.
 
@@ -258,8 +256,6 @@ The right comparison also depends on what you care about.
 If you care about supporting workers, compare against workers alone.
 
 If you care about maximizing output quality, compare against the strongest plausible standalone or alternative workflow too.
-
-If you care about error coverage, look at where the actors fail differently.
 
 If you care about learning, measure later unaided performance rather than assuming current assistance creates durable capability.
 
