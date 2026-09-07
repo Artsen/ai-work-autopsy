@@ -48,7 +48,8 @@ def load_builder():
 
 
 def normalized(path: Path) -> str:
-    return path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return text.rstrip() + "\n"
 
 
 def metrics(paths: list[Path]) -> tuple[int, int, int]:
