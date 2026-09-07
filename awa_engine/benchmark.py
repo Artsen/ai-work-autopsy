@@ -11,7 +11,7 @@ timers, search providers, model calls, or workflow replay here.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Mapping, Sequence
 
 from .fixtures import (
     DR0002_BENCHMARK,
@@ -123,16 +123,11 @@ def load_dr0002_benchmark(ledger: Ledger) -> str:
                 propagates_staleness=True,
             )
 
-    # Attach the raw-artifact identity to the already-preserved execution
-    # attempts. We preserve references/hashes rather than pretending the attempt
-    # table itself is the raw review artifact.
     for attempt_id, raw_id in [
         ("ATTEMPT-REV0012-BLIND", "REV-0012-RAW-BLIND"),
         ("ATTEMPT-REV0012-INFORMED", "REV-0012-RAW-INFORMED"),
     ]:
         attempt = ledger.get_attempt(attempt_id)
-        # ExecutionAttempt is append-only in this baseline. The mapping therefore
-        # belongs on the raw ReviewRun record instead of mutating the attempt.
         raw = ledger.get_record(raw_id)
         payload = dict(raw.payload)
         payload["execution_attempt_id"] = attempt.id
@@ -140,6 +135,118 @@ def load_dr0002_benchmark(ledger: Ledger) -> str:
         ledger.update_payload(raw_id, payload, merge=False)
 
     return run_id
+
+
+def adjudicate_evidence_candidate(
+    ledger: Ledger,
+    *,
+    candidate_id: str,
+    adjudication_id: str,
+    disposition: str,
+    reviewed_records: Sequence[Mapping[str, Any]] = (),
+    rationale: str,
+) -> list[str]:
+    """Accept, revise, reject, or split one evidence candidate without rewriting it.
+
+    Each reviewed-record spec requires ``id``, ``source_representation_id`` and
+    ``locator``. Optional ``payload`` fields are copied into the EvidenceRecord.
+    The original EvidenceCandidate remains durable and its transition history
+    records the adjudication outcome.
+    """
+
+    if disposition not in {"accept", "revise", "reject", "split"}:
+        raise LedgerError(f"invalid evidence disposition: {disposition}")
+    candidate = ledger.get_record(candidate_id)
+    if candidate.kind != "EvidenceCandidate":
+        raise LedgerError("candidate_id must identify an EvidenceCandidate")
+
+    if disposition == "reject" and reviewed_records:
+        raise LedgerError("rejected evidence cannot create reviewed EvidenceRecords")
+    if disposition in {"accept", "revise"} and len(reviewed_records) != 1:
+        raise LedgerError(f"{disposition} requires exactly one reviewed EvidenceRecord")
+    if disposition == "split" and len(reviewed_records) < 2:
+        raise LedgerError("split requires at least two reviewed EvidenceRecords")
+
+    output_ids: list[str] = []
+    with ledger.transaction():
+        ledger.create_record(
+            record_id=adjudication_id,
+            kind="Decision",
+            run_id=candidate.run_id,
+            status="complete",
+            payload={
+                "role": "evidence_adjudication",
+                "candidate_id": candidate_id,
+                "disposition": disposition,
+                "rationale": rationale,
+            },
+        )
+        ledger.link_dependency(
+            candidate_id,
+            adjudication_id,
+            "adjudicated_by",
+            propagates_staleness=True,
+        )
+
+        if disposition == "reject":
+            ledger.set_status(
+                candidate_id,
+                "rejected",
+                cause="evidence adjudication",
+                metadata={"adjudication_id": adjudication_id},
+            )
+        else:
+            ledger.set_status(
+                candidate_id,
+                "reviewed",
+                cause=f"evidence adjudication: {disposition}",
+                metadata={"adjudication_id": adjudication_id},
+            )
+            for spec in reviewed_records:
+                evidence_id = str(spec["id"])
+                representation_id = str(spec["source_representation_id"])
+                representation = ledger.get_record(representation_id)
+                if representation.kind != "SourceRepresentation":
+                    raise LedgerError(
+                        "source_representation_id must identify a SourceRepresentation"
+                    )
+                payload = dict(spec.get("payload", {}))
+                payload.update(
+                    {
+                        "source_representation_id": representation_id,
+                        "locator": spec["locator"],
+                        "review_disposition": disposition,
+                        "adjudication_id": adjudication_id,
+                    }
+                )
+                ledger.create_record(
+                    record_id=evidence_id,
+                    kind="EvidenceRecord",
+                    run_id=candidate.run_id,
+                    status="reviewed",
+                    payload=payload,
+                )
+                ledger.link_dependency(
+                    representation_id,
+                    evidence_id,
+                    "supports_extraction",
+                    propagates_staleness=True,
+                )
+                ledger.link_dependency(
+                    candidate_id,
+                    evidence_id,
+                    "reviewed_as",
+                    propagates_staleness=True,
+                )
+                ledger.link_dependency(
+                    adjudication_id,
+                    evidence_id,
+                    "authorized_reviewed_record",
+                    propagates_staleness=True,
+                )
+                output_ids.append(evidence_id)
+
+    return output_ids
 
 
 def load_publication_benchmark(ledger: Ledger) -> str:
