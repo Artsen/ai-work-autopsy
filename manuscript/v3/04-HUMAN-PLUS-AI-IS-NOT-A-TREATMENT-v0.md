@@ -70,13 +70,11 @@ The underlying question survived perfectly well:
 
 Useful question; bad box.
 
-## Cost is part of configuration too
+## Cost changed our configuration too
 
-Our Astra rule is project-case evidence, not empirical support for the claims above. But it taught me something the academic discussion can make weirdly easy to forget: **the best configuration is partly economic and operational.** A setup can be slightly more accurate and ten times as expensive. A smarter model can require a local handoff every time. A human review step can catch rare defects while creating a queue that wipes out the generation speedup. A cheap automated reviewer can produce enough noise that somebody has to babysit it.
+The Astra rule is project-case evidence, not empirical support for the claims above. Its value in this chapter is simpler: a worker can be technically capable and still be the wrong allocation because of cost, access, handoff burden, latency, or review overhead. Those constraints changed our own routing in real time.
 
-Those are not footnotes after `performance`; they are part of what makes a workflow usable. This project measured them badly at first. We got good at counting model/API costs and tiny pieces of command burden before measuring the much larger human reading, adjudication, and maintenance costs. Later we became stricter about saying **known cost** versus **unknown cost** instead of filling blanks with vibes.
-
-The broader author estimate for direct model/Astra/run expense across the weekend is under $30. That is rough context, not an audited invoice and definitely not the total cost of the project. Human time dominates the unknown side of the ledger. The useful point here is simply that resource constraints actually changed which worker we used for which job.
+The detailed cost autopsy belongs later. For now the point is merely that `best model` and `best worker for this step` are not synonyms, even before you get to epistemology.
 
 ## Describe the system before judging it
 
@@ -103,5 +101,4 @@ The next part of the story is where our original framework finally had to admit 
 - Nielsen population must remain law students, not practicing lawyers.
 - METR result is bounded to 16 experienced OSS developers, familiar mature repositories, and early-2025 tools; do not generalize `AI slows developers`.
 - `configuration is a hypothesis` and `interface can be the treatment` are practitioner synthesis/writing, not shared measured constructs across every study.
-- Broad author estimate `under $30` must remain labeled as an author estimate; do not merge it with EXP-0009's formal ~$1.48 list-price estimate or imply total labor cost.
-- The Astra-cost scene is project case evidence about allocation under constraints, not empirical support for CLM-0002/0005.
+- The Astra-cost scene is project case evidence about allocation under constraints, not empirical support for CLM-0002/0005. Keep detailed dollar accounting in Chapter 7.
