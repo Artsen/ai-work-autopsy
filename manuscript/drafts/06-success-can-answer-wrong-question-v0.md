@@ -1,12 +1,12 @@
 # 6. Success can answer the wrong question
 
-Status: **prose pilot V0 — reader-facing draft, not final manuscript**
+Status: **prose pilot V1 — reader-facing draft, not final manuscript**
 
 There is a very easy way to make an AI project look successful: pick a metric the AI is good at improving, measure it while the AI is helping, and stop there.
 
 This is not necessarily fraud. Most of the time it is much more ordinary than that. People measure what is nearby.
 
-Did the worker finish faster? Did the student answer more practice problems correctly? Did the writer produce something judges liked more? Did the employee spend less time in email? Did the human+AI pair beat the human alone?
+Did the worker finish faster? Did the student answer more practice problems correctly? Did the writer produce something judges liked more? Did the employee spend less time in email?
 
 Those can all be legitimate questions.
 
@@ -17,8 +17,6 @@ The problem starts when the answer to one question quietly gets promoted into th
 `Better while assisted` becomes `learned more`.
 
 `Better individual output` becomes `better for the organization`.
-
-`Human + AI beat the human` becomes `the combination was the best available system`.
 
 At that point the measurement has not necessarily failed. We have.
 
@@ -51,15 +49,15 @@ And, for the thing actually measured during practice, that would not even be a r
 
 Then the AI was removed.
 
-On the later unassisted exam, students from the unrestricted-GPT condition performed **17% worse than control**.
+On the later unassisted exam, students from the unrestricted-GPT condition performed significantly worse than control.
 
-That result does not prove that AI generally makes students worse at math. It does not prove that workplace AI causes deskilling. It does not prove that the students permanently lost capability they previously possessed.
+That result does not show that AI generally makes students worse at math. It does not show that workplace AI causes deskilling. It does not show that the students permanently lost capability they previously possessed.
 
-It proves something narrower and, for evaluation, much more annoying:
+In that experiment, it shows something narrower and, for evaluation, much more annoying:
 
 > A large gain while the tool is present does not by itself tell you what the human can do after the tool is gone.
 
-The guardrailed tutor makes the story even more useful because it prevents the obvious anti-AI interpretation.
+The guardrailed tutor makes the story even more useful because it blocks the obvious anti-AI interpretation.
 
 That condition preserved large assisted-practice gains and avoided the same later exam penalty. But it also did **not** produce a positive unassisted-exam effect over control.
 
@@ -75,8 +73,6 @@ The cleaner story is:
 
 > The assistance design changed what happened, and the favorable assisted metric was not a sufficient proxy for the later unaided metric.
 
-That is a much less exciting sentence than `AI makes students 127% better at math`, which is probably why it is also a more useful one.
-
 There is counter-pressure in the reviewed evidence too.
 
 In a customer-support deployment studied by Brynjolfsson and colleagues, previously exposed workers remained above their pre-AI productivity baseline during periods when the assistant stopped supplying suggestions. The authors treated the pattern as suggestive evidence that workers had learned from the system rather than merely borrowing its output in the moment.
@@ -87,11 +83,11 @@ But that is exactly why it matters here.
 
 It stops us from turning one important counterexample into another universal law.
 
-Sometimes assistance may substitute for human effort. Sometimes it may teach reusable patterns. Sometimes the design may preserve immediate gains while reducing later downside. Sometimes the thing we call `skill` is not even what the study measured.
+Sometimes assistance may substitute for human effort. Sometimes it may help people learn reusable patterns. Sometimes assistance design may change what persists after the tool is removed. Sometimes the thing we casually call `skill` is not even what the study measured.
 
-The current evidence does not support one durable-capability effect in either direction.
+The examples discussed here do not justify one expectation about later unaided capability across settings.
 
-What it does support is the measurement rule:
+What they do justify is the measurement rule:
 
 > **If you care what the human can do later without the system, measure that separately.**
 
@@ -101,7 +97,7 @@ Do not infer it from how impressive the dashboard looked while the system was tu
 
 ## A local win is not a roll-up
 
-The second problem is not about time. It is about level.
+The second problem is not mainly about time. It is about level of analysis.
 
 Suppose AI improves the work of an individual person.
 
@@ -113,57 +109,45 @@ The worker saved time, therefore the **team** became more productive.
 
 The individual output improved, therefore the **organization** improved.
 
-The creative artifact scored better, therefore the **creative ecosystem** improved.
+The creative artifact scored better, therefore the **pool of creative output** improved in every way that matters.
 
 Maybe.
 
 But the local result does not finish that argument for you.
 
-Doshi and Hauser provide a particularly clean example because two outcomes moved in different directions inside the same experiment.
+Doshi and Hauser provide a particularly clean example because two outcomes moved differently inside the same experiment.
 
 Writers who received GPT-4-generated story ideas produced stories that evaluators rated more highly on measures of creative output. That is a real positive result.
 
 At the same time, the AI-assisted stories became **more similar to one another** than the human-only stories.
 
-That second result is not proof of cultural collapse. Similarity is not automatically bad. The study does not establish long-run artistic welfare, market diversity, or some grand theory where ChatGPT turns every novel into the same beige paste.
+That second result is not proof of cultural decline. Similarity is not automatically bad. The study does not establish long-run artistic welfare, market diversity, or some grand theory of machine-assisted creative decay.
 
-But it does establish that these were two different outcomes.
+But it does establish that these were two different outcomes at different levels.
 
 An individual story can score better while the distribution of stories changes in another direction.
 
 If your question is `Did this writer produce a higher-rated story?`, the individual rating matters.
 
-If your question is `What happened to diversity across the pool of stories?`, you need a different measurement.
+If your question is `What happened to diversity across the pool of stories?`, you need a measurement of the pool.
 
 One cannot be silently substituted for the other just because the first number is nicer.
 
-The same logic appears at an organizational scale in a field experiment of Microsoft 365 Copilot.
+A field experiment of Microsoft 365 Copilot gives a messier but still useful version of the same warning.
 
-Among users, workers spent roughly two fewer hours per week on email during the latter part of the experiment and reduced work outside normal hours.
+Among users, workers spent roughly two fewer hours per week on email during the latter part of the experiment and reduced work outside normal hours. Those are real local benefits.
 
-Again: real local benefits.
+The researchers did not, however, detect a broad change in measured task quantity or composition over the study horizon.
 
-But the researchers did not detect a broad change in measured task quantity or composition over the study horizon.
-
-That does not prove Copilot failed at the organizational level. Adoption was incomplete. The telemetry could only observe certain things. Individual tool provision is not the same intervention as coordinated organizational redesign, so this study does not tell us what a broader redesign would produce.
-
-The result is useful precisely because it refuses both easy stories.
-
-Not:
-
-> Workers saved time, therefore the organization was transformed.
-
-And not:
-
-> The organization was not transformed, therefore the worker-level savings were fake.
-
-Both can be wrong at the same time.
+That is **not** a clean individual-versus-organization ladder. Email time, task quantity, and task composition are different outcomes, and the telemetry observed only part of what an organization might care about. The result is useful because it shows how quickly a local time-saving result can be asked to carry a much broader productivity story than the measurement itself supports.
 
 The narrower conclusion is:
 
-> **If the outcome you care about exists at a higher level, measure the higher level.**
+> **Measure at the level relevant to the decision you are making.**
 
-A favorable local result can be relevant evidence. It is not the whole case.
+If direct measurement is impossible, use proxy evidence if you must — but label it as a proxy instead of letting it impersonate the outcome.
+
+A favorable local result can be relevant evidence for a broader case. It is not the whole case.
 
 ---
 
@@ -187,11 +171,11 @@ In the evidence reviewed for this project, researchers have measured things like
 - time spent on email;
 - work outside normal hours;
 - cross-output similarity;
-- policy-level performance under different human/AI allocation schemes.
+- performance under different allocation policies.
 
 Those are not interchangeable.
 
-A system can improve one while doing nothing to another. It can improve one now and hurt another later. It can improve the individual's result while leaving a broader outcome unchanged. It can help humans relative to humans alone while still underperforming the AI alone.
+A system can improve one while doing nothing to another. It can improve one now and hurt another later. It can improve an individual's result while leaving a broader outcome unchanged.
 
 Once you see that, a sentence like `AI increases productivity by 30%` starts to look incomplete in the same way `this medicine improves health by 30%` would look incomplete.
 
@@ -207,9 +191,9 @@ Compared with **what alternative**?
 
 For **how long**?
 
-And at **what level of the system**?
+And at **what level relevant to the decision**?
 
-The reviewed corpus has become increasingly hostile to treating `AI use` as one homogeneous treatment too.
+The same problem applies to the input side. `Used AI` is often too coarse a treatment label.
 
 In legal work, AI-generated highlighting helped where AI-generated summaries did not, and combining more assistance was less efficient than highlighting alone.
 
@@ -219,37 +203,13 @@ In peer support, just-in-time feedback around a human-authored response improved
 
 So even the independent variable can be mushy.
 
-`Used AI` can mean generation, feedback, routing, highlighting, summarization, tutoring, prediction disclosure, automation, or some ugly hybrid nobody has named yet.
+`Used AI` can mean generation, feedback, routing, highlighting, summarization, tutoring, automation, or some hybrid nobody has named yet.
 
 If two studies both say `AI-assisted`, that does not mean they tested the same intervention.
 
----
+The same caution applies to population labels. Some reviewed studies found larger gains among lower-experience or lower-baseline participants; another entrepreneurship experiment showed the opposite directional pattern. `Experience`, `baseline performance`, `skill`, and `self-identified difficulty` are not interchangeable constructs, and the current evidence does not give us a universal answer to `who benefits most?`
 
-## The worker variable is not a cheat code either
-
-Another tempting compression is to find the kind of person who benefits most.
-
-Maybe AI helps novices more.
-
-There is evidence that points that way in some settings.
-
-Customer-support agents with less experience benefited more in one large deployment. Less-experienced software developers showed larger measured gains in another set of company experiments. Lower initial performers received larger quality gains in a professional-writing experiment. Peer supporters who said they had difficulty providing support showed a larger empathy increase from just-in-time feedback.
-
-That starts to look like a pattern.
-
-Then the entrepreneurship study ruins the party.
-
-In that experiment, lower-baseline entrepreneurs got worse while stronger businesses improved.
-
-Now we have a choice.
-
-We can invent a sophisticated-sounding universal theory that explains both directions after the fact.
-
-Or we can admit that `experience`, `baseline performance`, `skill`, and `self-identified difficulty` are not even the same construct, the tasks are wildly different, and the direction of benefit did not generalize cleanly across settings.
-
-The second option is less satisfying and currently better supported.
-
-There may eventually be useful predictive moderators. The present corpus does not give us a universal worker cheat code.
+That belongs in the success claim too. A result for one population is not automatically a result for another.
 
 ---
 
@@ -259,7 +219,9 @@ The annoying answer is: the thing you actually care about.
 
 The useful answer is slightly more specific.
 
-Before declaring an AI deployment successful, make at least these choices explicit:
+**Start by defining the decision question before choosing the metric.** If the question is `Does this make people faster while the tool is available?`, measure that. If the question is `Does this teach a durable skill?`, include a later unaided measure. If the question is organizational, decide what organizational outcome would actually count before a local proxy becomes the de facto answer.
+
+Then make at least these choices explicit:
 
 **What is the outcome?**
 
@@ -271,27 +233,39 @@ A result from expert radiologists, Kenyan microentrepreneurs, high-school math s
 
 **What exactly is the assistance?**
 
-Do not hide highlighting, feedback, generation, routing, automation, tutoring, and prediction disclosure under one checkbox called `AI` if the design is part of the intervention being compared.
+Do not hide highlighting, feedback, generation, routing, automation, or tutoring under one checkbox called `AI` if the design is part of the intervention being compared.
 
 **What is the comparison?**
 
-Human + AI beating human alone is not the same question as human + AI beating AI alone. Augmentation is not synergy.
+Compared with the human alone? The previous workflow? A different AI-assisted design? No tool? A competing system? The comparator is part of the question.
 
 **What level are you measuring?**
 
-Individual, team, organization, collective, market, system — these are examples of different decision levels, not one outcome ladder. Changing the level changes the evidentiary question; a favorable local measurement does not answer a broader one automatically.
+Measure the level relevant to the decision. If you only have lower-level evidence for a broader claim, say so.
 
 **What is the time horizon?**
 
-During the task, next week, after the tool is removed, after the process is redesigned, six months later — these can be different outcomes.
+During the task, next week, after the tool is removed, after the process changes, six months later — these can be different outcomes.
 
 This is not a new six-part framework. It is a checklist for catching outcome slippage before a favorable metric grows into a claim it never measured.
 
-This does not require a forty-seven-cell evaluation matrix for every email you write with a chatbot.
+It should be applied to negative claims too. `AI made this metric worse` does not get a free pass to become `AI harms workers`, `AI harms learning`, or `AI harms organizations` without the same questions about outcome, population, intervention, comparator, level, and horizon.
+
+This also does not require a forty-seven-cell evaluation matrix for every email you write with a chatbot.
 
 The amount of measurement should match the stakes.
 
 But if someone is making an expensive deployment decision, changing a workflow, claiming an ROI number, redesigning a job, or arguing that AI improves human capability, `we measured something favorable while the tool was on` is not enough.
+
+Here is the difference between a mushy success claim and a bounded one:
+
+> **Mushy:** `AI increased productivity.`
+
+> **Bounded:** `For this group, using this assistance design reduced time spent on this task over this measurement period compared with the prior workflow. We did not measure later unaided capability or organization-level output.`
+
+The bounded version is less exciting.
+
+It is also much harder to accidentally use as evidence for something it never measured.
 
 The deeper pattern here is not anti-AI.
 
@@ -299,9 +273,9 @@ It is anti-slippage.
 
 Do not let a real result answer a bigger question than the study or measurement actually asked.
 
-AI can work extremely well and you can still misunderstand what improved.
+A deployment can produce a genuine improvement and you can still misunderstand what improved.
 
-That may be one of the strangest things about this entire project: some of the most important failure modes happen **after the metric moves in the direction you wanted**.
+That may be one of the stranger things about this project: important evaluation mistakes can happen **after the metric moves in the direction you wanted**.
 
 The model does better.
 
@@ -311,30 +285,6 @@ The task gets faster.
 
 Everybody celebrates.
 
-And the autopsy starts by asking:
+And the useful question is still:
 
 > Better at what, exactly?
-
----
-
-## Draft traceability notes
-
-This prose pilot is reader-facing synthesis, not a new claim record.
-
-Primary canonical support:
-
-- `CLM-0005` — AI effects should not be assumed to transfer uniformly across tasks, populations, assistance designs, outcomes, or time horizons.
-- `CLM-0006` — better assisted performance does not by itself establish better later unaided human performance.
-- `CLM-0007` — individual/local gains do not by themselves establish collective or organizational improvement.
-
-Primary evidence families referenced in prose:
-
-- Bastani et al. (`EVD-0110`–`EVD-0112`);
-- Brynjolfsson et al. outage evidence (`EVD-0005`) as counter-pressure;
-- Doshi & Hauser (`EVD-0113`–`EVD-0114`);
-- Dillon et al. (`EVD-0103`–`EVD-0104`);
-- Nielsen et al. (`EVD-0107`–`EVD-0109`);
-- Sharma et al. (`EVD-0115`–`EVD-0116`);
-- Noy & Zhang / Cui / Otis and related heterogeneity EVDs through `CLM-0005`.
-
-The drafting pass intentionally uses `does not by itself establish` / `not the same measurement` language rather than stronger causal claims such as `AI causes deskilling`, `local gains are irrelevant`, or `AI homogenizes culture`.
