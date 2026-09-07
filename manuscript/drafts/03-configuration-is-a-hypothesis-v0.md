@@ -1,306 +1,141 @@
 # 3. Configuration is a hypothesis, not a default
 
-Status: **prose pilot V1 — reader-facing draft, not final manuscript**
+Status: **prose pilot V2 — reader-facing draft, not final manuscript**
 
 A lot of AI advice contains an unstated default:
 
 > Keep the human in the loop.
 
-It sounds responsible.
+That sounds responsible, but it does not describe a system.
 
-Sometimes it is.
-
-It is also not a complete system design.
-
-`Human in the loop` can mean almost anything. The human might be writing the first draft while AI critiques it. The AI might generate a draft while the human approves it. The AI might rank cases and hand uncertain ones to people. The human might see the AI's prediction, or not see it. The AI might automate some cases, summarize others, highlight evidence, propose options, or simply sit there waiting for somebody to ask it a question.
+The human might write while the AI critiques. The AI might draft while the human approves. The model might rank cases and hand uncertain ones to people. It might summarize, highlight, generate options, automate easy cases, or provide feedback without taking over the task.
 
 Those are different interventions.
 
-Calling all of them `human + AI` is a little like evaluating transportation by comparing `person + vehicle` against walking.
+Calling all of them `human + AI` is a little like evaluating transportation by comparing `person + vehicle` against walking. The plus sign hides most of the design.
 
-You have hidden most of the design inside the plus sign.
+This chapter uses **configuration** as a practical umbrella for that design: who does what, what information each actor sees, what authority each actor has, and how work moves between them. **Assistance design** is narrower: the particular way the AI helps inside that configuration.
+
+Neither term is a universal taxonomy. They are simply more precise than `used AI`.
 
 ---
 
 ## Augmentation is not synergy
 
-One of the cleanest reasons to care about this comes from a meta-analysis by Vaccaro and colleagues.
+A meta-analysis by Vaccaro and colleagues gives us a clean reason to care about the distinction.
 
-They separated two questions that are very easy to collapse.
+They compared two questions.
 
-First:
+**Augmentation:** does the human perform better with AI than without it?
 
-> Does the human perform better with AI than the human performs alone?
+**Synergy:** does the human+AI combination outperform whichever standalone actor, human or AI, was already better?
 
-Call that **augmentation**.
+Across 106 experiments, human+AI systems improved on humans alone on average. Against the stronger standalone baseline, the pooled result went the other direction: the combined system underperformed the better standalone actor on average.
 
-Second:
+The review covered heterogeneous tasks, systems, populations, and metrics, and some combinations did achieve synergy. Task type and relative human-versus-AI capability materially changed the result.
 
-> Does the human+AI combination outperform whichever standalone actor — the human or the AI — was already better?
+So the useful distinction is simple:
 
-Call that **synergy**.
+> Making the human better is not the same as building the best-performing system.
 
-Those are not the same bar.
-
-Across 106 experiments in the review, human+AI systems improved on humans alone on average.
-
-That sounds like the familiar success story.
-
-But against the stronger standalone baseline, the pooled result went the other direction: the combined system underperformed whichever standalone actor was better on average.
-
-That does not mean people should be removed from AI-supported work.
-
-It does not mean AI-only is the universal answer.
-
-The review covered heterogeneous tasks, systems, populations, and metrics, with a literature window ending in mid-2023. Some combinations did achieve synergy. Task type and relative human-versus-AI capability changed the result materially.
-
-The useful lesson is narrower:
-
-> **Making the human better is not the same as building the best-performing system.**
-
-If your goal is to support a person, augmentation may be exactly the right success criterion.
-
-If your goal is to maximize system performance, you need the stronger comparison too.
-
-That sounds obvious after somebody gives the two comparisons different names.
-
-Before that, they both tend to become `human + AI worked`.
+If the goal is worker support, augmentation may be exactly the right success criterion. If the goal is maximum system performance, the stronger alternatives matter too.
 
 ---
 
-## Sometimes giving the human more AI adds almost nothing
+## More direct AI interaction can add very little
 
-A fact-checking experiment makes the configuration problem more concrete.
+A fact-checking experiment makes the configuration problem concrete.
 
-The researchers compared several policies for dividing cases between people and AI.
+Researchers compared several policies for dividing cases between people and AI. One policy automated cases where the AI was confident and sent uncertain cases to humans while showing the AI prediction. Another automated confident cases and sent the rest to humans without that prediction.
 
-One policy automated cases where the AI was confident and sent uncertain cases to humans while also showing those humans the AI prediction.
+In that experiment, the two policies were statistically indistinguishable. The extra direct assistance added negligible value beyond selective automation.
 
-Another, simpler policy automated confident cases and sent the rest to humans **without** the AI prediction.
+That finding belongs to a structured binary fact-checking setting with a specific human/AI information structure. It does not give us a general rule for writing, programming, research, or strategy work.
 
-In that experiment, the two policies were statistically indistinguishable. The extra direct AI assistance to the human added negligible value beyond selective automation.
+What it does give us is a counterexample to the idea that more direct interaction must be where the value comes from. Sometimes the important choice is which cases get automated, which get delegated, and what information moves with the case.
 
-That is a very specific result.
-
-Binary fact checking is not open-ended research, writing, programming, or strategy work. The best policy depended on the task's particular human/AI information and error structure.
-
-So the lesson is not:
-
-> Stop showing humans what the AI thinks.
-
-The lesson is:
-
-> Do not assume that more direct interaction is where the value comes from.
-
-Sometimes the important design choice is which cases should be automated, which should be delegated, and what information each actor should receive.
-
-An effective human-AI policy can, in some settings, involve **less** direct human-AI interaction.
-
-This was one reason the old `Collaborate` box lost top-level status in this project. Collaboration is a configuration you can choose. It is not automatically the advanced form of AI use.
+This was one reason the old `Collaborate` box lost top-level status. Collaboration is one configuration among several, not the advanced form of AI use.
 
 ---
 
-## A better AI prediction can still fail to improve the assisted human
+## A stronger component can still make a weak combination
 
-Professional radiology gives us another version of the problem.
+Professional radiology provides another version of the same problem.
 
-In one experiment, AI predictions were more accurate than most of the participating radiologists.
+In one experiment, the AI predictions were more accurate than most participating radiologists, yet showing those predictions did not improve average diagnostic quality. Contextual clinical history did help.
 
-You might expect that showing those predictions to the radiologists would raise average diagnostic quality.
+Under the study's estimated environment, conditional assignment among human, AI, and assisted-human configurations was preferable for many cases to simply showing the AI output to every radiologist.
 
-It did not.
+The result is specific to that study. A different model, interface, calibration scheme, case mix, or workflow could behave differently.
 
-Contextual clinical history helped. The AI prediction, on average, did not improve the assisted radiologist's diagnostic quality.
-
-Under the study's estimated environment, conditional assignment among human, AI, and assisted-human configurations was preferable for many cases to simply giving the AI output to every radiologist.
-
-Again, this does not establish a universal routing rule.
-
-It does not establish that radiologists should be replaced by AI.
-
-It does not even establish that the same result would survive a different interface, different calibration, different case mix, or different model.
-
-It shows something much less cinematic in this setting:
+Its value here is architectural:
 
 > A strong component does not guarantee a strong combination.
 
-The system is not just `human accuracy + AI accuracy`.
-
-How information is presented and how decision responsibility is allocated can change the resulting system performance.
+System performance depends on how capability, information, and decision responsibility are arranged, not just on the accuracy of each component in isolation.
 
 ---
 
-## And sometimes direct assistance works extremely well
+## Direct assistance can also work very well
 
-At this point it would be easy to accidentally turn the chapter into a manifesto for routing, automation, and leaving the poor human alone.
+The point is not to turn routing and automation into the new default.
 
-The evidence does not support that either.
+In a preregistered field experiment with hundreds of Procter & Gamble professionals, individuals using generative AI produced product-innovation solutions with quality comparable to two-person human teams without AI. AI-assisted individuals also crossed normal functional boundaries more often than workers without the tool.
 
-In a preregistered field experiment with hundreds of Procter & Gamble professionals, individuals using generative AI produced product-innovation solutions with quality comparable to two-person human teams working without AI. AI-assisted individuals also crossed normal functional boundaries more often than workers without the tool.
+That is strong positive evidence for direct AI-assisted individual work in that setting.
 
-That is substantial positive evidence for direct AI-assisted individual work.
+The lesson is therefore not `less interaction is better`. It is that the **configuration is part of the treatment**.
 
-In another randomized experiment on bounded professional-writing tasks, people using ChatGPT completed the work faster and produced higher-rated output. Lower initial performers saw larger quality gains in that setting.
-
-These are not awkward exceptions we need to explain away.
-
-They are the point.
-
-The chapter is not arguing that `less collaboration is better`.
-
-It is arguing that **the configuration is part of the treatment**.
-
-If one arrangement works well, record what the arrangement actually was instead of translating it into `AI is good` or `human + AI is best`.
+A useful result should be described with enough detail that someone can tell what arrangement actually produced it.
 
 ---
 
-## `AI-assisted` can hide the thing that caused the result
+## `AI-assisted` can hide the experimental variable
 
-Even when the human and AI roles look similar on paper, assistance design can change the outcome.
+Even when the human and AI roles sound similar, assistance design can change the result.
 
-A legal-work experiment is a useful example.
+A legal-work experiment compared different forms of AI assistance. AI-generated highlighting improved performance where AI-generated summaries alone did not. Combining highlighting with summaries was less efficient than highlighting alone, although it still improved efficiency over no assistance.
 
-Participants received different forms of AI assistance while doing the task.
+All of those conditions could be summarized casually as `lawyers used AI`, which would throw away the thing the experiment actually changed.
 
-AI-generated highlighting improved performance where AI-generated summaries alone did not. Combining highlighting with summaries was less efficient than highlighting alone, even though it still improved efficiency over no assistance.
+The distinction appears elsewhere too. Generation, feedback, routing, summarization, highlighting, prediction disclosure, tutoring, and automation are different interventions even when the underlying model family is similar.
 
-All of those conditions could be described casually as:
-
-> lawyers used AI
-
-That description throws away the experimental variable.
-
-The same problem appears elsewhere in the evidence.
-
-In the mathematics study from the previous chapter, unrestricted GPT and a teacher-designed tutor both counted as `AI assistance`, but they produced different later unaided outcomes.
-
-In peer support, the AI did not simply replace the writer. It supplied just-in-time feedback around a response the human was composing, and measured empathy improved.
-
-So `AI access` can be too crude a label.
-
-Generation is not feedback.
-
-Summarization is not highlighting.
-
-Prediction disclosure is not routing.
-
-Automation is not tutoring.
-
-A system can fail because the model is weak. It can also fail because an individually strong model has been inserted into an information or decision arrangement that does not improve the combined outcome.
-
-That distinction matters because the fix is different.
+When assistance design changes, the success claim may change with it.
 
 ---
 
-## There is no universal worker cheat code
+## Name the configuration before you celebrate it
 
-Configuration also includes who the system is being designed for.
+Before saying that a human-AI system worked, write down what `human-AI system` meant in that case.
 
-A tempting story appears in several studies: lower-experience or lower-baseline participants sometimes benefit more from AI.
+At minimum, answer three questions:
 
-That happened in customer support.
+1. **Who did what?** Which parts were performed by the human, the AI, or some routing rule?
+2. **What did each actor see?** Predictions, summaries, source material, feedback, uncertainty, or nothing at all?
+3. **What alternative did you compare against?** Human alone, AI alone, the old workflow, or another assisted design?
 
-It appeared in professional writing.
+Those questions define the intervention. They do not yet tell you whether the intervention succeeded.
 
-It appeared in some software-development evidence.
+That is the job of outcome evaluation, which comes later in this report. Section 5 asks whether a particular artifact or claim satisfies the property we care about. Section 6 asks whether the deployed configuration actually produced the decision-relevant outcome over the relevant population and time horizon.
 
-It appeared in peer support among people who said they had more difficulty providing support.
-
-Then another experiment with entrepreneurs showed the direction reversing: lower-baseline entrepreneurs did worse while higher-baseline entrepreneurs improved.
-
-That does not mean the earlier pattern was fake.
-
-It means `experience`, `skill`, `baseline performance`, and `self-identified difficulty` are not one universal moderator hiding under four names.
-
-The tasks are different. The assistance designs are different. The measured outcomes are different.
-
-The current evidence is enough to kill the shortcut:
-
-> AI helps novices more.
-
-It is not enough to replace it with the opposite shortcut.
+Keeping those jobs separate prevents `we checked the output` from turning into `the workflow is effective`, and prevents `the workflow improved one metric` from turning into `the design is generally best`.
 
 ---
 
-## Treat the deployment as a local hypothesis
+## Treat deployment as a local hypothesis
 
-This is where the word **configuration** earns its keep.
+The evidence does not give us a universal router that can assign every task to human, AI, or some ideal combination in advance.
 
-Instead of asking:
+The fact-checking and radiology studies were structured enough to estimate or validate policies that would be much harder to specify for open-ended work. The cross-domain meta-analysis found substantial heterogeneity rather than one simple allocation rule.
 
-> Should humans collaborate with AI?
+So deployment should remain testable and revisable.
 
-ask something closer to:
+Describe the arrangement precisely. Compare it against plausible alternatives. Then observe whether it produces the result you actually care about.
 
-> For this task, population, assistance design, outcome, and time horizon, which arrangement should we expect to work best — and what evidence would make us change it?
+If the result disagrees with the theory, change the arrangement instead of broadening the story until the deployment still sounds successful.
 
-The possible arrangements might include:
-
-- human alone;
-- AI alone;
-- human with AI-generated information;
-- AI draft with human approval;
-- human draft with AI feedback;
-- selective automation;
-- routing by uncertainty or case type;
-- escalation to a human;
-- sustained human-AI iteration;
-- different interfaces exposing the same underlying model.
-
-That list is illustrative, not a taxonomy of every possible system.
-
-It is a reminder that `human + AI` is not one treatment.
-
-The right comparison also depends on what you care about.
-
-If you care about supporting workers, compare against workers alone.
-
-If you care about maximizing output quality, compare against the strongest plausible standalone or alternative workflow too.
-
-If you care about learning, measure later unaided performance rather than assuming current assistance creates durable capability.
-
-If you care about organization-level outcomes, do not stop at individual task speed.
-
-The configuration and the success metric have to fit each other.
-
----
-
-## This is not a universal router
-
-There is an obvious way to overreact to all of this.
-
-Build a giant decision tree that claims to tell you, in advance, whether every task belongs to a human, AI, or some precise combination.
-
-The evidence does not earn that.
-
-The fact-checking and radiology studies had structured tasks and unusually explicit information environments. They could estimate or validate policies that would be much harder to specify for open-ended work.
-
-The cross-domain meta-analysis found substantial heterogeneity rather than one simple rule.
-
-Even worker characteristics changed direction across settings.
-
-So the practical discipline is more modest:
-
-1. **Name the configuration.** Do not write `used AI` when what you mean is `AI summarized documents and the human made the final decision`.
-2. **Name the alternatives.** Human alone is not always the only comparator that matters.
-3. **Name the outcome.** Speed, correctness, quality, later capability, and organization-level effects are not interchangeable.
-4. **Test where the stakes justify it.** A deployment is a local hypothesis, not proof that the same arrangement transports elsewhere.
-5. **Keep it revisable.** If the observed result disagrees with the theory, change the configuration instead of broadening the story until it sounds successful again.
-
-This is not a new five-step framework hiding in numbered-list clothing.
-
-It is a way to stop the plus sign in `human + AI` from doing all the design work.
-
-The strongest conclusion the current evidence supports is not:
-
-> Humans should always stay in the loop.
-
-or:
-
-> AI should replace the human whenever it can.
-
-It is:
+The strongest conclusion the current evidence supports is straightforward:
 
 > **The arrangement is part of what you are testing.**
 
-And if you cannot describe the arrangement precisely enough to compare it with an alternative, you probably do not yet know what your success result applies to.
+If you cannot describe the arrangement clearly enough to compare it with an alternative, you probably do not yet know what your success result applies to.
