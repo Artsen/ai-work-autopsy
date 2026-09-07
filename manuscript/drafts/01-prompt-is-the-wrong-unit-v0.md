@@ -1,203 +1,84 @@
-# 1. The prompt is the wrong unit of analysis
+# 1. The prompt is too small a unit for persistent work
 
-Status: **prose pilot V0 — reader-facing draft, not final manuscript**
+Status: **prose pilot V1 — reader-facing draft, not final manuscript**
 
 Prompting matters.
 
 A vague instruction can produce vague work. Missing context can send a model in the wrong direction. A carefully structured request can make a task easier to perform and easier to inspect.
 
-The problem begins when we use prompt quality as a proxy for work quality.
+The trouble starts when prompt quality becomes a proxy for work quality.
 
-A prompt is usually one input to a much larger process. It can be excellent while the surrounding work is still wrong.
+A model can follow an excellent instruction and still use stale evidence. It can produce a clean answer that nobody checks against the property that matters. It can improve a metric that turns out not to be the decision-relevant outcome. A second model can bless the result without adding much new failure coverage.
 
-The model can follow the instruction perfectly and use stale evidence. It can produce a clean answer that nobody checks against the property that matters. It can improve a metric that turns out to be the wrong success metric. A second model can bless the result without adding much new failure coverage. The information you needed can already exist in the project and never make it into the synthesis.
+Those failures live partly outside the prompt and sometimes outside the model response entirely.
 
-At that point, asking `Was this a good prompt?` is like debugging a production outage by rating the quality of the ticket that started the work.
+For a small task, that distinction may not matter. If I ask for ten names, a date conversion, or a rewrite I can judge immediately, the interaction may begin and end in one sitting. Most relevant state is visible. The output is cheap to discard.
 
-The prompt may matter. It is just no longer the whole object.
+Persistent work behaves differently.
 
----
+It survives across sessions. It accumulates sources, decisions, intermediate artifacts, requirements, corrections, and assumptions. Yesterday's output becomes today's input. A result gets handed to another person or system. The amount of generated material can exceed what one person can casually inspect. At that point, the current prompt is still important, but it is no longer a complete description of what determines the result.
 
-## A prompt is a unit of interaction
+## Four places the problem kept showing up
 
-For small tasks, that can be enough.
+The evidence in this report comes from heterogeneous settings: writing, software, education, radiology, fact-checking, legal work, workplace deployments, model evaluation, and others. Those studies are not one homogeneous experiment and I do not treat them as though they estimate one universal effect of `AI`.
 
-If I ask a model to rewrite a paragraph, convert a date format, explain a function, or brainstorm ten names, the interaction may begin and end in one sitting. I can often judge the output directly. Most of the relevant state fits in front of me.
+Many of them are more useful here as **bounded counterexamples to broad shortcuts**.
 
-Building a provenance graph and an adversarial review harness for that would be deranged.
+One credible case where direct assistance loses to another arrangement is enough to kill the universal rule that `human + AI` is always the best configuration. One case where newer evidence is retrieved but stale state still controls the answer is enough to separate retrieval from reliable use. One case where a verifier runs correctly but misses the required behavior is enough to separate checker type from checker adequacy. One case where assisted performance improves while later unaided performance does not is enough to show that those outcomes are different measurements.
 
-The problem changes when the work persists.
+Across the current claim ledger, those failures keep landing in four practical places:
 
-Now the model may be acting on decisions made yesterday, sources added last week, assumptions that have since changed, artifacts produced by earlier model calls, and review findings that only apply to one version of one claim.
+- **configuration** — who or what is doing the work, under what arrangement;
+- **information and state** — what is actually current, relevant, and controlling the work;
+- **verification** — what a check can validly establish about the artifact or claim;
+- **outcome evaluation** — what effect the deployment actually produced, for whom, compared with what, and over what horizon.
 
-The current prompt is still part of the system. It is no longer a complete description of the system.
+These are the four domains that earned sustained treatment in the first half because the reviewed claims repeatedly landed there. They are not offered as a complete taxonomy of AI-assisted work.
 
-This project eventually became an accidental demonstration of that difference. Research started as conversations and source collection. Then the work gained source records, evidence units, claims, decisions, experiments, review receipts, integrity checks, supersession questions, failed frameworks, and manuscript drafts.
+## Persistence turns interaction into a work-system problem
 
-No single prompt contains the project.
+A one-shot prompt has an obvious present tense. A long-running project has history, and history creates state-management questions even when every artifact technically fits inside a giant context window.
 
-More importantly, no single prompt can tell you whether the project is currently using the right state.
+Which decision is current? Which source version should control this task? Which earlier conclusion has been superseded? Is a rejected idea being kept for provenance or accidentally treated as live guidance? Did the latest answer change because the evidence changed, the prompt changed, or the model simply behaved differently on another run?
 
----
+This project ran into all of those problems in increasingly elaborate forms. Some of the machinery we built helped; some of it became its own bug farm. Those are project observations, not proof that every serious workflow needs our source ledger or integrity engine.
 
-## The failure can live outside the model response
+The more general point is smaller. Once work persists, **presence is not enough**. You need some way to distinguish state that exists from state that should currently influence the work, and some way to tell why an important result changed.
 
-Several of the claims in this report point to failures that prompt advice does not naturally capture.
+The same expansion happens with verification. `Be accurate` is an instruction. It is not an oracle. If the workflow produces more surface than a human can carefully inspect, the reliability question becomes which properties can be checked cheaply and directly, which require comparison with primary evidence, and which still require judgment.
 
-Section 3 shows that the arrangement between human and AI is part of the intervention. A beautifully written prompt does not tell you whether direct assistance was the right configuration in the first place.
+Outcome claims expand the object again. A fast answer, a better draft, a higher practice score, and an organization-level improvement are different things. Once the claim moves beyond `did the model answer this request?`, evaluation has moved beyond the prompt too.
 
-Section 4 shows that information can be available, retrieved, or retained without reliably controlling the decision. Better prompt wording does not automatically resolve stale memory or competing context.
+## The working thesis: the epistemic environment
 
-Section 5 shows that adding another reviewer does not establish independent scrutiny, and checker type does not establish checker validity. `Ask another AI to verify it` is itself just another prompt unless the review is tied to a failure it can actually detect.
-
-Section 6 shows that a real improvement can answer a narrower question than the one people later claim it answered. No prompt trick fixes a measurement problem that occurs after the output is generated.
-
-These are different failures. They share one annoying feature: the final model response can look fine while the work around it is poorly controlled.
-
----
-
-## The work becomes a state problem
-
-Persistence changes what has to be managed.
-
-A one-shot prompt has an obvious present tense. A long-running project accumulates history.
-
-Some of that history should remain active. Some should be superseded. Some is evidence. Some is commentary. Some is a rejected idea that should stay visible without continuing to influence the current answer.
-
-This distinction mattered enough in our own repository that a seemingly simple source `status` field eventually collapsed under scrutiny. `Reviewed`, `available`, `retained`, `current`, `redistributable`, and `authoritative for this decision` were not the same property. Trying to compress them into one lifecycle label created false clarity.
-
-That source-state mess was a methodology problem we created for ourselves, not a general empirical finding about AI projects. It still taught us something useful about the scale of the work: once state persists, you need to know what kind of state you are looking at before you decide what it should do.
-
-This is also why giant context windows do not magically reduce a long-running project to one prompt. Even if every artifact technically fits, Section 4 gives us reasons to care about position, distractors, noisy intermediate state, and stale conflicts.
-
-`It fits` is a capacity statement.
-
-`It is the right thing to use now` is a state judgment.
-
----
-
-## The work becomes a provenance problem
-
-When an answer changes, you eventually need to know why.
-
-Was the source updated?
-
-Did a reviewer catch a wording problem?
-
-Did the claim narrow because the evidence was weaker than we thought?
-
-Did a later experiment contradict the earlier framework?
-
-Did the model simply produce a different answer on another run?
-
-Without provenance, all of those changes can collapse into `the AI changed its mind`.
-
-That is not very useful for debugging.
-
-This project records source versions, evidence links, review conditions, experiment runs, decisions, and manuscript changes because we wanted to make those transitions inspectable. That architecture is a project choice, not something the literature uniquely derived for us.
-
-The practical point is more general and less glamorous: if work is going to survive across sessions and revisions, the artifact needs enough history that a later reader can distinguish `new evidence` from `new wording` from `new model behavior`.
-
-Otherwise revision becomes amnesia with timestamps.
-
----
-
-## The work becomes a verification problem
-
-AI can generate faster than a person can carefully inspect.
-
-That sounds like a productivity advantage until the generated surface becomes larger than the available review surface.
-
-Then the bottleneck moves.
-
-The important question is no longer only whether the model can produce the artifact. It is whether the workflow has checks that can validly inspect the important parts of the artifact without pretending every check sees everything.
-
-A test may settle a deterministic property. A primary-source comparison may settle an evidentiary question. A model critic may cheaply flag suspicious reasoning. A human may be needed where intent or ambiguity still matters.
-
-None of those is a universal final verifier.
-
-Section 5 handles that in detail. The connection here is that verification belongs to the work system, not merely to the wording of the producing prompt.
-
-The prompt can request `be accurate` all day. Accuracy still needs an observable reference somewhere.
-
----
-
-## The work becomes an outcome problem
-
-The system can also succeed locally and fail at the level you actually care about.
-
-A worker can finish faster without an organization measurably reorganizing its work. A student can perform better during assisted practice without showing better later unaided performance. A human can improve with AI while the combined human-AI system still fails to beat the stronger standalone actor.
-
-Those are not prompt failures.
-
-They are failures to define the object of success.
-
-That matters because serious AI work often ends with a claim about something larger than the response itself: productivity, learning, quality, decision support, organizational performance, reliability.
-
-Once the claim expands beyond `did the model answer this request?`, the evaluation has expanded too.
-
----
-
-## The emerging thesis is about the environment around the work
-
-After the framework failed and the claims survived, the project needed a way to describe what seemed to be common across these problems without pretending we had discovered another universal workflow.
-
-The current working thesis is:
+I use **epistemic environment** as a project-level umbrella for these surrounding conditions:
 
 > **When AI-assisted work becomes too large, fast, or persistent for one human to casually hold, inspect, and remember, competence increasingly depends on the epistemic environment around the work.**
 
-That sentence is **project synthesis**.
+That is project synthesis, not a literature-established law. No study in the evidence ledger measured an `epistemic environment score`, and I am not claiming to have discovered a new scientific construct.
 
-There is no single paper in the evidence ledger that measured `epistemic environment quality` and produced this law. The reviewed studies support pieces of the argument: configuration matters, information availability is not reliable use, verifier labels do not establish validity, and effects do not transfer uniformly across tasks, populations, designs, outcomes, or time horizons.
+The phrase is useful to me because ordinary `workflow design` can describe almost any sequence of actions, while this report keeps returning to a narrower concern: **what the work is permitted to treat as known, current, relevant, checked, and good enough to act on**.
 
-The repository supplies the rest of the synthesis by forcing us to deal with those problems at the same time.
+Depending on the task, the answer may involve allocation, source state, provenance, tests, model critics, human review, measurement, or almost none of those things. Governance and quality-control practices may cover much of the same territory. I am not asking the terminology to do more work than that.
 
-By `epistemic environment`, I mean the conditions that determine what the work is allowed to treat as known, current, checked, relevant, and good enough to act on.
+## Stakes and failure surface
 
-That includes things such as allocation, state, provenance, verification, challenge, revision, and measurement. The list is descriptive, not a new stage model. Different projects will need different amounts of each.
+There is no measured threshold where prompt engineering expires and some grander discipline begins.
 
----
+The practical threshold depends on what can go wrong and how expensive that wrongness is.
 
-## There is no measured threshold where prompting stops working
+By **stakes**, I mean the consequence and downstream reach of an error: how costly it is, how hard it is to reverse, and how many later decisions may inherit it.
 
-The words `large`, `fast`, and `persistent` are intentionally qualitative here.
+By **failure surface**, I mean the places an error can enter, survive, or escape detection. A disposable brainstorming prompt has a small surface. A months-long research project with changing sources, several model calls, downstream publication, and multiple reviewers has more places for a plausible mistake to persist.
 
-We have not measured a magic project size at which prompt engineering expires and epistemic engineering begins.
+That does not imply `high stakes = maximum process`. A cheap valid check is better than an elaborate ritual that does not observe the failure. The amount of machinery should earn its keep against a real risk.
 
-The useful distinction is operational.
+## Judge the work at the scale where it can fail
 
-If a task can be understood, checked, and safely discarded in one sitting, prompt-level techniques may be enough.
+For persistent AI-assisted work, the prompt is best understood as one control surface inside a larger system.
 
-If the work persists across sessions, accumulates conflicting state, feeds downstream decisions, produces more output than one person can casually inspect, or needs to remain explainable after the model context is gone, the surrounding system starts doing more of the reliability work.
+If the work can be understood, checked, and safely discarded in one sitting, prompt-level techniques may be enough. If it persists across sessions, accumulates conflicting state, feeds downstream decisions, or produces more output than one person can comfortably inspect, the surrounding system starts carrying more of the reliability burden.
 
-That does not mean every serious task needs this repository's machinery. Our own methodology has repeatedly demonstrated how easy it is to overbuild controls and then spend time fixing problems the controls created.
+That shift is what the rest of the first half examines. The point is not to demote prompting. It is to stop asking one message to explain failures that now live in configuration, state, verification, and evaluation.
 
-The amount of machinery should match the stakes and the failure surface.
-
----
-
-## Judge the work, not the prompt
-
-A prompt can be brilliant and sit inside a terrible process.
-
-A mediocre prompt can sometimes sit inside a well-controlled process that catches its failures quickly.
-
-So when the work matters, the better questions move outward:
-
-What arrangement produced this?
-
-What information actually controlled the decision?
-
-What check established the important properties?
-
-What changed since the previous version?
-
-What outcome are we calling success?
-
-What would make us revise the result?
-
-Those questions are not a replacement framework. They are examples of what becomes visible when the object of analysis shifts from the message sent to the model to the work produced around it.
-
-Prompting is still part of AI-assisted work.
-
-It is just a very small place to stand if you are trying to see the whole thing.
+A good prompt can improve the interaction. Persistent work eventually asks a larger question: **what made this result trustworthy enough to keep using after the interaction ended?**

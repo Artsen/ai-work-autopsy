@@ -1,197 +1,102 @@
 # 7. What survived the autopsy
 
-Status: **prose pilot V0 — reader-facing synthesis, not final manuscript**
+Status: **prose pilot V1 — reader-facing synthesis, not final manuscript**
 
-By this point the report has killed a framework, complicated the phrase `human + AI`, made context windows less comforting, demoted the second opinion from magic, and spent an entire chapter asking what the word `success` is hiding.
+By this point the report has pulled apart four different questions that often get compressed into `use AI well`:
 
-A practitioner is allowed to want something useful at the end of that.
+- what arrangement is doing the work;
+- what information and state are controlling it;
+- what a check can actually establish;
+- what outcome the deployment really improved.
 
-The uncomfortable part is that the evidence did not hand us a clean replacement diagram.
+For practice, I use those as a **provisional, non-exhaustive checklist**. They are not ordered, and a small disposable task may need almost none of this beyond ordinary judgment. The checklist becomes more useful as work persists, accumulates state, carries more downstream consequence, or becomes too large to inspect casually.
 
-What survived is closer to a set of questions I now ask when AI-assisted work gets complicated enough that a good prompt is no longer the main reliability mechanism.
+There is also one question that cuts across all four: **what would make us change the local decision?**
 
-They are not exhaustive. They do not have a required order. A two-minute chatbot task may need none of them beyond ordinary judgment. A long-running research, coding, analysis, or decision workflow may need all of them in different forms.
+That matters because `it depends` is useful only when the dependency can eventually affect what you do.
 
-The point is to make important assumptions visible before they quietly turn into the result.
+## Four questions worth making explicit
 
----
+### What arrangement are we actually testing?
 
-## What arrangement are we actually testing?
+`Human + AI` hides a lot of system design.
 
-Start by describing what `human + AI` means in the workflow in front of you.
+Who drafts? Who decides? What gets automated or routed? What information does the human see? What does the model see? Does a person approve output, critique it, supply private context, or only handle uncertain cases?
 
-Who drafts? Who decides? What gets automated? What gets routed? What information does the human see? What does the model see? Does the human approve AI output, critique it, supply private information, or only handle uncertain cases?
+Different arrangements can produce different outcomes even when the underlying model is the same. So describe the intervention at the level that could plausibly change the result, and name an alternative when comparison is worth the cost.
 
-This sounds like implementation detail until two configurations with the same model produce different outcomes.
+### What information is actually controlling the work?
 
-The evidence gives us several versions of that problem. Direct assistance worked very well in some bounded professional tasks. In other settings, selective automation or conditional routing matched or beat more interactive arrangements. Across the Vaccaro meta-analysis, human+AI combinations improved humans on average without reliably outperforming the stronger standalone actor.
+A system can contain the right fact and still act on the wrong state.
 
-So do not compare `AI` with `no AI` if the real intervention is more specific.
+For persistent work, the useful questions are practical: which source or decision is current, which one is historical, what happens when two pieces of state conflict, and whether an important result can be traced back to the material that influenced it.
 
-Write down the arrangement.
+The machinery can be humble. A spreadsheet with a current-version column may be enough. A codebase may already have version control. A research workflow may need source versions and claim provenance. The goal is not to reproduce this repository; it is to know whether state is merely present or actually in control.
 
-Then name at least one plausible alternative when the stakes justify comparison.
+### What does each check really establish?
 
-The practical value is not that every project must run an allocation experiment. It is that a result from one arrangement should remain a result about that arrangement until you have evidence for something broader.
+A second model, a unit test, and a human reviewer are not interchangeable, and none is authoritative by category alone.
 
----
+Start with the failure. Malformed output may need a parser. A known code behavior may need a test. A research claim may need source comparison. An architectural assumption may need targeted judgment.
 
-## What information is actually controlling the work?
+The check earns its place by observing a property you care about, not by making the workflow look thoroughly reviewed.
 
-A system can have the right information and still use the wrong state.
+### What outcome are we calling success?
 
-Section 4 showed several ways this happens: relevant information can be used unevenly inside long context, plausible distractors can degrade reasoning, agentic workflows can struggle under noisy conditions, and memory systems can retrieve newer evidence while still accepting stale premises.
+A worker becoming faster, a student performing better while assisted, a writer producing a higher-rated draft, and an organization improving are different outcomes.
 
-The repository produced its own stupidly perfect example when EXP-0009 surfaced a paper that was already in the source ledger but had never progressed into reviewed evidence.
+Name the population, intervention, comparator, outcome, level, and time horizon closely enough that somebody else can tell what the result applies to. Do the same for negative results. A local harm metric does not automatically become a theory of AI harm any more than a local gain becomes organizational transformation.
 
-So `the model had access to it` is a weak debugging statement.
+When goals conflict, there is no generic tie-breaker hiding in the evidence. If the fastest configuration weakens later learning, or stronger review erases the time savings, the workflow has to say which outcome governs the decision and which outcomes are constraints. That is a management judgment, not something the word `productivity` can settle for you.
 
-For persistent work, ask what should be current and what should be historical. If two sources or decisions conflict, can the workflow tell which one has authority for the present task? If a conclusion changes, can you trace what changed underneath it?
+## Across all four: what would make us change the decision?
 
-You do not need our exact source ledger to care about those questions.
+Conditional evidence becomes useless if every result can be defended forever with `well, context matters`.
 
-A spreadsheet with a current-version column may be enough. A codebase may already have version control and tests. A research workflow may need explicit source versions and claim provenance. The machinery should fit the failure surface.
+A deployment decision should have some idea of what would count against it. Maybe review time eats the drafting gain. Maybe unsupported claims escape too often. Maybe a simpler configuration performs just as well. Maybe the local speed improvement disappears when measured at the team level.
 
-The important thing is knowing whether state is merely present or actually in control.
-
----
-
-## What does each check really establish?
-
-Adding checks feels like safety because it creates visible activity.
-
-A second model reviews the draft. Tests go green. A human signs off. The workflow now has three layers of reassurance.
-
-That description says almost nothing about failure coverage.
-
-A useful check needs an observable target.
-
-If the risk is malformed output, use a parser or schema.
-
-If the risk is a broken behavior with a known oracle, use an executable test.
-
-If the risk is a research claim drifting away from its source, compare the claim with the source.
-
-If the risk is an architectural assumption nobody encoded in a test, use judgment capable of inspecting that assumption.
-
-AI reviewers are useful here as cheap detectors, especially when they bring different evidence, framing, or failure sensitivity. They are still detectors. Reviewer count and model count do not tell you how much new coverage you gained.
-
-This is why the question is about what the check establishes rather than which verifier category sounds most authoritative.
-
----
-
-## What outcome are we calling success?
-
-The easiest AI win to oversell is a real one.
-
-A worker becomes faster. A student performs better while assisted. A writer produces higher-rated output. An employee spends less time in email.
-
-Those results can matter a great deal.
-
-They also have boundaries.
-
-If you care about later unaided capability, measure later unaided capability.
-
-If you care about organization-level change, measure something at the organization level rather than promoting a local time saving into transformation by grammar.
-
-If you care about the best-performing system, compare against plausible alternative configurations rather than only against the unaided human.
-
-And if you say `productivity`, specify the outcome hiding inside the word.
-
-A useful success statement usually makes the population, intervention, comparator, outcome, level, and time horizon visible enough that someone else can tell what the result applies to.
-
-That discipline works in both directions. Negative AI results need the same boundaries. A bad metric does not become a theory of harm any more easily than a good metric becomes a theory of transformation.
-
----
-
-## What would make us change the local result?
-
-This may be the most important question because it keeps `it depends` from becoming an excuse.
-
-The evidence in this report is full of conditionality. Task matters. Population matters. Assistance design matters. Outcome matters. Time horizon matters.
-
-A lazy version of that conclusion is:
-
-> everything depends on context, therefore nobody can say anything.
-
-That is useless.
-
-A better use of conditionality is to make the local claim falsifiable.
-
-If you deploy one configuration because it is faster, what result would make you switch?
-
-If a model reviewer is supposed to catch unsupported claims, how many useful catches does it add, and how much adjudication noise does it create?
-
-If a memory system is supposed to preserve current state, what kind of stale-state failure tells you the process needs revision?
-
-If the workflow saves time but produces more defects later, which outcome wins?
-
-A local result becomes more useful when it carries its own revision conditions.
-
----
+The threshold will depend on the task and stakes; the current evidence does not supply one universal cutoff. The discipline is simply to keep the local result revisable.
 
 ## A small worked example
 
-Take a hypothetical research-summary workflow. This is an illustration, not evidence that the workflow below is best.
+Take a hypothetical research-summary workflow:
 
-Suppose the initial plan is:
+> Give an AI a folder of approved sources, ask it to draft a summary, then have a human approve the result.
 
-> Give an AI a folder of approved sources, ask it to write a summary, then have a human approve the final draft.
+That sounds reasonable. The checklist makes the hidden choices visible.
 
-That is already more specific than `use AI for research`, but the surviving questions expose several hidden choices.
+**Arrangement.** The AI synthesizes; the human approves. An alternative might have the AI extract source-bound evidence first and leave synthesis to the human, or route only disputed sections to a reviewer.
 
-**Arrangement.** The AI is doing synthesis and the human is doing final approval. An alternative might have the AI extract source-bound evidence first and leave synthesis to the human, or route only disputed sections to a reviewer.
+**State.** Which source versions are current? If a paper or requirement changed, what tells the workflow which version should control the answer? Can the final paragraph be traced to the material it used?
 
-**State.** Which source versions are current? If a paper was replaced or a requirement changed, does the workflow know which version should control the answer? Can the final paragraph be traced to the material it used?
+**Verification.** Human approval is a role, not an oracle. Citation existence may be checked automatically. Factual support may require source comparison. Ambiguous synthesis may still need judgment. Another model is useful only if the added coverage is worth its cost.
 
-**Verification.** Human approval is a role, not an oracle. Maybe citation existence can be checked automatically, factual support requires source comparison, and ambiguous synthesis still needs human judgment. Another model review is useful only if it adds coverage worth its cost.
+**Outcome.** If the goal is faster summaries, measure turnaround time. If the goal is fewer unsupported claims, measure that separately. If analyst learning matters, a speed metric while AI is present will not answer the question.
 
-**Outcome.** If the goal is faster summaries, measure turnaround time. If the goal is fewer unsupported claims, measure that separately. If the organization cares about whether analysts retain domain understanding, a speed metric while AI is present will not answer the question.
+**Revision condition.** Decide what would make the arrangement change. Perhaps unsupported-claim escapes exceed an acceptable local rate. Perhaps review time erases the savings. Perhaps a simpler process performs just as well.
 
-**Revision.** Decide in advance what would make the workflow change. Perhaps unsupported-claim escapes exceed an acceptable rate. Perhaps review time erases the drafting savings. Perhaps a simpler configuration performs just as well.
+Nothing in that example requires our repository's exact machinery. The useful move is making the assumptions testable.
 
-Nothing in that example requires our repository's exact machinery.
+## Use as much process as the problem earns
 
-The value comes from making the hidden assumptions testable.
+This project is an unusually good warning against maximal process because we repeatedly created work for ourselves.
 
----
+Provenance helped. Atomic evidence helped. Blind reviews helped. Deterministic integrity checks helped. We also built source-state machinery that became overcomplicated and wrote tests that confused frozen historical audits with live corpus state.
 
-## Use as much machinery as the problem earns
+The lesson I take from that history is proportionality.
 
-This project is an unusually bad advertisement for maximal process because we kept discovering new ways to create work for ourselves.
+For a disposable brainstorming task, the correct amount of process may be almost none. For a medium-stakes summary that will be circulated internally, source links plus a focused factual check may be enough. For a high-consequence decision whose assumptions must survive handoffs and later revision, stronger provenance and targeted review can earn their cost.
 
-Provenance helped. Atomic evidence helped. Blind reviews helped. Deterministic integrity checks helped.
+Those are examples, not maturity levels. The useful criterion is whether the process buys error control, inspectability, or revisability against a failure expensive enough to care about.
 
-We also built source-state machinery that became overcomplicated, created historical-audit bugs because our own tests confused frozen and live state, and spent time validating controls that would be ridiculous for a disposable task.
+If a cheap valid check settles the property, use the cheap check.
 
-That history matters because the practitioner advice can otherwise slide toward `serious AI work requires an elaborate research operating system`.
+## What survived
 
-It does not.
+The five-verb framework promised a memorable sequence. The evidence did not preserve that sequence.
 
-The machinery earns its keep when it resolves a failure expensive enough to care about.
+What I kept is less tidy and more useful to me in practice: make the arrangement explicit, know what state is controlling the work, match checks to observable failures, define the outcome closely enough to measure it, and keep local decisions open to revision.
 
-If a valid cheap check settles the property, use the cheap check.
+Call that a checklist, a set of planning prompts, or just decent engineering hygiene. The label is not the important part. Its current status is provisional and non-exhaustive.
 
-If the task is low-stakes and disposable, let it be disposable.
-
-If direct assistance works well and the relevant outcome is clear, you do not need to route around it just to demonstrate methodological sophistication.
-
-Process should buy error control, inspectability, or revisability. Otherwise it is paperwork with excellent branding.
-
----
-
-## What survived is a discipline of explicitness
-
-The original framework promised a memorable sequence.
-
-The surviving material offers something less tidy: make the arrangement explicit, make relevant state inspectable, make checks accountable to the failures they can observe, make success claims bounded, and make local conclusions revisable.
-
-That sentence is practitioner synthesis built from the seven supported claims. It is not a new empirical claim that these concerns are exhaustive or sufficient.
-
-I am comfortable leaving it there for now.
-
-The project became more useful when it stopped trying to make the evidence fit a diagram.
-
-The practical replacement for the diagram is not another diagram.
-
-It is knowing what you need to make explicit before the work becomes too complicated to remember why you trusted it in the first place.
+The important part is that serious AI-assisted work becomes easier to inspect when its hidden assumptions stop hiding.

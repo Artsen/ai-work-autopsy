@@ -99,11 +99,14 @@ Pay particular attention across chapters to:
 - the same rhetorical cadence repeated section after section;
 - aphorisms or bold maxims competing with one another;
 - repeated caveat paragraphs that turn necessary scope control into defensive armor;
-- jokes that are individually fine but become a visible template when repeated.
+- jokes that are individually fine but become a visible template when repeated;
+- chapters that all use the same architecture: provocative opener -> common belief -> study/example -> corrective maxim -> mic-drop closer;
+- pre-answering every imaginable critic instead of letting a bounded affirmative claim stand;
+- turning every useful distinction into a quotable slogan.
 
 Do **not** mechanically remove a pattern when it is doing real work. A negative contrast may carry a necessary scope boundary. A short paragraph may be the writer's actual rhythm. A dash, aside, swear, or awkward sentence may sound more like John than a polished replacement.
 
-The target is authored prose, not sanitized prose.
+The target is authored prose, not sanitized prose. Some chapters should end on a concrete implication, unresolved problem, or plain transition instead of trying to win a quote card.
 
 ## Editing rule
 

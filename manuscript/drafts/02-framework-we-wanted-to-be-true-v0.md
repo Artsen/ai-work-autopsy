@@ -1,6 +1,6 @@
 # 2. The framework we wanted to be true
 
-Status: **prose pilot V2 — reader-facing draft, not final manuscript**
+Status: **prose pilot V3 — reader-facing draft, not final manuscript**
 
 At one point, this project had a very nice framework:
 
@@ -8,166 +8,90 @@ At one point, this project had a very nice framework:
 
 It was memorable, easy to diagram, and built from concerns that still matter.
 
-`Choose` asked whether AI should do the task at all, or whether the work belonged with a human, the model, or some mixture of delegation and interaction.
+`Choose` asked whether AI should do the task at all. `Ground` covered context and evidence. `Collaborate` captured iterative human-AI work. `Verify` made checking explicit. `Compound` tried to preserve useful state, decisions, and lessons across time.
 
-`Ground` focused on context, evidence, freshness, source quality, and what information the model was actually using.
+The problem was not that those topics became irrelevant. The problem was that the evidence stopped behaving as though they were five peer stages in one sequence.
 
-`Collaborate` captured iterative human-AI work instead of one-shot prompting.
+Fortunately, we had written rules for killing the framework before we became too attached to it.
 
-`Verify` made checking the output part of the workflow.
+## The kill criteria mattered more than the diagram
 
-`Compound` tried to preserve useful state: decisions, memory, provenance, lessons, and intermediate work.
+Frameworks are very easy to save after the fact. A counterexample appears, a definition gets broader, and suddenly the model explains everything again because its categories no longer have sharp jobs.
 
-The framework was useful. It was also tidy enough that we needed a way to kill it before we became too attached to the diagram.
+We tried to block that escape route in advance. The five-verb model was supposed to lose if a simpler representation explained the evidence just as well, if the evidence clustered around different boundaries, if the boxes stopped producing distinct operational decisions, or if the sequence repeatedly contradicted the work we were observing.
 
----
-
-## We wrote the kill criteria before the autopsy
-
-Early in the project, we wrote explicit conditions under which the five-verb model should be abandoned.
-
-The point was practical: frameworks are very easy to save after the fact. A counterexample appears, the definition gets broader, and suddenly the framework explains everything again because its categories no longer have sharp jobs.
-
-If `Collaborate` failed, we were not allowed to redefine collaboration as any situation where both a human and AI existed somewhere in the system. If `Compound` turned out to contain unrelated ideas, we were not allowed to keep the box because the word was convenient.
-
-The framework was supposed to lose if a simpler representation explained the evidence just as well, if the evidence clustered around different boundaries, if the boxes stopped producing distinct operational decisions, or if the project's own experiments repeatedly contradicted the sequence.
-
-That anti-loophole rule ended up doing real work.
-
----
+That rule eventually forced a decision we probably would have avoided if the framework had remained a branding exercise.
 
 ## Collaboration stopped behaving like a stage
 
 The allocation evidence was the first major problem.
 
-Sometimes sustained human-AI interaction worked well. In other settings, selective automation or routing was competitive with routine direct assistance. Later meta-analytic evidence also showed that human+AI combinations could improve on humans alone without reliably beating whichever standalone actor was already stronger.
+Sustained human-AI interaction worked very well in some settings. In others, selective automation or routing was competitive with routine direct assistance. Later meta-analytic evidence also showed that human+AI combinations could improve on humans alone without reliably beating whichever standalone actor was already stronger.
 
-Once the configuration can legitimately be human-only, AI-only, routed, selectively automated, or deeply interactive depending on the task, `Collaborate` no longer looks like one universal stage in competent AI use.
+Once competent configurations can legitimately be human-only, AI-only, routed, selectively automated, or deeply interactive depending on the task, `Collaborate` no longer looks like a universal stage.
 
-The more useful question is:
+The more useful question became: who or what should do this part of the work, under what arrangement, and what result would make us change it?
 
-> Who or what should do this part of the work, under what arrangement, and what result would make us change that arrangement?
+Collaboration remained important. It stopped deserving a mandatory box.
 
-Collaboration still matters. It just stopped earning a peer box of its own.
-
----
-
-## Ground and Compound started leaking into each other
+## Ground and Compound leaked into each other
 
 The next problem was state.
 
-`Ground` was about giving the model the right information. `Compound` was about preserving useful information and lessons across time. That distinction looked cleaner on paper than it did inside a growing project.
+`Ground` was supposed to give the model the right information. `Compound` was supposed to preserve useful information and lessons across time. In a persistent project, those concerns overlap constantly.
 
-A decision from three weeks ago can be durable project memory and current task context at the same time. A source can be correctly retained and still be stale. Relevant evidence can exist in the repository while the current workflow fails to use it.
+A decision from three weeks ago can be both durable memory and current task context. A source can be correctly retained and still be stale. Relevant evidence can exist in the repository while the current workflow fails to use it. Prompt context, retrieved evidence, durable memory, source provenance, freshness, supersession, and intermediate artifacts are related without being one measured thing.
 
-Prompt context, retrieved evidence, durable memory, source provenance, freshness, supersession, and intermediate artifacts are not one thing. But the old Ground/Compound split was no longer helping us reason about the problem.
+The old split was making that mess look cleaner than it was.
 
-A better description was emerging:
-
-> What information and state are conditioning the work now, and how do we detect when that state is missing, stale, conflicting, or wrong?
-
-`Compound` also carried another concern: changing the workflow based on what happened after deployment. That is feedback and adaptation, not merely retained memory.
-
-One box had started carrying two different jobs.
-
----
+`Compound` also carried a second job: changing the workflow based on later outcomes. That is feedback and adaptation, not merely memory. One convenient box had accumulated two different ideas.
 
 ## Verification refused to stay at the end
 
-The arrow caused its own trouble.
+The arrow created another problem.
 
-Putting `Verify` late in the sequence implies something like: do the work, then check it.
+Putting `Verify` late in a sequence implies something like: do the work, then check it.
 
-Real verification did not behave that way. A source may need checking before it enters context. A failed check may change task allocation. A deterministic test may settle one property before a model is involved. An AI reviewer may surface a useful objection without establishing that the objection is correct.
+Actual verification appeared throughout the process. A source may need checking before it enters context. A failed check may change allocation. A deterministic test may settle one property before a model is involved. A reviewer can surface a useful objection without establishing that the objection is correct.
 
-The evidence also made a second distinction unavoidable: having a verifier is not the same as having a valid verification process. A second model can share the first model's failure. A human can inspect the wrong property. A deterministic test can execute perfectly while specifying too little.
+The evidence also forced a separate distinction: **having a verifier is not the same as having a valid check for the property that matters**. A second model can share the first model's failure. A human can inspect the wrong thing. A deterministic test can execute perfectly while specifying too little.
 
-The useful question became:
+Verification survived the autopsy. Its position at the end of a five-step arrow did not.
 
-> What failure are we trying to detect, and what does this particular check actually establish?
+## The sequence stopped describing the work
 
-Verification survived. Its place in a five-step arrow did not.
+By then, allocation could change after measurement, information and state mattered throughout the process, verification could happen almost anywhere, and deployment outcomes could change future configuration.
 
----
+The work looked increasingly like feedback, changing state, checks, and revision rather than a clean march from left to right.
 
-## The arrow became harder to defend than the boxes
+A sequential diagram can survive almost anything if the arrows are declared `conceptual`. At some point that defense becomes a warning: if the categories overlap and the order is not really an order, the diagram may still be memorable while explaining less.
 
-By this point, allocation could change after measurement, information/state mattered throughout the work, verification could happen almost anywhere, and deployment outcomes could change future configuration.
+Our framework reached that point.
 
-The system looked less like a sequence and more like work with feedback loops, changing state, checks, and revisions.
+## We retired it, then resisted the urge to replace it immediately
 
-You can always rescue a sequential diagram by saying the arrows are only conceptual. That move has a cost. If the boxes overlap, the order is not really an order, and the categories need increasingly broad definitions to survive, the diagram may still be memorable while explaining less and less.
+After the first supported claims were synthesized, we compared the five-part model with what those claims were actually saying. A separate blind critique saw the same frozen problem without the producer's proposed replacement. Both analyses found the same broad pressures: collaboration no longer deserved peer-stage status, `Compound` mixed state with feedback, verification was cross-cutting, and the sequence no longer matched the work.
 
-Our five verbs reached that point.
-
----
-
-## The framework autopsy
-
-After the first five supported claims were synthesized, we compared the five-part model with what those claims were actually saying. A separate blind critique saw the same frozen problem without seeing the producer's proposed replacement.
-
-Both analyses identified the same broad structural pressures: collaboration no longer deserved peer-stage status, `Compound` mixed state with feedback, verification was cross-cutting, and the arrow-chain no longer matched the work.
-
-Those were two model-mediated analyses inside one project. Separate runs gave us separate receipts, not magical epistemic independence.
-
-The important result was simpler: the old framework triggered the kill criteria we had written before the autopsy.
+Those were model-mediated analyses inside one project, so separate runs meant separate receipts rather than independent empirical confirmation. Their main value was procedural: the old framework had triggered the kill criteria we had already written.
 
 So we retired it.
 
-The underlying topics stayed. The five-box organizing model did not.
+That created an immediate temptation to invent something cleaner. Allocate / State / Evaluate / Adapt sounded plausible. Allocate / Condition / Evaluate sounded plausible too. Choosing between them at that point would mostly have been framework design by aesthetic vote.
 
----
+We left the replacement unsettled and later ran a framework-blind clustering test over a scrubbed version of the reviewed corpus. The technical mechanics belong in the methodology chapter. For the argument here, the important result is simple: the evidence did **not** regenerate the old five-verb chain or reveal one uniquely obvious compact replacement. It produced overlapping clusters, and the model judged a compact ontology ambiguous.
 
-## We nearly replaced it immediately
-
-Once the five verbs were dead, cleaner replacements were easy to invent.
-
-One synthesis suggested something like Allocate / State / Evaluate / Adapt. A blind critic preferred a smaller Allocate / Condition / Evaluate compression with feedback nested elsewhere.
-
-Either would have made the report easier to package. Neither had earned authority just because it was neater than what came before.
-
-Choosing between them at that point would have been framework design by aesthetic vote.
-
-So we left the replacement provisional and built a harder test.
-
----
-
-## We hid the framework from the evidence
-
-EXP-0009 asked whether our own categories had already shaped the research so strongly that later synthesis would merely rediscover them.
-
-We built a framework-scrubbed version of the reviewed corpus. The blind clustering condition did not see the five verbs, our claim IDs, source slugs, project-written titles, tags, caveats, `our_use` notes, claim links, or review prose.
-
-The model produced fifteen overlapping clusters and judged a compact ontology ambiguous. Several existing claim boundaries reappeared cleanly or partially; other clusters cut across them, and one coherent area around critical thinking, trust, and metacognition did not map neatly to a single canonical claim.
-
-That clustering is not a periodic table of AI work. It came from one model examining a mixed corpus that included both workplace evidence and methodological infrastructure. Its value was narrower: the evidence did not collapse back into one obvious little staircase, and the run gave us no warrant to canonize another compact replacement.
-
-That was enough for the decision we actually needed to make.
-
----
+That did not prove that no useful framework can exist. It gave us no reason to canonize a new one yet.
 
 ## The failed diagram was still useful
 
 The original framework was not wasted work.
 
-It gave the project something concrete enough to challenge. It generated hypotheses and boundaries. Because the categories were explicit, we could see where they stopped fitting instead of quietly rewriting our worldview and pretending nothing had changed.
+It made our assumptions explicit enough to challenge. It generated hypotheses. It gave us something concrete to compare against new evidence. Because the categories were visible, we could tell when they stopped fitting instead of quietly rewriting them until they survived.
 
-The old framework remains in the repository for that reason. It documents the project's intellectual history and the fact that the current conclusions were not obvious from the start. It is a process record, not empirical evidence for the substantive claims in this report.
+It also exposed a very human failure mode. I liked the five verbs. They made the project easier to explain. Every new result therefore arrived with a tempting secondary question: can I still fit this into what I already built?
 
-It also records a human problem that matters in AI-assisted work: the model is not the only participant with an incentive to preserve a good story. I liked the five verbs. They made the project easier to explain. Every new result therefore arrived with a tempting secondary question: can this still fit what I already built?
+The framework remains in the repository because that preference is part of the project's history. The current manuscript does not need the old diagram to have been foolish. It only needs to be honest about the point where the diagram stopped earning its authority.
 
-Sometimes the useful answer is no.
+The report still has editorial structure. That is unavoidable. What we stopped claiming is that the structure of the book is the natural ontology of AI-assisted work.
 
----
-
-## What survived
-
-The report still needs structure, but editorial structure and empirical ontology are different things.
-
-For exposition, several recurring questions now organize the material: how work is configured between humans and AI, what information/state conditions the work, what a check can actually establish, and whether the outcome being measured is the one the decision really depends on.
-
-Those are current, non-exhaustive organizing questions. They are not presented as universal stages, a mandatory sequence, or the final taxonomy of human-AI work.
-
-That distinction only needs to be made once.
-
-The five-verb framework did useful work. Then it failed the test we built for it, and we kept the failure instead of quietly repainting the diagram.
+For now, that is enough.
