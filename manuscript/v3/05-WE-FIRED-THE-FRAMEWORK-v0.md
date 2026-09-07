@@ -223,7 +223,7 @@ That intake eventually added evidence about:
 - augmentation versus synergy;
 - and strong positive writing effects that helped keep the synthesis from becoming an anti-AI scrapbook.
 
-That is where [CLM-0006](../../research/claims/CLM-0006-assisted-performance-is-not-durable-capability.md) and [CLM-0007](../../research/claims/CLM-0007-local-gain-is-not-system-gain.md) eventually earned separate existence, while CLM-0002 and CLM-0005 were broadened and sharpened.
+That is where [CLM-0006](../../research/claims/CLM-0006-assisted-does-not-establish-unaided.md) and [CLM-0007](../../research/claims/CLM-0007-local-gains-do-not-establish-higher-level-improvement.md) eventually earned separate existence, while CLM-0002 and CLM-0005 were broadened and sharpened.
 
 The important methodological lesson was not `blind search is superior`.
 
@@ -320,7 +320,6 @@ Because `the output got better` turned out to hide another set of very different
 - Do not imply the producer and blind critic were epistemically independent evidence; they were separate review conditions/paths with recorded provenance.
 - EXP-0009 had one preregistered clustering trial and one discovery condition; no replication/order-sensitivity claim.
 - Fifteen blind clusters / ambiguous compact ontology are historical experiment outputs, not a new canonical taxonomy.
-- Verify current file names for CLM-0006/0007 before canonical links; paths may differ.
 - Keep downstream Issue #24 changes attributed to the broader omitted-evidence intake, not Cui alone.
 - `searchlight, not constitution` is manuscript rhetoric, not a tested intervention.
 - Consider shortening the list of omitted-literature themes in final prose once the outcome chapter carries the evidence in detail.
