@@ -13,7 +13,7 @@ https://github.com/Artsen/ai-work-autopsy
 
 I’m John Crafts, the human producer of this project. This is a repository-backed practitioner report for people doing AI-assisted research, analysis, coding, writing, and decision support that persists long enough, matters enough, or produces enough material that one person cannot casually keep the whole thing in their head.
 
-Its central argument is modest: once AI-assisted work becomes persistent or consequential, prompt quality is only one part of the reliability problem. The arrangement of human and AI work, the state that actually controls decisions, the validity of checks, the outcome being measured, and the willingness to revise local choices start to matter too.
+The central argument is simple: **once AI-assisted work becomes persistent or consequential, prompt quality stops being enough to explain reliability.** The arrangement of human and AI work, the state that controls decisions, the validity of checks, the outcome being measured, and the willingness to revise local choices start carrying part of the load.
 
 AI helped research, critique, structure, test, code, and write this report.
 
@@ -21,7 +21,7 @@ That is an obvious credibility problem.
 
 If the report ends up too optimistic, maybe the models helped talk us into it. If it ends up too skeptical, maybe I built a machine for confirming my own anxiety. If a paragraph sounds suspiciously neat, there is a decent chance a model helped make it neat.
 
-I do not have a clever disclosure that makes the circularity disappear. The best I can do is make enough of the process inspectable that a skeptical reader can find where the argument came from and where it changed.
+I do not have a clever disclosure that makes the circularity disappear. The answer is to leave enough of the work exposed that a skeptical reader can find where the argument came from, where it changed, and where it may still be wrong.
 
 A pronoun note: **I** means me, the human author. **We** means the mixed project process when my decisions and model work are too entangled for either `the human did it` or `the AI did it` to describe the work accurately.
 
@@ -29,7 +29,7 @@ A pronoun note: **I** means me, the human author. **We** means the mixed project
 
 This is an evidence synthesis, a practitioner argument, and a case study of the process that produced both.
 
-Those layers are related, but they are not interchangeable. External studies support bounded empirical claims. The repository records what happened inside this project. The manuscript then draws practitioner implications from both. When the evidence only supports a narrow result, the prose is supposed to stay narrow too.
+External studies support the empirical claims. The repository records what happened inside this project. The manuscript uses both to make a practical argument about how serious AI-assisted work should be designed and inspected.
 
 The working chain is:
 
@@ -43,17 +43,17 @@ The repository also keeps decisions, reviews, experiments, corrections, and fail
 
 Version control can show that bytes changed. Provenance can show where an assertion came from. A validator can show that references resolve. A reviewer can expose a weakness the producer missed.
 
-None of those makes the substantive conclusion true.
+None of those substitutes for being right.
 
-The narrower benefit is inspectability. If a claim is too broad, a source was misread, a reviewer added no real failure coverage, or an attractive framework biased what we looked for, there is somewhere below the polished prose to inspect that problem.
+What they buy is a better audit surface. If a claim is too broad, a source was misread, a reviewer added no real failure coverage, or an attractive framework biased what we looked for, there is somewhere below the polished prose to inspect that problem.
 
-That is the contract of this report: the receipts are an audit surface, not a certificate.
+That is the contract of this report: the receipts make disagreement more specific.
 
 ## Scope
 
 The report is mainly about **persistent or consequential AI-assisted knowledge work**. A two-minute rewrite or brainstorming prompt usually does not need a provenance ledger, a blind review harness, or an epistemology seminar. A decent prompt and ordinary judgment may be enough.
 
-The problems here become more visible when work survives across sessions, accumulates sources and decisions, feeds downstream choices, or generates more output than one person can comfortably inspect. The studies cited later do not collectively prove a special causal law of persistence. Persistence is the project condition under which these otherwise separate problems become harder to ignore at the same time.
+The problems here become harder to ignore when work survives across sessions, accumulates sources and decisions, feeds downstream choices, or generates more output than one person can comfortably inspect. The studies later in the report come from varied settings; persistence is the project condition that makes these control problems pile up in one place, not a single treatment the literature measured for us.
 
 So this is not a prompt guide. It is a report about the work system around the prompt when the interaction stops being the whole job.
 
@@ -71,50 +71,46 @@ Those failures live partly outside the prompt and sometimes outside the response
 
 For a disposable task that may be fine. If I ask for ten names or a rewrite I can judge immediately, the interaction can begin and end in one sitting. The current state is obvious and the output is cheap to throw away.
 
-Persistent work accumulates history: sources, requirements, intermediate artifacts, corrections, assumptions, decisions, and prior model output that becomes new input. The amount of generated material can eventually exceed what one person can casually inspect. At that point the current prompt still matters, but it is no longer a complete description of what determines the result.
+Persistent work accumulates history: sources, requirements, intermediate artifacts, corrections, assumptions, decisions, and prior model output that becomes new input. The amount of generated material can eventually exceed what one person can casually inspect. At that point the current prompt still matters, but it no longer describes the whole system producing the result.
 
-## Four recurring places to look
+## Four recurring failure surfaces
 
-The evidence in this report comes from heterogeneous settings: writing, software, education, radiology, fact-checking, legal work, workplace deployments, model evaluation, and others. They do not estimate one universal effect of `AI`.
-
-They are often more useful here as bounded counterexamples to broad shortcuts.
-
-Across the current claim ledger, the most useful recurring distinctions landed in four places:
+Across the reviewed evidence and this project's own failures, four problems kept resurfacing:
 
 - **configuration** — who or what is doing the work, under what arrangement;
 - **information and state** — what is current, relevant, and actually controlling the work;
 - **verification** — what a check can validly establish;
 - **outcome evaluation** — what changed, for whom, compared with what, at what level, and over what horizon.
 
-These are the parts of the current corpus that earned sustained treatment. They are not presented as a complete map of AI-assisted work.
+The studies behind those distinctions come from writing, software, education, radiology, fact-checking, legal work, workplace deployments, model evaluation, and other settings. They do not estimate one universal effect of `AI`, and these four headings are not a claim that the subject has exactly four natural parts.
 
-The point of grouping them is practical. One credible case where direct assistance loses to another arrangement is enough to kill the universal rule that `human + AI` is always the best configuration. One case where updated evidence is retrieved but stale state still controls the answer separates retrieval from reliable use. One case where a test runs correctly yet misses required behavior separates checker type from checker adequacy. One case where assisted performance improves while later unaided performance does not separates those outcomes.
+They are useful because each kills a shortcut.
 
-That is a different kind of conclusion from `AI works` or `AI fails`.
+A credible case where direct assistance loses to another arrangement kills `human + AI is always the best configuration`. A case where updated evidence is retrieved but stale state still controls the answer separates retrieval from reliable use. A test that runs correctly while missing required behavior separates checker type from checker adequacy. Assisted performance improving while later unaided performance does not separates those outcomes.
 
-## Persistence makes state and handoffs harder to ignore
+That is a much more useful starting point than asking whether `AI works` in the abstract.
+
+## Persistence turns interaction into a work-system problem
 
 A one-shot prompt has an obvious present tense. A long-running project has history.
 
 Which decision is current? Which source version should control this task? Which earlier conclusion has been superseded? Did a result change because the evidence changed, the prompt changed, or the model simply behaved differently on another run?
 
-This project ran into those questions repeatedly. Some of the machinery we built helped; some of it became its own bug farm. Those are project observations, not evidence that every serious workflow needs our source ledger or integrity tooling.
+This project ran into those questions repeatedly. Some of the machinery we built helped; some of it became its own bug farm.
 
-The broader synthesis is smaller: once work persists, **presence is not enough**. Some mechanism has to distinguish state that exists from state that should currently influence the work, and important changes should be explainable when the stakes justify the overhead.
+Once work persists, **presence is not enough**. Some mechanism has to distinguish state that exists from state that should currently influence the work, and important changes need to be explainable when the stakes justify the overhead.
 
-The same thing happens with checking. `Be accurate` is an instruction, not an oracle. When the workflow produces more surface than a person can carefully inspect, it becomes useful to ask which properties have cheap direct checks, which require comparison with primary evidence, and which still require judgment.
+The same expansion happens with checking. `Be accurate` is an instruction, not an oracle. When the workflow produces more surface than a person can carefully inspect, the reliability question becomes which properties have cheap direct checks, which require comparison with primary evidence, and which still require judgment.
 
 Outcome claims expand the object again. A faster answer, a better draft, a higher practice score, and an organization-level improvement are different things. Once the claim moves beyond `did the model answer this request?`, evaluation has moved beyond the prompt too.
 
-## A work system, not a magic umbrella
+## The larger object is the work system
 
-Earlier drafts used **epistemic environment** as an umbrella for the conditions surrounding the work. I still find the phrase useful in one narrow sense: what the project is allowed to treat as known, current, relevant, checked, and actionable.
+Earlier drafts used **epistemic environment** as an umbrella for what a project is allowed to treat as known, current, relevant, checked, and actionable. I still like the phrase for that narrow job, but the argument does not depend on branding a new construct.
 
-It is not a measured construct and it should not carry the whole book on its back.
+The claim is stronger without it: **for persistent or consequential AI-assisted work, reliability depends on the work system around the prompt.** Configuration, state, verification, and outcome measurement can each break a result even when the prompt itself is excellent.
 
-The working thesis is therefore ordinary on purpose: **for persistent or consequential AI-assisted work, reliability depends on more than the prompt.** The surrounding work system matters because configuration, state, checking, and outcome measurement can all fail independently of prompt quality.
-
-That is project synthesis, not a literature-established causal law of persistence.
+Persistence is not presented here as a literature-proven causal treatment. It is the condition that makes these failures accumulate, interact, and survive long enough to matter in the kind of work this project studies.
 
 ## Use only as much process as the risk earns
 
@@ -126,7 +122,7 @@ More surface does not automatically justify more ceremony. A cheap valid check i
 
 That proportionality rule applies to everything that follows.
 
-The prompt is one control surface inside the work. The rest of the report asks what happens when we stop pretending it is the whole machine.
+The prompt is one control surface inside the work. **The rest of the report is about the machine around it.**
 
 ---
 
@@ -192,25 +188,27 @@ Calling all of them `human + AI` is a little like evaluating transportation by c
 
 This chapter uses **configuration** for that design: who does what, what information each actor sees, what authority each actor has, and how work moves between them. **Assistance design** is narrower: the particular way the AI helps inside that arrangement.
 
-## Augmentation and system performance are different objectives
+## Augmentation is not the same as the best system
 
 A meta-analysis by Vaccaro and colleagues makes the distinction concrete. They separated **augmentation** — whether a human performs better with AI than without it — from **synergy** — whether the human+AI combination beats whichever standalone actor was already stronger.
 
 Across 106 experiments, human+AI systems improved on humans alone on average. Against the stronger standalone baseline, the pooled result went the other direction: the combination underperformed the better standalone actor on average. Some combinations did achieve synergy, and results varied by task and relative human-versus-AI capability.
 
-So `the tool helped the worker` and `this was the best-performing system` should remain separate questions.
+That result should change how we talk about `human in the loop`. Helping the human is one objective. Building the highest-performing system is another. They can diverge.
 
-## Direct assistance is sometimes useful and sometimes redundant
+## More direct assistance is not automatically more value
 
 A fact-checking experiment compared policies for dividing cases between people and AI. One automated cases where the model was confident and sent uncertain cases to humans while showing the AI prediction. Another used the same routing but withheld that prediction. In that setting, the two policies were statistically indistinguishable. The extra direct assistance added negligible value beyond selective automation.
 
-Professional radiology gives another bounded example. In one experiment, AI predictions were more accurate than most participating radiologists, yet showing those predictions did not improve average diagnostic quality. Contextual clinical history did help. Under the study's estimated environment, conditional assignment among human, AI, and assisted-human configurations was preferable for many cases to simply showing the AI output to everyone.
+Professional radiology gives another example. In one experiment, AI predictions were more accurate than most participating radiologists, yet showing those predictions did not improve average diagnostic quality. Contextual clinical history did help. Under the study's estimated environment, conditional assignment among human, AI, and assisted-human configurations was preferable for many cases to simply showing the AI output to everyone.
 
-These experiments do not produce a universal routing rule. They show that a strong component can sit inside a weak combination.
+A strong component can sit inside a weak combination.
 
-There is strong positive evidence for direct assistance too. In a preregistered field experiment with hundreds of Procter & Gamble professionals, individuals using generative AI produced product-innovation solutions with quality comparable to two-person human teams without AI, and AI-assisted individuals crossed normal functional boundaries more often.
+Direct assistance can also work extremely well. In a preregistered field experiment with hundreds of Procter & Gamble professionals, individuals using generative AI produced product-innovation solutions with quality comparable to two-person human teams without AI, and AI-assisted individuals crossed normal functional boundaries more often.
 
-The useful conclusion is local: configuration is part of the treatment.
+The conclusion is not `route everything` or `collaborate on everything`. **Configuration is part of the treatment.** If the arrangement changes, you changed the intervention.
+
+The fact-checking and radiology studies are structured local settings, not a universal routing algorithm. That is a scope boundary, not a reason to weaken the design lesson.
 
 ## `AI-assisted` can erase the experimental variable
 
@@ -234,11 +232,11 @@ Before saying a human-AI system worked, make the intervention legible:
 
 Those questions define the treatment. Section 6 handles what counts as success.
 
-The current evidence does not provide a universal router that can assign every task to human, AI, or an ideal combination in advance. The structured fact-checking and radiology settings support local allocation policies; the broader evidence shows heterogeneity rather than one simple rule.
+The current evidence does not hand us a universal router that can assign every task to human, AI, or an ideal combination in advance. It gives us something more immediately useful: **the arrangement itself is a hypothesis.**
 
-So treat configuration as a hypothesis. Compare plausible alternatives when the stakes justify the cost, measure the outcome that matters, and be willing to change the arrangement when later evidence or review makes it look worse than the alternative.
+Compare plausible alternatives when the stakes justify the cost. Measure what matters. Change the arrangement when another one works better.
 
-`Human in the loop` is a value statement until the actual loop is specified.
+`Human in the loop` is not a design specification. It is a label waiting for one.
 
 ---
 
@@ -256,35 +254,35 @@ It had a source record. We had found it earlier. We had simply never progressed 
 
 Nothing was missing in the ordinary sense. The information existed inside the project and still failed to affect the synthesis when it mattered.
 
-That anecdote is not external proof. It is a good example of the problem this chapter cares about: information can be present without becoming controlling state.
+That project miss captures the problem in one sentence: **information that exists is not necessarily information that controls the work.**
 
 ## Capacity, retrieval, and use are different things
 
-A large context window tells you how much material a model can accept. It does not certify uniform use of everything inside it.
+A large context window tells you how much material a model can accept. It does not tell you how effectively every part of that material will be used.
 
-Liu and colleagues showed this in long-context experiments where performance often varied with the position of relevant information. Their evaluated models included older systems such as GPT-3.5-Turbo and Claude 1.3, so the exact positional pattern should not be projected unchanged onto current frontier models. The durable boundary is narrower: **capacity is not evidence of uniform use**.
+Liu and colleagues showed this in long-context experiments where performance often varied with the position of relevant information. The exact pattern came from older model generations and should not be projected mechanically onto current systems. The design lesson survives the version change: **capacity is not attention, and attention is not reliable use.**
 
-Noise adds another problem. NoisyBench tested reasoning systems across eleven datasets with random documents, irrelevant chat history, and hard-negative distractors. The authors reported substantial degradation in evaluated conditions, with some drops reaching as high as 80%.
+Noise makes the problem harsher. NoisyBench tested reasoning systems across eleven datasets with random documents, irrelevant chat history, and hard-negative distractors. The authors reported substantial degradation in evaluated conditions, with some drops reaching as high as 80%.
 
-That number is benchmark-specific and version-sensitive, but it punctures the comforting idea that irrelevant context is merely dead weight. Plausible distractors can compete with useful state.
+The exact number is benchmark-specific. The important point is not: plausible distractors can actively compete with the information you wanted the system to use.
 
-Several agentic workflows in the same study also degraded under noisy conditions even when they helped under clean ones. That finding does not isolate one universal mechanism, and it comes from the same source as the other NoisyBench results. It is still enough to show that adding scaffolding does not guarantee contaminated state will be cleaned up before it propagates.
+Several agentic workflows in the same study also degraded under noisy conditions even when they helped under clean ones. More scaffolding did not automatically wash bad state out of the workflow before it propagated.
 
 ## Retrieval can succeed while resolution fails
 
-Persistent memory gives us a cleaner state-conflict example.
+Persistent memory makes the state-conflict problem explicit.
 
-The STALE benchmark evaluated long-term-memory systems across 400 expert-validated conflict scenarios and 1,200 queries. Later observations invalidated earlier memories, and the downstream questions tested whether the system could resist stale premises and adapt to the newer state.
+The STALE benchmark evaluated long-term-memory systems across 400 expert-validated conflict scenarios and 1,200 queries. Later observations invalidated earlier memories, and downstream questions tested whether the system could adapt to the newer state.
 
 Evaluated systems often retrieved the updated evidence and still accepted outdated premises embedded in later queries. The best evaluated model reached 55.2% overall accuracy on the benchmark.
 
-That is not a production failure rate for ChatGPT Projects, enterprise knowledge bases, or whatever memory system someone deploys next year. It establishes a smaller but important point: **retrieving an update does not guarantee that the update wins**.
+That number is not a production failure rate for every memory product. The result matters because it separates two operations people often collapse together:
 
-When old and new state coexist, a system needs some way to resolve which one should control the answer.
+> **Finding the update is not the same as letting the update win.**
 
-## Four jobs that are easy to blur together
+When old and new state coexist, something has to resolve which one controls the answer.
 
-`The model had the information` can hide several different questions:
+## Four jobs that get mislabeled as `the model had the information`
 
 - **Availability:** could the system access the information at all?
 - **Retrieval:** was the relevant item surfaced for this task?
@@ -293,37 +291,39 @@ When old and new state coexist, a system needs some way to resolve which one sho
 
 A workflow can succeed at the first three and still fail at the fourth.
 
-Our Cui miss was even simpler. The source was retained and discoverable, but it had not entered the reviewed-evidence path used for synthesis. Storage existed; workflow participation did not.
+Our Cui miss was even more basic. The source was retained and discoverable, but it never entered the reviewed-evidence path used for synthesis. Storage existed; workflow participation did not.
 
-That distinction becomes increasingly useful as projects accumulate source versions, earlier conclusions, rejected ideas, human corrections, model-generated intermediates, and assumptions that were once true and later became stale.
+That distinction gets more important as projects accumulate source versions, earlier conclusions, rejected ideas, human corrections, model-generated intermediates, and assumptions that were once true and later became stale.
 
-The external studies above do not directly test a months-long research repository like this one. The repo supplies the project example; the literature supplies narrower failure modes that make the example less surprising.
+## Provenance makes state inspectable
 
-## Provenance helps locate state problems; it does not solve them
+Provenance does not solve the state problem by itself. What it can do is make the problem traceable.
 
-Provenance can tell you which source, version, decision, or review state a conclusion depended on. If an old decision is superseded, that relationship can preserve the history without treating the old decision as current guidance.
+Which source version fed this claim? Which decision replaced the old one? Which artifact is historical and which one is still authoritative? When the answer changes, can we tell whether the evidence changed or only the model output did?
 
-Those are engineering choices in this project. The long-context and memory studies do not validate our exact ledger or invalidation rules.
+Those are exactly the questions persistent work starts producing.
 
-That boundary matters because `we built provenance` can otherwise become another magical phrase.
+The long-context, noise, and memory studies do not validate this project's exact ledger design. They do establish the failure modes that make state control worth treating as a first-class problem.
 
-When a result looks wrong, `did the correct information exist somewhere?` is often too weak a debugging question. Ask instead:
+When a result looks wrong, `did the correct information exist somewhere?` is too weak. Ask:
 
-- Was the relevant information available?
-- Was it surfaced for the task?
+- Was it available?
+- Was it surfaced?
 - What competed with it?
 - Was newer state supposed to supersede something older?
-- Which premise actually controlled the decision?
+- Which premise actually controlled the result?
 
 Maybe the fix is retrieval. Maybe it is less noisy context. Maybe it is explicit invalidation. Maybe the information was present and the model reasoned badly anyway.
 
-Those are different failure classes.
+Those are different failures, which means they need different fixes.
 
-The chapter's empirical boundary is correspondingly modest:
+The core claim is direct:
 
 > **Information being available, retained, or retrieved is not equivalent to reliable use of the relevant and current information.**
 
-For persistent work, `Can the model see it?` is only part of the state question. The more useful question is which state is actually in control, and whether the workflow can notice when that state has gone stale.
+For persistent work, `Can the model see it?` is the beginning of the state question.
+
+**Which state is actually in control?** is the one that matters.
 
 ---
 
@@ -335,23 +335,23 @@ There is a comforting ritual in AI-assisted work:
 2. ask another AI to check it;
 3. feel better.
 
-Sometimes that second pass is useful. The useful part is the failure coverage it adds, not the fact that a second opinion exists.
+Sometimes that second pass is useful. What matters is the failure coverage it adds.
 
-A fresh chat creates procedural separation. A different model creates a different configuration. A human creates another kind of reviewer. A test creates an executable check. Those labels describe the checker; they do not establish what the checker can validly conclude.
+A fresh chat creates procedural separation. A different model creates a different configuration. A human creates another kind of reviewer. A test creates an executable check. Those labels describe the checker. **They do not tell you what the checker can actually establish.**
 
-## Another reviewer can help without being independent
+## Another reviewer is another observation, not automatically another defense
 
 A second model may catch a contradiction, bring stronger domain knowledge, see evidence the producer missed, or respond differently under an adversarial prompt. It may also reproduce the same mistake.
 
 The reviewed evidence gives several reasons to keep `another observation` separate from `another independent line of defense`. Self-review can inherit bias toward a model's own output. Critique ability differs from generation ability. More debating agents do not automatically beat strong simple baselines. Reviewer effectiveness changes by failure type, and individual LLM-judge calls can be unstable.
 
-There is positive evidence too. Adversarial review can surface objections the producer missed. Repeated sampling can be useful when variance matters. Automated reviewers can help when they are calibrated to abstain or escalate uncertain cases.
+Adversarial review still has real value. It can surface objections the producer missed. Repeated sampling can expose variance. Calibrated reviewers can abstain or escalate uncertain cases.
 
-So the useful question is **marginal coverage**: what errors did the extra review catch, what did both reviewers miss, and what false positives or adjudication work did the extra pass create?
+The useful question is **marginal coverage**: what errors did this extra check catch that the existing checks would plausibly miss, and what new noise did it create?
 
-This project records fresh model calls as separate observations with separate provenance. It does not upgrade them into independent empirical confirmation merely because they happened in different windows.
+This project therefore records fresh model calls as separate observations with separate provenance. Different windows are not magic independence machines.
 
-## Deterministic checks are excellent when the oracle is good
+## Deterministic checks are only as strong as the property they encode
 
 Executable checks can be cheap, repeatable, scalable, and indifferent to persuasive prose.
 
@@ -359,53 +359,55 @@ A schema validator does not care how confident the model sounds. A checksum does
 
 The limit is the oracle.
 
-One study in the reviewed corpus examined erroneous software patches that passed the original SWE-Bench tests. The tests executed correctly; the suite did not specify the issue completely enough to reject every bad patch.
+One study in the reviewed corpus examined erroneous software patches that passed the original SWE-Bench tests. The tests executed correctly; the suite simply did not specify the issue completely enough to reject every bad patch.
 
-A passing test therefore establishes what the test actually checked. The same boundary applies to human review: people can misunderstand the requirement, skim, anchor on framing, or inspect the wrong property.
+A passing test proves the test passed. Whether that means the requirement was satisfied depends on whether the test actually represented the requirement.
 
-`Human`, `AI reviewer`, and `deterministic test` are categories. Validity comes from the relationship between the check and the property being checked.
+Human review has the same basic problem. A person can misunderstand the requirement, skim, anchor on framing, or inspect the wrong property.
+
+`Human`, `AI reviewer`, and `deterministic test` are categories. **Verification quality comes from the match between the failure and the check.**
 
 ## Start with the property
 
-The most useful verification question I have found is simple:
+The most useful verification question I have found is:
 
 > **What are we trying to establish, and what can this check actually observe?**
 
 Malformed JSON has a cheap oracle: parse it. A code path with well-specified expected behavior may have a test. A research claim that might misrepresent a paper needs comparison with the source. An architectural assumption that was never encoded may require targeted judgment.
 
-Reviewer selection follows the same logic. One study in the corpus found that cross-model auditor effectiveness varied by failure category; a selector calibrated to known bias types outperformed the strongest fixed auditor in that setting. That result does not give us a universal reviewer router. It shows why `use the strongest reviewer` can be too coarse.
+Reviewer selection follows the same logic. One study in the corpus found that cross-model auditor effectiveness varied by failure category; a selector calibrated to known bias types outperformed the strongest fixed auditor in that setting. That does not hand us a universal reviewer router. It shows why `use the strongest reviewer` is often the wrong abstraction.
 
-Agreement also needs care. Repeated judge calls can tell you that a judgment is becoming more stable. Stability tells you something about consistency, not factual correctness.
+Agreement needs the same care. Repeated judge calls can tell you that a judgment is becoming more stable. Stability tells you something about consistency, not factual correctness.
 
 ## Let uncertainty survive the check
 
 Verification systems like PASS or FAIL because those outputs are easy to automate. Some cases deserve `uncertain`.
 
-One reviewed evaluation approach calibrated LLM judges so uncertain preference judgments could be abstained on or escalated while maintaining a target human-agreement risk in that setting. The mechanism is specific to that evaluation design, but the engineering lesson is useful: a verifier does not need to pretend every case is equally decidable.
+One reviewed evaluation approach calibrated LLM judges so uncertain preference judgments could be abstained on or escalated while maintaining a target human-agreement risk in that setting. The mechanism is specific, but the engineering move is broadly useful: **a verifier is allowed to admit that it cannot settle the case.**
 
-The next step might be source comparison, a stronger automated check, another critic, human judgment, or simply holding the claim. Which route makes sense depends on the property and the cost of escape.
+The next step might be source comparison, a stronger automated check, another critic, human judgment, or simply holding the claim. Which route makes sense depends on the failure and the cost of letting it escape.
 
-## Verification is not outcome evaluation
+## Verification and outcome evaluation are different jobs
 
 Verification asks whether an artifact, claim, decision, or output satisfies some property or reference: does the JSON parse, does the code meet the test, does the claim match the source?
 
 Outcome evaluation asks whether the deployed arrangement produced the result the decision actually cares about: faster work, better quality, durable capability, fewer escaped errors, or organization-level change.
 
-Those are different jobs. Section 6 handles the second one.
+A workflow can be thoroughly verified and still solve the wrong problem. Section 6 handles that second question.
 
 ## What we kept in practice
 
-The project sometimes summarizes its policy as **verification is routing, not a staircase**. That is engineering shorthand, not a literature-proven architecture.
+The project sometimes summarizes its policy as **verification is routing, not a staircase**.
 
-In practice, it means defining the failure first, using the cheapest valid check that can observe it, comparing with primary evidence when the property is evidentiary, using model critics as fallible detectors, and escalating ambiguity when cheaper checks cannot settle it.
+In practice: define the failure first, use the cheapest valid check that can observe it, compare with primary evidence when the property is evidentiary, use model critics as fallible detectors, and escalate ambiguity when cheaper checks cannot settle it.
 
-If a simple oracle exists, use it. If another review pass mostly creates restatement and adjudication noise, stop buying the reassurance.
+If a simple oracle exists, use it. If another review pass mostly creates restatement and adjudication noise, stop buying reassurance.
 
-The empirical boundary underneath that policy is narrower:
+The empirical core is simple enough to say without padding:
 
 > **Verifier type alone does not determine verifier validity.**
 
-Everything beyond that is local workflow design.
+A second opinion is useful when it is a better instrument for the failure you actually care about.
 
 ---
 
@@ -421,7 +423,9 @@ The metric may be legitimate. The trouble comes when the claim grows larger than
 
 `Better individual output` becomes `better for the organization`.
 
-Two recurring mistakes matter especially in the evidence reviewed here: performance **while assistance is present** is a different outcome from performance **after assistance is removed**, and improvement at the **individual or local level** does not by itself establish improvement at the **collective or organizational level**.
+**A success metric is not a success definition.**
+
+Two mistakes matter especially in the evidence reviewed here: performance **while assistance is present** is different from performance **after assistance is removed**, and improvement at the **individual or local level** is different from improvement at the **collective or organizational level**.
 
 ## Better with the tool can diverge from later unaided performance
 
@@ -433,21 +437,21 @@ Then the AI was removed.
 
 On the later unassisted exam, the unrestricted-GPT group performed significantly worse than control. The guardrailed tutor avoided that penalty, but it did not produce a positive unassisted-exam effect over control.
 
-That experiment does not establish a general deskilling law. It shows that assisted-practice performance did not answer what students would do later without the system.
+The immediate lesson is powerful and narrow at the same time: **the score you get with the tool does not tell you what the person can do without it.**
 
-There is counter-pressure in workplace evidence. In a customer-support deployment studied by Brynjolfsson and colleagues, previously exposed workers remained above their pre-AI productivity baseline during periods when the assistant stopped supplying suggestions. The authors treated that pattern as suggestive evidence that some reusable behavior had been learned.
+Workplace evidence pushes the other way. In a customer-support deployment studied by Brynjolfsson and colleagues, previously exposed workers remained above their pre-AI productivity baseline during periods when the assistant stopped supplying suggestions. The authors treated that pattern as suggestive evidence that some reusable behavior had been learned.
 
-The designs are not directly comparable. Together they make the measurement rule clearer: if later unaided capability matters, measure it.
+Those designs are different, which is exactly why the measurement rule matters. If later unaided capability matters, measure it directly.
 
 ## A local win may not roll up
 
 Doshi and Hauser provide a clean example because two outcomes moved differently in the same experiment. Writers who received GPT-4-generated story ideas produced stories that evaluators rated more highly. At the same time, the AI-assisted stories became more similar to one another than the human-only stories.
 
-That similarity result is not a verdict on culture or long-run creativity. It shows that individual-quality and distribution-level diversity can move in different directions.
+Individual quality improved while a distribution-level property moved in another direction.
 
-A Microsoft 365 Copilot field experiment gives a messier version of the same warning. Users spent roughly two fewer hours per week on email during the latter part of the experiment and reduced work outside normal hours. The researchers did not detect a broad change in measured task quantity or composition over the study horizon.
+A Microsoft 365 Copilot field experiment gives a workplace version of the same warning. Users spent roughly two fewer hours per week on email during the latter part of the experiment and reduced work outside normal hours. The researchers did not detect a broad change in measured task quantity or composition over the study horizon.
 
-Those local benefits are real. They simply do not answer every organization-level question someone may want to attach to them.
+Those local benefits are real. They just live at the level that was measured.
 
 If the decision concerns one worker's output, measure that. If it concerns diversity across a pool, measure the pool. If it concerns organizational change, define an organization-level outcome before a local proxy quietly becomes the answer.
 
@@ -457,7 +461,7 @@ Across the reviewed studies, researchers measured completion time, throughput, e
 
 Those measures are not interchangeable.
 
-A useful success statement usually makes six coordinates visible:
+A useful success statement makes six coordinates visible:
 
 - **Outcome** — speed, quality, correctness, later capability, diversity, or something else;
 - **Population** — who was actually studied;
@@ -466,80 +470,88 @@ A useful success statement usually makes six coordinates visible:
 - **Level** — individual, team, pool, organization, or another unit;
 - **Horizon** — during the task, immediately after, after the tool is removed, or months later.
 
-These are not stages. They are enough information for somebody else to know what the result applies to.
-
 Compare:
 
 > **Mushy:** `AI increased productivity.`
 
 with:
 
-> **Bounded:** `For this group, using this assistance design reduced time spent on this task over this measurement period compared with the prior workflow. We did not measure later unaided capability or organization-level output.`
+> **Useful:** `For this group, using this assistance design reduced time spent on this task over this measurement period compared with the prior workflow.`
 
-The second sentence is less headline-friendly and much more useful.
+If later unaided capability or organization-level output was not measured, say that once and move on. The point of scope is to make the result legible, not to apologize for having a result.
 
 ## Population can reverse the story
 
 Several studies in the corpus found larger gains among lower-experience, lower-baseline, or self-identified-difficulty groups in their settings. Another entrepreneurship experiment showed the opposite directional pattern: lower-baseline entrepreneurs did worse while higher-baseline entrepreneurs improved.
 
-That does not produce a universal novice-versus-expert rule. Experience, baseline performance, skill, and self-identified difficulty are different measures, and effects can change by task and environment.
+There is no honest universal rule here that `AI helps novices more` or `AI helps experts more`.
 
-Keep the population inside the claim until transport to another group has evidence behind it.
+Keep the population inside the claim until you have evidence for transport.
 
-The same discipline applies to negative findings. `AI made this metric worse` does not become `AI harms workers`, `AI harms learning`, or `AI harms organizations` without the same work on outcome, population, intervention, comparator, level, and horizon.
+The same discipline applies to negative findings. `AI made this metric worse` should not become `AI harms workers`, `AI harms learning`, or `AI harms organizations` unless those are the outcomes actually measured.
 
 Nobody needs a giant evaluation matrix for every chatbot-assisted email. Expensive deployments, job redesigns, ROI claims, and claims about human capability deserve more than `the dashboard moved while the tool was on`.
 
 A favorable metric can be completely real and still answer the wrong question.
 
-Before celebrating or panicking, ask the smaller one first: **better at what, exactly?**
+Before celebrating or panicking, ask the smaller one first:
+
+**Better at what, exactly?**
 
 ---
 
 # 7. What survived the autopsy
 
-The reviewed corpus and this project's failures kept returning to four distinctions:
+The original framework died. The practical questions did not.
+
+Across the reviewed corpus and this project's own failures, four questions kept earning their place:
 
 - what arrangement is doing the work;
 - what information and state are controlling it;
 - what a check can actually establish;
 - what outcome the deployment really improved.
 
-For practice, I use those as a **provisional, non-exhaustive checklist**. They are the recurring distinctions that proved most useful in this reviewed corpus, not a complete map of AI-assisted work.
+I use those as a **provisional field guide**. They are not stages and they are not a complete map of AI-assisted work. They are the questions that repeatedly changed decisions in this project.
 
-There is one cross-cutting question: **what would make us change the local decision?** Revision is not another stage. It is the decision policy that consumes changed state, verification findings, outcome evidence, and process cost.
+There is one question cutting across all four:
 
-## A compact field guide
+> **What would make us change the local decision?**
 
-### What arrangement are we actually testing?
+Revision is how changed state, failed checks, outcome evidence, or process cost gets to matter instead of becoming another note nobody acts on.
+
+## The field guide
+
+### 1. What arrangement are we actually testing?
 
 Who drafts, decides, approves, routes, or handles uncertain cases? What does each actor see? What plausible alternative are we comparing against?
 
-`Human + AI` is rarely precise enough to answer those questions.
+`Human + AI` is rarely precise enough.
 
-### What state is actually controlling the work?
+### 2. What state is actually controlling the work?
 
 Which source, requirement, or decision is current? What is historical? What happens when two pieces of state conflict? Can an important result be traced to the material that influenced it?
 
-The machinery should match the problem. A spreadsheet may be enough. A codebase may already have version control. Some research workflows need source versions and claim provenance. The goal is legible control state, not imitation of this repository.
+The machinery should match the problem. A spreadsheet may be enough. A codebase may already have version control. Some research workflows need source versions and claim provenance.
 
-### What does each check establish?
+The goal is not to imitate this repository. The goal is to know what state is in charge.
+
+### 3. What does each check establish?
 
 Start with the failure. Malformed output may need a parser. Known code behavior may need a test. A research claim may need source comparison. An architectural assumption may need judgment.
 
-The check earns its place by observing a property you care about.
+A check earns its place by observing a property you care about.
 
-### What outcome are we calling success?
+### 4. What outcome are we calling success?
 
 Name the population, intervention, comparator, outcome, level, and horizon closely enough that somebody else can tell what the result applies to.
 
 If goals conflict, say which one governs the decision. Faster output and durable learning can point in different directions. So can individual quality and collective diversity. `Productivity` will not settle that argument for you.
 
-### What would make us change the decision?
+### 5. What would make us change the decision?
 
 A local choice should have some idea of what counts against it. Maybe review time eats the drafting gain. Maybe unsupported claims escape too often. Maybe a simpler configuration performs just as well. Maybe a local speed improvement disappears at the team level.
 
-No universal cutoff falls out of the current evidence. The useful part is keeping the local choice revisable.
+A decision that cannot lose is not a hypothesis. It is a preference with paperwork.
 
 ## One worked example
 
@@ -547,7 +559,7 @@ Suppose the workflow is:
 
 > Give an AI a folder of approved sources, ask it to draft a research summary, then have a human approve it.
 
-The checklist exposes several hidden choices.
+That sounds specific until you ask the five questions.
 
 **Arrangement:** the AI synthesizes and the human approves. An alternative might have the AI extract source-bound evidence first and leave synthesis to the human.
 
@@ -559,7 +571,7 @@ The checklist exposes several hidden choices.
 
 **Revision:** change the arrangement if review time erases the savings, unsupported-claim escapes become unacceptable, or a simpler process performs just as well.
 
-Nothing there requires our exact research machinery. It requires the assumptions to be visible enough to test.
+Nothing there requires our exact research machinery. It requires the hidden assumptions to become visible enough to test.
 
 ## Use as much process as the problem earns
 
@@ -567,13 +579,11 @@ This project repeatedly created work for itself, which makes it a useful warning
 
 For disposable brainstorming, ordinary judgment may be enough. For a medium-stakes summary, source links plus a focused factual check may be sufficient. For a high-consequence decision that must survive handoffs and later revision, stronger provenance and targeted review can earn their cost.
 
-Those are examples, not maturity levels.
-
-The standard is proportionality: does the extra process buy error control, inspectability, or revisability against a failure expensive enough to care about?
+The standard is proportionality: **does the extra process buy enough error control, inspectability, or revisability to justify what it costs?**
 
 If a cheap valid check settles the property, use the cheap check.
 
-That is what survived the autopsy: a set of useful questions, plus permission to use fewer of them when the work does not justify the overhead.
+What survived the autopsy was not another grand theory. It was a compact set of questions that make serious AI-assisted work easier to inspect and easier to change when reality disagrees with the plan.
 
 ---
 
