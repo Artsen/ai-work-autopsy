@@ -1,0 +1,44 @@
+{
+  "experiment": "REV-0016",
+  "harness_version": "v0.1-research",
+  "model_requested": "gpt-5.6-sol",
+  "reasoning_effort": "high",
+  "service_tier": "default",
+  "application_state": "stateless",
+  "store": false,
+  "max_retries": 0,
+  "timeout_seconds": 600.0,
+  "client_lifetime": "one_request",
+  "validity_rule": "response-envelope-plus-condition-v1",
+  "config_sha256": "b754975f67acf8744f63e4627e98158ae94fad6bde660944ab459322f20bc2bf",
+  "schedule": [
+    {
+      "execution_order": 1,
+      "condition": "zero_context_reader",
+      "tool_mode": "none",
+      "require_json": true,
+      "max_output_tokens": 16000,
+      "developer_sha256": "e5736a5bcc0ea885f76e5b1285e18925909b263d7578a87598642d33756cd053",
+      "user_text_sha256": "e6e88c97a4a22523bae26fcb45128e18eae2d0c8a621a622d5a6f1cb2d8394f1",
+      "source_inputs": {
+        "user_prompt": "reviews/REV-0016-section-6-zero-context-reader/reader-user-v1.md",
+        "append_input": "manuscript/drafts/06-success-can-answer-wrong-question-v0.md"
+      }
+    }
+  ],
+  "run_id": "20260906T234911Z-5bb3abfd",
+  "started_at": "2026-09-06T23:49:11.387040+00:00",
+  "sdk_version": "3.8.0",
+  "harness_git_sha": "6a11aebcc6092f943415589901693b95c3f77a69",
+  "config_path": "reviews/REV-0016-section-6-zero-context-reader/config.yaml",
+  "status": "completed",
+  "scheduled_conditions": 1,
+  "attempted_conditions": 1,
+  "valid_conditions": 1,
+  "failure_policy": "stop_on_first_invalid_or_error; no automatic retry or replacement",
+  "security": {
+    "api_key_serialized": false,
+    "api_key_source": "OPENAI_API_KEY environment variable"
+  },
+  "completed_at": "2026-09-06T23:50:14.672630+00:00"
+}
