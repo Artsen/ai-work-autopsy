@@ -27,7 +27,7 @@ No institutional sponsorship, credentials, funding source, or conflict statement
 
 Implemented by demotion rather than replacement branding.
 
-The phrase is retained only as optional project-synthesis language for what work treats as known/current/relevant/checked/actionable. The main V1 thesis uses ordinary `work system` language. V1 explicitly says no `epistemic environment` construct was measured and does not present the phrase as a literature-established causal construct.
+The phrase is retained only as optional project-synthesis language for what work treats as known/current/relevant/checked/actionable. The main V1 thesis uses ordinary `work system` language. V1 does not present the phrase as a literature-established causal construct.
 
 ### Persistence scope
 
@@ -70,6 +70,29 @@ Implemented selectively.
 The edit reduces repeated negation/correction pairs, staged shortcut blockquotes, `the narrower point`, `that distinction matters`, repeated defensive caveat scaffolds, and chapter-by-chapter mic-drop rhythm. It does **not** delete caveats merely because caveats can sound model-like.
 
 The style target remains authored prose with preserved epistemic boundaries, not concealment of AI involvement. The opening still states that AI materially helped write the report.
+
+## Human read: strength without scope inflation
+
+After reading the first assembled V1, the human author flagged a different editorial problem: the manuscript was still leaning so heavily on defensibility that several supported points landed with less force than they deserved.
+
+Accepted.
+
+The response was **not** to widen the canonical claims. Instead, Sections 0, 1, 3, 4, 5, 6, and 7 received a strength pass with three rules:
+
+1. state the supported conclusion in the main voice at full warranted strength;
+2. consolidate scope boundaries instead of repeating them after every empirical example;
+3. keep the stronger canonical limitations in the audit/reference layers so a cleaner sentence cannot silently become a broader claim.
+
+Examples of the resulting editorial shift:
+
+- `the central argument is modest` became the direct statement that prompt quality stops being enough to explain reliability once the work becomes persistent/consequential;
+- configuration now states plainly that `human in the loop` is not a design specification;
+- the state chapter centers `which state is actually in control?` instead of repeatedly apologizing for each benchmark transfer;
+- verification centers the match between failure and check rather than the identity of the reviewer;
+- the outcomes chapter now says explicitly that **a success metric is not a success definition** and tells the reader to state unmeasured boundaries once rather than apologize for having a result;
+- the Section 7 field guide now makes revision operational: a decision that cannot lose is a preference with paperwork.
+
+This pass changes emphasis and rhetoric, not empirical authority.
 
 ## Empirical anchors preserved
 
@@ -117,7 +140,7 @@ No canonical CLM wording or support state is changed by EDIT-0003.
 
 V1 is downstream synthesis. If a cleaner sentence appears stronger than a supported claim, the claim boundary wins and the V1 sentence must be narrowed.
 
-## Structural integrity
+## Structural integrity and measured reduction
 
 `manuscript/v1/build_manuscript.py` deterministically renders the eleven V1 section files into `AI-WORK-AUTOPSY-V1.md` and supports `--check`.
 
@@ -126,12 +149,26 @@ V1 is downstream synthesis. If a cleaner sentence appears stronger than a suppor
 - assembled-manuscript reproducibility;
 - presence of author/version/repository navigation;
 - V1 is mechanically shorter than the frozen V0 chapter set;
-- comparative word/line/byte metrics are printed into CI for the completion receipt.
+- comparative word/line/byte metrics are printed into CI.
 
-The REV-0019 suggestion of roughly a 25% reduction is treated as an editorial target, not a quota. Exact measured reduction is recorded from CI rather than guessed here.
+The first V1 CI attempt failed for one non-substantive reason: the committed assembled Markdown lacked the final newline returned by `builder.render()`. The test normalization was fixed to treat line endings/trailing newline consistently with the builder rather than changing manuscript semantics.
+
+Exact-head CI after the strength pass reported:
+
+- **V0 words:** 13,125
+- **V1 words:** 8,513
+- **word reduction:** **35.14%**
+- **V0 lines:** 1,206
+- **V1 lines:** 815
+- **V0 bytes:** 87,592
+- **V1 bytes:** 57,226
+- **tests:** 114 passed
+- **Research Integrity:** 0 errors; claim index synchronized at 7 claims
+
+The REV-0019 suggestion of roughly a 25% reduction was an editorial target rather than a quota; V1 ended up materially tighter while preserving the audited empirical anchors.
 
 ## Audit result
 
-**PASS PENDING EXACT-HEAD CI / METRICS RECEIPT.**
+**PASS — exact-head CI green.**
 
-The V1 edit materially changes presentation and compression without authorizing new empirical conclusions. Final acceptance requires exact-head Research Integrity green, deterministic manuscript reproducibility, and recorded V0-to-V1 size metrics.
+The V1 edit materially changes presentation, compression, and rhetorical force without authorizing new empirical conclusions. The current branch is ready for human hard-feedback editing before any final paid reader test or publication-format pass.
