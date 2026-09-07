@@ -75,25 +75,23 @@ A reader should finish able to state the substantive conclusions without opening
 
 Those remain bounded by the canonical CLM records. V3 rhetoric must not widen them.
 
-### 3. Voice
+### 3. Voice and prose rhythm
 
-Use the actual project's voice where it improves accuracy or readability:
+Use the actual project's voice where it improves accuracy or readability: conversational, occasionally profane, willing to make fun of its own machinery, and willing to mock AI buzzword proliferation when there is a concrete target. The goal is not to sprinkle profanity onto AI-generated exposition; real scenes should carry most of the humor.
 
-- conversational;
-- occasionally profane;
-- willing to make fun of its own machinery;
-- willing to make fun of AI buzzword proliferation when there is a concrete target;
-- less defensive/caveat-saturated than V1/V2;
-- fuller paragraphs and more varied rhythm;
-- no faux-profound `oracle` language.
+**Paragraph rule for reader-facing V3:** normal prose paragraphs are the default. Most should carry roughly 2–5 sentences or one complete thought developed across multiple sentences. A one-sentence paragraph is reserved for an actual punchline, reversal, quotation setup, or major turn. Do not stack one-sentence prose paragraphs merely to manufacture rhythm, and do not use line breaks as a substitute for sentence craft. Lists are fine when the content is genuinely list-shaped.
 
-The goal is not to sprinkle profanity onto AI-generated exposition. Real scenes should carry most of the humor.
+Additional style constraints:
+
+- reduce defensive/caveat-saturated prose by putting scope into the claim itself;
+- vary sentence length and paragraph shape rather than repeating setup → contrast → bold maxim;
+- use em dashes sparingly; prefer commas, semicolons, parentheses, or a new sentence when those read better;
+- no faux-profound `oracle` language;
+- mini-conclusions should resolve each chapter's evidence into `what it showed / what it changed / what we would do differently`, without mechanically repeating the same heading template every time.
 
 ### 4. Narrative
 
-The framework's rise and retirement is one plot event.
-
-The larger story is that a conversation grew a durable work system around itself; that work system became capable of challenging its own conclusions and infrastructure; then its manuscript representation failed a basic human reality check and had to be reconstructed from the interaction + Git history.
+The framework's rise and retirement is one plot event. The larger story is that a conversation grew a durable work system around itself; that work system became capable of challenging its own conclusions and infrastructure; then its manuscript representation failed a basic human reality check and had to be reconstructed from the interaction + Git history.
 
 ### 5. Practical usefulness
 
@@ -109,17 +107,17 @@ These are questions, not ordered stages or a complete ontology.
 
 ## Deliberately unfinished
 
-Do **not** treat the current chapter files as ready for external manuscript review yet.
+The first V3 discovery drafts are now complete and have received an initial paragraph/rhythm pass. Do **not** treat them as ready for external manuscript review yet.
 
 Before a true V3 reader packet is frozen:
 
-1. perform a whole-draft narrative/edit pass across the chapter boundaries rather than judging files independently;
-2. remove duplicated scenes/arguments, especially API-key / framework / cost material;
+1. perform a second whole-draft compression pass across chapter boundaries rather than judging files independently;
+2. remove duplicated scenes/arguments, especially framework / cost / review-recursion material;
 3. convert internal source/claim links into a conventional reader citation/endnote layer while retaining repo archaeology underneath;
 4. validate all study-specific wording against current EVD/source scope (including known Nielsen, Vaccaro, Bastani, NoisyBench precision fixes);
 5. add a compact methods/provenance disclosure describing what `reviewed` means and the varying representation scope;
 6. remove `Draft support / revision notes` from reader-facing text after they have been discharged into audits;
-7. run a semantic-drift/support audit against CLM-0001..0007;
+7. run a semantic-drift/support audit against CLM-0001..CLM-0007;
 8. build one assembled frozen reader artifact;
 9. only then spend the diverse-reader budget / fresh zero-context review.
 
