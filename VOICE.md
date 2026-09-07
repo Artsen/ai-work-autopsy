@@ -84,6 +84,27 @@ These may become visual devices in the report and repo:
 
 Do not overuse them.
 
+## Humanizer-style lint
+
+Before a manuscript bundle is treated as reader-ready, scan for structural model-default habits as well as bad vocabulary.
+
+The current reference is `blader/humanizer` v3.0.0. Use it as a **style linter and selective rewrite lens**, not as an authority and not as an AI-detection-evasion tool.
+
+Pay particular attention across chapters to:
+
+- repeated `not X, but Y` or `this does not mean X; it means Y` constructions;
+- one-line closers that only restate the previous paragraph;
+- staged objections that no reader actually raised;
+- forced triads and symmetrical lists;
+- the same rhetorical cadence repeated section after section;
+- aphorisms or bold maxims competing with one another;
+- repeated caveat paragraphs that turn necessary scope control into defensive armor;
+- jokes that are individually fine but become a visible template when repeated.
+
+Do **not** mechanically remove a pattern when it is doing real work. A negative contrast may carry a necessary scope boundary. A short paragraph may be the writer's actual rhythm. A dash, aside, swear, or awkward sentence may sound more like John than a polished replacement.
+
+The target is authored prose, not sanitized prose.
+
 ## Editing rule
 
 A voice rewrite may change rhythm, diction, syntax, jokes, transitions, and emphasis.
