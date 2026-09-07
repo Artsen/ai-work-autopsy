@@ -50,7 +50,7 @@ The safe claim is structural:
 
 > model/provider/session difference is provenance, not proof of error independence.
 
-The V0 draft includes possible reasons two systems may still fail similarly. Those examples should remain illustrative rather than asserted mechanisms. In V1, remove the unnecessary training-data-overlap example and keep the directly relevant shared-premise/shared-evidence/shared-framing possibilities.
+V1 removes the unnecessary training-data-overlap speculation from the reader-facing proof chain. The remaining examples stay close to the bounded issue: two reviewers can inherit the same bad premise, rely on the same incomplete evidence, or reach the same plausible wrong answer.
 
 The converse — same-model repetition may still add value — is explicitly preserved in CLM-0001's caveats.
 
@@ -176,9 +176,9 @@ Controlled if explanatory examples remain visibly hypothetical. EVD-0031 concern
 
 ### Training-overlap speculation
 
-Needs revision.
+Resolved in V1.
 
-The V0 line suggesting cross-provider systems may share failure because they are trained on overlapping data is plausible but unnecessary to the claim and not established by the bounded evidence packet. Remove it from the reader-facing proof chain.
+The unsupported training-data-overlap mechanism was removed. The chapter does not need a theory of why arbitrary models correlate to support the narrower non-entailment that provider/model/session difference does not itself establish independence.
 
 ### Framework smuggling
 
@@ -188,13 +188,9 @@ The six-item verification policy is explicitly called an implementation policy a
 
 ## Audit result
 
-**PASS WITH ONE REVISION REQUIRED.**
+**PASS WITH REVISION APPLIED.**
 
-Required before merge:
-
-- remove unsupported training-data-overlap speculation from the `different logo` section.
-
-After that revision, the chapter remains inside CLM-0001 / CLM-0004 and clearly separates empirical claim boundaries from the project's broader verification architecture.
+The chapter remains inside CLM-0001 / CLM-0004 and clearly separates empirical claim boundaries from the project's broader verification architecture.
 
 No new empirical claim is required.
 
