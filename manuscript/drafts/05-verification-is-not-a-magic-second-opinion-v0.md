@@ -1,6 +1,6 @@
 # 5. Verification is not a magic second opinion
 
-Status: **prose pilot V1 — reader-facing draft, not final manuscript**
+Status: **prose pilot V2 — reader-facing draft, not final manuscript**
 
 There is a comforting ritual in AI-assisted work:
 
@@ -8,418 +8,179 @@ There is a comforting ritual in AI-assisted work:
 2. ask another AI to check it;
 3. feel better.
 
-Sometimes step two helps.
+Sometimes the second pass is useful. The extra confidence is only justified if the check actually covers a failure that matters.
 
-The feeling in step three is not evidence that it did.
+A fresh chat window creates procedural separation. A different model creates a different configuration. A human creates a different kind of reviewer. A test creates an executable check.
 
-This project spent an embarrassing amount of time learning that `another reviewer` and `another line of defense` are not the same thing.
-
-A fresh chat window creates separation.
-
-A different model creates a different configuration.
-
-A human reviewer creates a different kind of reviewer.
-
-A test creates an executable check.
-
-None of those labels, by themselves, tell you whether the check can actually see the failure you care about.
-
-That is the central verification problem.
+Those labels tell you what the checker is. They do not tell you what the checker can establish.
 
 ---
 
-## Another model call is another observation, not automatically another line of defense
+## Another reviewer is not automatically another line of defense
 
-Suppose a model writes a summary and then you ask a second model to critique it.
+A second model may catch a contradiction, bring stronger domain knowledge, see evidence the producer never saw, or respond differently under an adversarial prompt. It may also reproduce the same mistake.
 
-What have you gained?
+A separate call gives you another observation. It does not, by itself, establish independent scrutiny.
 
-Maybe a lot.
+The reviewed evidence gives us several reasons to keep those ideas separate. Self-review can inherit bias toward a model's own output. Critique ability is not identical to generation ability. More debating agents do not automatically beat strong simpler baselines. Reviewer effectiveness can vary by failure type, and individual LLM-judge calls can be unstable.
 
-The second model may notice a contradiction the first one missed. It may understand the domain better. It may be more sensitive to a particular error. It may be given primary evidence the producer never saw. It may be prompted adversarially instead of being asked to continue the same story.
+There is positive counter-pressure too. Adversarial review can help when critics expose useful evidence or perspectives. Repeated sampling can add value even without formal independence. Calibrated automated reviewers can be useful when they are allowed to abstain rather than forcing every case into a verdict.
 
-Or it may confidently reproduce the same mistake.
+The useful measurement target is therefore not reviewer count, model count, provider count, or session count. It is marginal coverage:
 
-A separate call gives you **procedural separation**.
+> What new errors did this reviewer catch, what did both reviewers miss, and what false positives did the extra review add?
 
-It does not automatically give you **epistemic independence**.
+That is a much harder question than `how many agents checked it?`, but it is also the one that matters.
 
-Those are different propositions.
-
-The evidence behind this project's first claim points in several directions at once.
-
-Self-review can inherit bias toward a model's own output.
-
-Critique ability is not identical to generation ability.
-
-More debating agents do not automatically beat strong simpler baselines.
-
-Reviewer performance can depend on the kind of failure being tested.
-
-Individual LLM-judge calls can be unstable.
-
-At the same time, adversarial review can help when critics expose useful evidence or perspectives the judge did not otherwise have. Repeated model sampling can sometimes add value even when nobody has established formal independence. Calibrated automated reviewers can be useful when they are allowed to abstain instead of bluffing through every case.
-
-So the evidence does not support:
-
-> AI review is useless.
-
-It supports something much less emotionally satisfying:
-
-> **Reviewer count does not tell you what new failure coverage you bought.**
-
-That has become one of the project's recurring rules.
-
-Artifact count is not evidence independence.
-
-Reviewer count is not evidence independence.
-
-Model count is not evidence independence.
-
-Session count is not evidence independence.
-
-Procedural separation can matter. It just is not the same thing as proving the errors became independent.
+This project now treats its own blind and informed model reviews that way. Separate runs create separate provenance. They do not become independent empirical confirmations simply because they happened in different windows.
 
 ---
 
-## Different logo, same blind spot
+## Deterministic checks are excellent, and still bounded
 
-There is a version of this problem that sounds very sophisticated:
+If model reviewers are fallible, executable checks are attractive for good reasons. They can be cheap, repeatable, scalable, and indifferent to persuasive prose.
 
-> I used Model A to produce the answer and Model B to verify it, so the verification was independent.
+A schema validator does not care how confident the model sounds. A checksum does not get talked into accepting a different file. A unit test can rerun the same property all day without getting bored.
 
-Maybe.
+The limit is the oracle.
 
-But `different provider` or `different model family` is still only a provenance fact until you know something about the failures.
+One study in the reviewed evidence examined erroneous software patches that passed the original SWE-Bench tests. The tests executed correctly. The problem was that the test suite did not specify the issue completely enough to reject all bad patches.
 
-Two reviewers can inherit the same bad premise from the prompt, rely on the same incomplete evidence, or simply find the same wrong answer plausible.
+So a test pass establishes what that test actually checked. It does not automatically certify every property implied by the human requirement.
 
-Conversely, the same model can sometimes be useful on a second pass because stochastic sampling, a different prompt, withheld producer context, or an adversarial role exposes a different error.
-
-So `same model` does not prove uselessness either.
-
-The useful measurement target is not the logo.
-
-It is closer to:
-
-> What additional errors did this reviewer catch, what did both miss, and what new false positives did the reviewer introduce?
-
-That is messier than `we used three agents`.
-
-It is also much closer to what we actually care about.
-
-This project eventually stopped counting its own blind and informed model reviews as independent confirmations. We still use them. They are useful probes. But the receipt says what they are: distinct calls under distinct conditions, not magically independent evidence because we opened another window.
+That is not a criticism of deterministic verification. It is a reason to ask whether the oracle can observe the failure you care about.
 
 ---
 
-## Deterministic does not mean complete
+## Human review has the same basic constraint
 
-If AI reviewers are fallible, the obvious reaction is:
+Human judgment is often exactly what a workflow needs, especially when requirements are ambiguous, architecture matters, evidence is incomplete, or a failure is expensive enough to justify more attention.
 
-> Fine. Use tests.
+But `human` is still a verifier type, not a certificate of validity.
 
-Yes.
+A person can misunderstand the requirement, skim, anchor on the model's framing, check the wrong property, or assume an executable test established more than it really did.
 
-Please use tests.
+The practical question is the same as before: what is the human being asked to determine, and what information would let them determine it?
 
-Deterministic checks are some of the best verification tools we have because they can be cheap, repeatable, scalable, and brutally unpersuadable.
+Human attention is valuable where judgment is actually doing work. It should not be used as a ritual final stamp simply because every cheaper checker feels less authoritative.
 
-A schema validator does not care how confident the model sounds.
-
-A checksum does not get charmed by a persuasive paragraph.
-
-A unit test can rerun the same property a thousand times without getting tired.
-
-This is excellent.
-
-It is also bounded by the oracle.
-
-One study in the reviewed evidence examined erroneous software patches that passed the original SWE-Bench tests. The tests executed correctly. The problem was that the test suite did not fully specify the issue well enough to reject all bad patches.
-
-That is not deterministic verification failing because deterministic verification is bad.
-
-It is deterministic verification succeeding at a narrower job than somebody wanted it to certify.
-
-The distinction matters:
-
-> Passing a test proves that you passed **that test**.
-
-It does not prove that the test captured every property implied by the human requirement.
-
-A deterministic oracle can be objective and incomplete at the same time.
-
-This is why `we have tests` is not the end of verification design.
-
-You also have to ask whether the tests can observe the failure you are afraid of.
+The human can be the original hallucination source. I have found this to be an inconvenient but durable design constraint.
 
 ---
 
-## Human review is not the escape hatch
+## Start with the property, not the checker
 
-At this point somebody usually moves the gold standard one level up:
-
-> Okay. The AI can review first, the tests can check what they can, and then a human signs off.
-
-Sometimes that is exactly the right workflow.
-
-But `human` is also a verifier type.
-
-It is not a certificate of validity.
-
-A human can misunderstand the requirement.
-
-A human can skim.
-
-A human can anchor on the model's framing.
-
-A human can check style while missing factual support.
-
-A human can approve an output because the test suite passed and assume the tests established more than they did.
-
-The project does not currently have evidence that makes humans a universal final verifier across all of these tasks, and it does not need that claim.
-
-Human attention is valuable precisely where judgment is still doing work: ambiguous requirements, architecture, intent, unresolved evidence, novel edge cases, value tradeoffs, or failures expensive enough that cheap checks are not sufficient.
-
-That is a resource-allocation argument, not a declaration that humans are epistemically pure.
-
-The human can be the original hallucination source.
-
-I have personally found this to be an inconvenient design constraint.
-
----
-
-## Ask what the check establishes
-
-The project eventually ended up with a more useful question than:
-
-> What is the strongest verifier?
-
-The question is:
+A better verification question is:
 
 > **What are we trying to establish, and what can this check actually observe?**
 
-Suppose the failure is malformed JSON.
+If the failure is malformed JSON, use a parser or schema validator.
 
-Use a parser or schema validator.
+If the failure is a broken code path with a well-specified expected behavior, use an executable test.
 
-Suppose the failure is a broken code path with a well-specified expected behavior.
+If the failure is that a research claim misrepresents a paper, compare the claim with the primary evidence.
 
-Use an executable test.
+If the failure is a subtle architectural problem not captured by existing invariants, use targeted judgment from something capable of reasoning about the architecture.
 
-Suppose the failure is that a research claim misrepresents a paper.
+If the reviewer is uncertain, uncertainty can become a routing signal rather than being converted into a confident PASS.
 
-Compare the claim with the primary evidence.
-
-Suppose the failure is a subtle architectural concern not captured by existing invariants.
-
-Use targeted review from something capable of reasoning about the architecture.
-
-Suppose the reviewer itself is uncertain.
-
-Maybe uncertainty should route the case somewhere else instead of being converted into a confident PASS.
-
-The tool category comes **after** the failure definition.
-
-That inversion sounds minor.
-
-It changes a lot.
+The checker comes after the failure definition.
 
 ---
 
 ## A strong reviewer can still be the wrong reviewer
 
-LLM reviewers are not uniformly good or bad.
+One study in the reviewed corpus found that cross-model auditor effectiveness varied with the failure category being tested. A selector calibrated to known bias types beat the strongest fixed auditor in that setting.
 
-One study in the reviewed corpus found that cross-model auditor effectiveness varied with the failure category being tested. A selector calibrated to known bias types could outperform simply using the strongest fixed auditor in that setting.
+That result does not give us a universal reviewer router. It gives us something more modest: reviewer quality can depend on the thing being checked.
 
-That is a more interesting result than `Model X is the best critic`.
+The same principle applies across tests, models, and humans. A verifier may be objective but incomplete, capable but failure-specific, stable but wrong, or useful only when allowed to abstain.
 
-It says reviewer quality can be conditional on the thing you are asking it to detect.
-
-A model good at code defects may be poor at citation support.
-
-A model good at factual contradiction may be poor at catching a loaded human premise.
-
-A reviewer that aggressively flags possible problems may have useful recall and still create enough false positives to waste human attention.
-
-The general principle is not that every project needs a sophisticated reviewer router.
-
-The evidence does not establish that.
-
-The principle is:
+This is the empirical core of the chapter:
 
 > **Verifier type alone does not determine verifier validity.**
 
-The same applies to humans, tests, model critics, and whatever new reviewer category someone invents next month.
+---
+
+## Stability is not correctness
+
+Repeated judge calls can be useful when variance is the problem. More agreement can tell you that a judge is becoming more stable.
+
+It still does not establish that the judgment is correct.
+
+One reviewed study separates judge stability from factual correctness. That distinction is easy to lose because agreement feels like evidence of truth. It is evidence about consistency.
+
+The same family of mistake appears elsewhere in verification:
+
+- another call is not automatically independent scrutiny;
+- a test pass is not complete specification;
+- a human signature is not infallibility;
+- repeated agreement is not correctness.
+
+Each measure can be useful. Trouble starts when it is allowed to impersonate a stronger one.
 
 ---
 
-## Stability is not correctness either
+## Let uncertainty survive the check
 
-LLM-as-a-judge creates another seductive metric: agreement.
+Verification systems often prefer PASS or FAIL because those outputs are convenient for automation.
 
-If repeated judge calls converge, that feels reassuring.
+One reviewed evaluation approach instead calibrated LLM judges so they could handle cases they were sufficiently confident about and abstain or escalate uncertain preference judgments while maintaining a target human-agreement risk in that setting.
 
-And it can be useful. If a judge is noisy, repeated evaluation or aggregation may improve stability.
+That mechanism is not a universal recipe for every domain. It does show that a verifier does not have to pretend every case is equally decidable.
 
-But a stable judge can be stably wrong.
+`I don't know` can be an operational result.
 
-One of the reviewed studies specifically separates judgment stability from factual correctness. Repeated agreement tells you something about variance. It does not automatically tell you that the underlying criterion is valid or that the judge is aligned with the property you actually care about.
-
-This is the same pattern again.
-
-We keep trying to let one measurement impersonate another.
-
-Consistency is not correctness.
-
-Another call is not independence.
-
-A test pass is not complete specification.
-
-A human signature is not infallibility.
-
-The words are different. The error is familiar.
+The next step might be primary-evidence comparison, a stronger automated check, repeated evaluation, an adversarial reviewer, a human, or holding the claim until better evidence exists. The right route depends on the property and the cost of getting it wrong.
 
 ---
 
-## Let uncertainty be an output
+## Verification and evaluation are different jobs
 
-A lot of verification systems force every check into:
+This distinction becomes important in the next chapter.
 
-> PASS / FAIL
+**Verification** asks whether an artifact, claim, decision, or output satisfies some property or reference: does the JSON parse, does the code meet the test, does the claim match the source, does the reviewer find a specific failure?
 
-That can be convenient for automation.
+**Outcome evaluation** asks whether the deployed arrangement produced the result the decision actually cares about: faster work, better quality, durable capability, fewer escaped errors, organization-level change, or something else.
 
-It can also manufacture certainty.
+A workflow can pass every production check and still be ineffective in deployment. A deployment can improve one outcome while leaving another unchanged.
 
-One reviewed evaluation approach calibrated LLM judges so they could handle cases they were sufficiently confident about and abstain or escalate uncertain preference judgments while maintaining a target level of human-agreement risk in that particular setting.
-
-That does not prove every verification workflow should use the same mechanism.
-
-It does establish something useful in at least one regime:
-
-> A verifier does not have to pretend every case is equally decidable.
-
-`I don't know` can be a routing signal.
-
-The next route could be primary evidence, a stronger automated check, repeated evaluation, an adversarial reviewer, a human, or simply holding the claim until better evidence exists.
-
-Which route is best depends on the task, the available checks, and the cost of being wrong.
-
-The evidence does not give us one universal escalation ladder.
-
-Good.
-
-We already killed one of those.
+Keeping those jobs separate prevents `verified` from becoming a synonym for `effective`.
 
 ---
 
 ## Verification is routing, not a staircase
 
-That sentence is now part of this project's operating architecture:
+The project uses this as an operating rule:
 
 > **Verification is routing, not a staircase.**
 
-It needs a warning label.
+The evidence supports a narrower proposition: checker category alone does not determine checker validity. The broader routing architecture is an engineering choice informed by that evidence.
 
-The research supports the narrower empirical principle that verifier category alone does not determine verifier validity.
+In practice, the project tries to define the property first, use the cheapest valid check that can observe it, compare against primary evidence when the property is evidentiary, use model critics as fallible detectors, escalate unresolved uncertainty, and spend human judgment where ambiguity still matters.
 
-The broader architecture — complementary checks, escalation paths, residual-risk thresholds, human attention, cost-of-escape decisions — is an engineering policy we chose because it fits that evidence and the problems in this project.
-
-The studies did **not** collectively prove that our exact architecture is universally optimal.
-
-That distinction matters.
-
-An operating rule can be reasonable without pretending the literature uniquely derived it.
-
-Our version works roughly like this:
-
-1. define the property or failure;
-2. use a cheap, valid check if one can actually observe it;
-3. compare against primary evidence when the property is evidentiary;
-4. use model critics as fallible detectors where they add useful coverage;
-5. let uncertainty or disagreement escalate instead of being hidden;
-6. spend human judgment where ambiguity remains important enough to justify it.
-
-Yes, this is another numbered list in a report that keeps yelling about frameworks.
-
-No, it is not a universal six-stage law.
-
-It is an implementation policy.
-
-If a simpler valid oracle exists, use it.
-
-If the policy adds more review theater than error detection, change it.
+That is an implementation policy, not a literature-proven universal sequence. If a simpler valid oracle exists, use it. If the policy creates more review theater than useful error detection, change it.
 
 ---
 
-## What another reviewer should have to earn
+## What an extra reviewer should have to earn
 
-The practical question I now ask about an additional reviewer is not:
+Before adding another review pass, ask what new coverage you expect to buy.
 
-> Can we add another review pass?
-
-Of course we can. AI is extremely good at making more AI happen.
-
-The question is:
-
-> What do we expect this pass to catch that the existing checks do not?
-
-A useful extra reviewer might contribute:
-
-- different evidence;
-- different failure sensitivity;
-- different domain capability;
-- an adversarial incentive;
-- a genuinely different framing;
-- useful stochastic repetition when variance itself is the problem.
-
-Those are design hypotheses, not guaranteed sources of independence.
+A useful extra reviewer may contribute different evidence, different failure sensitivity, different domain capability, a more adversarial framing, or useful repetition when variance itself is the problem.
 
 Then measure the marginal value where the stakes justify it:
 
-- what new errors were found;
-- what both reviewers missed;
-- what false positives were added;
-- how much human adjudication the extra review created;
-- whether the catch was worth the cost.
+- new errors found;
+- shared misses;
+- false positives added;
+- human adjudication created;
+- cost relative to the catch.
 
-That is much less glamorous than a diagram with five agents arguing in colored boxes.
+That is less impressive than a diagram full of agents. It is also the difference between a review process and a reviewer collection.
 
-It is also the difference between a review process and a reviewer collection.
+Second opinions still matter. This project has used them repeatedly to catch wording problems, scope errors, hidden assumptions, and methodology bugs.
 
----
+Their usefulness does not come from the magic property of `more review`.
 
-## The second opinion still matters
-
-After all that skepticism, the conclusion is not:
-
-> Never ask for a second opinion.
-
-This entire project would be an odd place to make that claim.
-
-Adversarial model reviews repeatedly found real wording problems, hidden assumptions, scope errors, and methodology bugs in our own work.
-
-The first zero-context manuscript reader already found places where technically supportable prose was confusing or looked more certain than intended.
-
-The value was real.
-
-The mistake would be turning that usefulness into a magical property of `more review`.
-
-A second opinion is evidence about what a second reviewer saw.
-
-It may be extremely useful.
-
-It may be correlated with the first.
-
-It may be wrong.
-
-It may be right for a reason you did not anticipate.
-
-It may expose the fact that your supposedly objective test was checking the wrong thing.
-
-The job of verification is not to assemble the most impressive committee.
-
-It is to reduce uncertainty about the property that actually matters.
-
-Start there.
+The job of verification is to reduce uncertainty about the property that matters. Start there.
