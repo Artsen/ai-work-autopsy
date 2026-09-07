@@ -22,7 +22,7 @@ Liu and colleagues showed this in long-context experiments where performance oft
 
 Noise makes the problem harsher. NoisyBench tested reasoning systems across eleven datasets with random documents, irrelevant chat history, and hard-negative distractors. The authors reported substantial degradation in evaluated conditions, with some drops reaching as high as 80%.
 
-The exact number is benchmark-specific. The important point is not: plausible distractors can actively compete with the information you wanted the system to use.
+The exact number is benchmark-specific. The important point is this: plausible distractors can actively compete with the information you wanted the system to use.
 
 Several agentic workflows in the same study also degraded under noisy conditions even when they helped under clean ones. More scaffolding did not automatically wash bad state out of the workflow before it propagated.
 
