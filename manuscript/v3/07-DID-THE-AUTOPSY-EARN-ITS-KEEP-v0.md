@@ -68,12 +68,6 @@ So the record says **unknown**. Not `estimated from commit timestamps`, not `pro
 
 The broader author estimate for direct model/Astra/run spending across the weekend is **under $30**. That is useful rough context and nothing more. It is not the cost of the project, and it excludes the thing I contributed most expensively: time. AI pricing makes it easy to confuse cheap generation with cheap work; a million tokens can cost less than the hour somebody spends figuring out which 5,000 matter.
 
-## Reviewer recursion has diminishing dignity
-
-The same issue appeared in adversarial review. At first, each fresh critic felt like more safety; then the critics started repeating one another. Same-model blind and informed runs could be useful observations about condition effects and stochastic variation, but they were not independent votes. Running another call merely because the previous verdict was inconvenient would be indistinguishable from shopping for approval.
-
-So we developed a stopping rule that is more social than mathematical: **if the objection is understood, accepted, and the revision only narrows the claim in the direction the critic asked, another ceremonial critic may add less value than simply checking the changed artifact.** A critic is a detector; do not ask the detector for spiritual absolution.
-
 ## What actually earned the burden
 
 The project did not produce a clean ROI calculation for its methodology, and I am not going to fake one now. We do have stronger and weaker cases.
@@ -105,3 +99,4 @@ So after building the full autopsy table, the practical advice I would give some
 - Verify failed-run example against exact run receipt before final narrative.
 - Manuscript-review recurrence needs exact review/feedback anchors before canonical publication, though the human V2 read directly establishes that similar problems remained.
 - Avoid positive-ROI language; no positive net-ROI claim is established.
+- Reviewer stopping/recursion principle is developed in Chapter 2; do not recreate a second full section here.
