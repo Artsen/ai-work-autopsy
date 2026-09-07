@@ -1,6 +1,6 @@
 # 2. The framework we wanted to be true
 
-Status: **prose pilot V0 — reader-facing draft, not final manuscript**
+Status: **prose pilot V1 — reader-facing draft, not final manuscript**
 
 At one point, this project had a very nice framework.
 
@@ -83,9 +83,7 @@ Sometimes direct assistance was not the best arrangement.
 
 Sometimes selective automation or routing was better.
 
-Sometimes the AI alone outperformed the human+AI combination.
-
-Sometimes a human needed information from the AI without handing over the decision.
+Across the later meta-analytic evidence, the human+AI combination did not reliably beat whichever standalone actor was better.
 
 Once that is true, `collaboration` stops looking like a universal stage and starts looking like one possible configuration.
 
@@ -169,7 +167,7 @@ But actual verification did not behave like that.
 
 Sometimes you need to verify a source before it enters the context.
 
-Sometimes verification determines whether AI should be used at all.
+Sometimes verification changes whether AI should be trusted with the next step.
 
 Sometimes a failed check sends the work back to a human.
 
@@ -340,7 +338,7 @@ It also was not:
 
 > Great news, there are exactly four replacement categories.
 
-The blind condition produced **15 overlapping clusters**, no orphaned records, multiple cross-cutting relationships, forced-fit warnings, and an explicit verdict that a compact ontology was **ambiguous**.
+The blind condition produced **15 clusters**, no orphaned records, multiple cross-cutting relationships, forced-fit warnings, and an explicit verdict that a compact ontology was **ambiguous**.
 
 That does **not** mean there are objectively fifteen categories of AI work.
 
@@ -358,11 +356,13 @@ One coherent cluster around critical thinking, trust, and metacognition did not 
 
 And the clustering itself warned about forced fits.
 
-That was enough to answer the framework question.
+That was enough to answer the **remaining replacement question**:
 
-Not with a new framework.
+> EXP-0009 gave us no warrant to canonize another compact framework yet.
 
-With permission to stop pretending we needed one yet.
+Not a new framework.
+
+Permission to stop pretending we needed one immediately.
 
 ---
 
@@ -376,7 +376,7 @@ It was useful research bait.
 
 It gave the project something concrete enough to disagree with.
 
-It generated search terms, hypotheses, boundaries, and questions.
+It generated hypotheses, boundaries, and questions.
 
 It made it possible to write kill criteria before the project knew exactly how the evidence would turn out.
 
@@ -410,7 +410,7 @@ Sometimes the answer should be no.
 
 The project did not end up with nothing.
 
-Several recurring problems survived every rearrangement so far:
+Several recurring problems survived the rearrangements so far:
 
 - deciding how humans and AI should be configured for a task;
 - making sure relevant and current information actually conditions the work;
