@@ -1,0 +1,142 @@
+# Manuscript V3 workbench
+
+## Status
+
+**Structural reconstruction in progress. Not a publication candidate yet.**
+
+V3 exists because the human author's cold read of V2 exposed a factual/narrative error larger than ordinary editing: the manuscript described the project as though the human consciously executed the formal research protocol represented in the repository. The private ADAM 1 / ADAM 2 exports and Git chronology show a substantially different lived workflow.
+
+The surface workflow was conversational and iterative. The ChatGPT orchestrator performed much of the state reconciliation, decomposition, sequencing, formalization, GitHub work, and adjudication between visible human turns. The human supplied goals, constraints, source inputs, local execution bridges, anomaly detection, taste, factual corrections, and stop/continue authority. Astra/Codex performed bounded local/private/mechanical work when routed there. Git preserved durable accepted/failed/superseded project state.
+
+Do not treat those observations as a universal collaboration framework. They are the reconstructed case this manuscript needs to describe accurately.
+
+## Current read order
+
+1. [`OPENING-SKETCH-v0.md`](OPENING-SKETCH-v0.md) — cold open / promise / rewind.
+2. [`01-THE-TURN-WAS-BIGGER-THAN-THE-MESSAGE-v0.md`](01-THE-TURN-WAS-BIGGER-THAN-THE-MESSAGE-v0.md) — what the human-orchestrator work unit actually looked like.
+3. [`02-ANOTHER-AI-IS-NOT-ANOTHER-DEFENSE-v0.md`](02-ANOTHER-AI-IS-NOT-ANOTHER-DEFENSE-v0.md) — reviewer configuration + verification.
+4. [`03-GIT-KNEW-MORE-THAN-THE-HANDOFF-v0.md`](03-GIT-KNEW-MORE-THAN-THE-HANDOFF-v0.md) — durable state, task context, stale handoffs, retrieval vs resolution.
+5. [`04-HUMAN-PLUS-AI-IS-NOT-A-TREATMENT-v0.md`](04-HUMAN-PLUS-AI-IS-NOT-A-TREATMENT-v0.md) — allocation/configuration and heterogeneous effects.
+6. [`05-WE-FIRED-THE-FRAMEWORK-v0.md`](05-WE-FIRED-THE-FRAMEWORK-v0.md) — framework retirement as a project event, not the protagonist.
+7. [`06-BETTER-AT-WHAT-EXACTLY-v0.md`](06-BETTER-AT-WHAT-EXACTLY-v0.md) — outcome/horizon/aggregation errors.
+8. [`07-DID-THE-AUTOPSY-EARN-ITS-KEEP-v0.md`](07-DID-THE-AUTOPSY-EARN-ITS-KEEP-v0.md) — methodology cost, self-induced complexity, verification of repairs.
+9. [`08-WHAT-I-WOULD-ACTUALLY-DO-v0.md`](08-WHAT-I-WOULD-ACTUALLY-DO-v0.md) — expanded practical field guide / minimum viable method.
+10. [`09-SO-WHAT-THE-HELL-DID-WE-LEARN-v0.md`](09-SO-WHAT-THE-HELL-DID-WE-LEARN-v0.md) — direct answer to the opening questions and stronger ending.
+
+Supporting planning/reconstruction:
+
+- [`NARRATIVE-PLAN.md`](NARRATIVE-PLAN.md)
+- [`../../research/audits/ORCHESTRATOR-INTERACTION-CODEBOOK.md`](../../research/audits/ORCHESTRATOR-INTERACTION-CODEBOOK.md)
+- [`../../research/audits/ORCHESTRATOR-INTERACTION-EVENTS-v1.md`](../../research/audits/ORCHESTRATOR-INTERACTION-EVENTS-v1.md)
+- [`../../research/audits/ORCHESTRATOR-TURN-SHAPE-ANALYSIS.md`](../../research/audits/ORCHESTRATOR-TURN-SHAPE-ANALYSIS.md)
+- [`../../research/audits/ORCHESTRATOR-WEEKEND-CHRONOLOGY.md`](../../research/audits/ORCHESTRATOR-WEEKEND-CHRONOLOGY.md)
+- [`../../research/audits/ORCHESTRATOR-SCENE-EVIDENCE.md`](../../research/audits/ORCHESTRATOR-SCENE-EVIDENCE.md)
+
+## What V3 is trying to fix
+
+### 1. Factual authorship / process reconstruction
+
+Do not retroactively attribute the final formal protocol to the human as a consciously executed sequence.
+
+For consequential scenes, distinguish:
+
+- who noticed or introduced the problem;
+- who decomposed it;
+- who executed each bounded part;
+- who decided what the result changed.
+
+The transcript unit is frequently:
+
+```text
+human steering turn
+    ↓
+ADAM tool / Git / reasoning interval
+    ↓
+durable project changes
+    ↓
+visible ADAM response
+    ↓
+next human turn
+```
+
+Astra/Codex/local execution is a separate interval when the orchestrator deliberately stops at a local/private/credential boundary.
+
+### 2. Actual research payoff
+
+A reader should finish able to state the substantive conclusions without opening the claim ledger:
+
+- another AI call is not automatically independent scrutiny;
+- `human + AI` is not one treatment and direct assistance is not uniformly superior;
+- information availability/retrieval/retention is not reliable current use;
+- verifier type does not determine verifier validity;
+- AI effects should not be assumed to transfer uniformly across tasks/populations/designs/outcomes/horizons;
+- better assisted performance does not establish better later unaided performance;
+- local gains do not establish collective or organizational gains.
+
+Those remain bounded by the canonical CLM records. V3 rhetoric must not widen them.
+
+### 3. Voice
+
+Use the actual project's voice where it improves accuracy or readability:
+
+- conversational;
+- occasionally profane;
+- willing to make fun of its own machinery;
+- willing to make fun of AI buzzword proliferation when there is a concrete target;
+- less defensive/caveat-saturated than V1/V2;
+- fuller paragraphs and more varied rhythm;
+- no faux-profound `oracle` language.
+
+The goal is not to sprinkle profanity onto AI-generated exposition. Real scenes should carry most of the humor.
+
+### 4. Narrative
+
+The framework's rise and retirement is one plot event.
+
+The larger story is that a conversation grew a durable work system around itself; that work system became capable of challenging its own conclusions and infrastructure; then its manuscript representation failed a basic human reality check and had to be reconstructed from the interaction + Git history.
+
+### 5. Practical usefulness
+
+The field guide should leave readers with a smaller method than the project built:
+
+- what arrangement are we using?
+- what information/state is controlling it?
+- what can each check establish?
+- what outcome actually improved?
+- what would make us change the setup/conclusion?
+
+These are questions, not ordered stages or a complete ontology.
+
+## Deliberately unfinished
+
+Do **not** treat the current chapter files as ready for external manuscript review yet.
+
+Before a true V3 reader packet is frozen:
+
+1. perform a whole-draft narrative/edit pass across the chapter boundaries rather than judging files independently;
+2. remove duplicated scenes/arguments, especially API-key / framework / cost material;
+3. convert internal source/claim links into a conventional reader citation/endnote layer while retaining repo archaeology underneath;
+4. validate all study-specific wording against current EVD/source scope (including known Nielsen, Vaccaro, Bastani, NoisyBench precision fixes);
+5. add a compact methods/provenance disclosure describing what `reviewed` means and the varying representation scope;
+6. remove `Draft support / revision notes` from reader-facing text after they have been discharged into audits;
+7. run a semantic-drift/support audit against CLM-0001..0007;
+8. build one assembled frozen reader artifact;
+9. only then spend the diverse-reader budget / fresh zero-context review.
+
+## Current editorial test
+
+The next assembled draft should make it possible for a cold reader to answer, without being coached:
+
+> What happened?
+>
+> Who actually did what?
+>
+> What did the research establish?
+>
+> What materially changed during the project?
+>
+> What practical method survived?
+>
+> What would the author do differently now?
+
+If the reader can explain the methodology but cannot answer those questions, V3 has failed in the same way as V2.
