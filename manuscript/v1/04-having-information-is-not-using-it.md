@@ -12,35 +12,35 @@ It had a source record. We had found it earlier. We had simply never progressed 
 
 Nothing was missing in the ordinary sense. The information existed inside the project and still failed to affect the synthesis when it mattered.
 
-That anecdote is not external proof. It is a good example of the problem this chapter cares about: information can be present without becoming controlling state.
+That project miss captures the problem in one sentence: **information that exists is not necessarily information that controls the work.**
 
 ## Capacity, retrieval, and use are different things
 
-A large context window tells you how much material a model can accept. It does not certify uniform use of everything inside it.
+A large context window tells you how much material a model can accept. It does not tell you how effectively every part of that material will be used.
 
-Liu and colleagues showed this in long-context experiments where performance often varied with the position of relevant information. Their evaluated models included older systems such as GPT-3.5-Turbo and Claude 1.3, so the exact positional pattern should not be projected unchanged onto current frontier models. The durable boundary is narrower: **capacity is not evidence of uniform use**.
+Liu and colleagues showed this in long-context experiments where performance often varied with the position of relevant information. The exact pattern came from older model generations and should not be projected mechanically onto current systems. The design lesson survives the version change: **capacity is not attention, and attention is not reliable use.**
 
-Noise adds another problem. NoisyBench tested reasoning systems across eleven datasets with random documents, irrelevant chat history, and hard-negative distractors. The authors reported substantial degradation in evaluated conditions, with some drops reaching as high as 80%.
+Noise makes the problem harsher. NoisyBench tested reasoning systems across eleven datasets with random documents, irrelevant chat history, and hard-negative distractors. The authors reported substantial degradation in evaluated conditions, with some drops reaching as high as 80%.
 
-That number is benchmark-specific and version-sensitive, but it punctures the comforting idea that irrelevant context is merely dead weight. Plausible distractors can compete with useful state.
+The exact number is benchmark-specific. The important point is not: plausible distractors can actively compete with the information you wanted the system to use.
 
-Several agentic workflows in the same study also degraded under noisy conditions even when they helped under clean ones. That finding does not isolate one universal mechanism, and it comes from the same source as the other NoisyBench results. It is still enough to show that adding scaffolding does not guarantee contaminated state will be cleaned up before it propagates.
+Several agentic workflows in the same study also degraded under noisy conditions even when they helped under clean ones. More scaffolding did not automatically wash bad state out of the workflow before it propagated.
 
 ## Retrieval can succeed while resolution fails
 
-Persistent memory gives us a cleaner state-conflict example.
+Persistent memory makes the state-conflict problem explicit.
 
-The STALE benchmark evaluated long-term-memory systems across 400 expert-validated conflict scenarios and 1,200 queries. Later observations invalidated earlier memories, and the downstream questions tested whether the system could resist stale premises and adapt to the newer state.
+The STALE benchmark evaluated long-term-memory systems across 400 expert-validated conflict scenarios and 1,200 queries. Later observations invalidated earlier memories, and downstream questions tested whether the system could adapt to the newer state.
 
 Evaluated systems often retrieved the updated evidence and still accepted outdated premises embedded in later queries. The best evaluated model reached 55.2% overall accuracy on the benchmark.
 
-That is not a production failure rate for ChatGPT Projects, enterprise knowledge bases, or whatever memory system someone deploys next year. It establishes a smaller but important point: **retrieving an update does not guarantee that the update wins**.
+That number is not a production failure rate for every memory product. The result matters because it separates two operations people often collapse together:
 
-When old and new state coexist, a system needs some way to resolve which one should control the answer.
+> **Finding the update is not the same as letting the update win.**
 
-## Four jobs that are easy to blur together
+When old and new state coexist, something has to resolve which one controls the answer.
 
-`The model had the information` can hide several different questions:
+## Four jobs that get mislabeled as `the model had the information`
 
 - **Availability:** could the system access the information at all?
 - **Retrieval:** was the relevant item surfaced for this task?
@@ -49,34 +49,36 @@ When old and new state coexist, a system needs some way to resolve which one sho
 
 A workflow can succeed at the first three and still fail at the fourth.
 
-Our Cui miss was even simpler. The source was retained and discoverable, but it had not entered the reviewed-evidence path used for synthesis. Storage existed; workflow participation did not.
+Our Cui miss was even more basic. The source was retained and discoverable, but it never entered the reviewed-evidence path used for synthesis. Storage existed; workflow participation did not.
 
-That distinction becomes increasingly useful as projects accumulate source versions, earlier conclusions, rejected ideas, human corrections, model-generated intermediates, and assumptions that were once true and later became stale.
+That distinction gets more important as projects accumulate source versions, earlier conclusions, rejected ideas, human corrections, model-generated intermediates, and assumptions that were once true and later became stale.
 
-The external studies above do not directly test a months-long research repository like this one. The repo supplies the project example; the literature supplies narrower failure modes that make the example less surprising.
+## Provenance makes state inspectable
 
-## Provenance helps locate state problems; it does not solve them
+Provenance does not solve the state problem by itself. What it can do is make the problem traceable.
 
-Provenance can tell you which source, version, decision, or review state a conclusion depended on. If an old decision is superseded, that relationship can preserve the history without treating the old decision as current guidance.
+Which source version fed this claim? Which decision replaced the old one? Which artifact is historical and which one is still authoritative? When the answer changes, can we tell whether the evidence changed or only the model output did?
 
-Those are engineering choices in this project. The long-context and memory studies do not validate our exact ledger or invalidation rules.
+Those are exactly the questions persistent work starts producing.
 
-That boundary matters because `we built provenance` can otherwise become another magical phrase.
+The long-context, noise, and memory studies do not validate this project's exact ledger design. They do establish the failure modes that make state control worth treating as a first-class problem.
 
-When a result looks wrong, `did the correct information exist somewhere?` is often too weak a debugging question. Ask instead:
+When a result looks wrong, `did the correct information exist somewhere?` is too weak. Ask:
 
-- Was the relevant information available?
-- Was it surfaced for the task?
+- Was it available?
+- Was it surfaced?
 - What competed with it?
 - Was newer state supposed to supersede something older?
-- Which premise actually controlled the decision?
+- Which premise actually controlled the result?
 
 Maybe the fix is retrieval. Maybe it is less noisy context. Maybe it is explicit invalidation. Maybe the information was present and the model reasoned badly anyway.
 
-Those are different failure classes.
+Those are different failures, which means they need different fixes.
 
-The chapter's empirical boundary is correspondingly modest:
+The core claim is direct:
 
 > **Information being available, retained, or retrieved is not equivalent to reliable use of the relevant and current information.**
 
-For persistent work, `Can the model see it?` is only part of the state question. The more useful question is which state is actually in control, and whether the workflow can notice when that state has gone stale.
+For persistent work, `Can the model see it?` is the beginning of the state question.
+
+**Which state is actually in control?** is the one that matters.
