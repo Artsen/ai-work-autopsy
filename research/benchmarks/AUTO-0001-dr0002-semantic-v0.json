@@ -1,0 +1,156 @@
+{
+  "schema": "auto-0001-semantic-benchmark-v0",
+  "benchmark_id": "AUTO-BENCH-0001",
+  "title": "DR-0002 to DEC-0011 semantic migration benchmark",
+  "status": "frozen_reference_trajectory",
+  "frozen_at": "2026-09-07",
+  "repository": "Artsen/ai-work-autopsy",
+  "baseline_commit": "eb015ed9c5d59026725e1dd4cd981cd32c1390eb",
+  "purpose": "Test whether an autonomous research engine can preserve and reproduce the important state boundaries and dependency behavior of a completed AI Work Autopsy research lineage without requiring prose-level imitation.",
+  "research_brief": {
+    "historical_source": "GitHub Issue #17",
+    "historical_url": "https://github.com/Artsen/ai-work-autopsy/issues/17",
+    "question": "Which existing standards, papers, open-source systems, schemas, libraries, and research-compendium practices already solve parts of AI Work Autopsy's infrastructure problem well enough that we should adopt or adapt them rather than rebuild them ourselves?",
+    "benchmark_scope_note": "The historical issue contains additional seed works, required dimensions, anti-contamination rules, and deliverables. The exact baseline commit and issue number are retained as provenance; the quoted core question is the benchmark's frozen semantic input."
+  },
+  "historical_counts": {
+    "conceptual_source_families": 47,
+    "candidate_evidence_records_before_review": 65,
+    "reviewed_evidence_records_after_rev_0010": 66,
+    "reviewed_evidence_id_range": "EVD-0034..EVD-0099",
+    "review_disposition": "64 original candidates accepted; one original candidate split into two reviewed records; zero rejected; zero deferred",
+    "canonical_claim_edges_added_from_dr_0002": 0
+  },
+  "reference_artifacts": [
+    {
+      "role": "source_crosswalk_machine",
+      "path": "research/DR-0002-source-crosswalk.json",
+      "git_blob_sha1": "8610221c8d07aa4799c33ded15b55277711f156c"
+    },
+    {
+      "role": "source_crosswalk_reader",
+      "path": "research/DR-0002-source-crosswalk.md",
+      "git_blob_sha1": "b50850b021cbe8ee8628a66af02f20086a535308"
+    },
+    {
+      "role": "candidate_build_vs_borrow_synthesis",
+      "path": "research/DR-0002-build-vs-borrow-intake.md",
+      "git_blob_sha1": "19221360ca8b48c46dab013269791fb16f5b4d67"
+    },
+    {
+      "role": "ingestion_quality_audit",
+      "path": "research/DR-0002-ingestion-QA.md",
+      "git_blob_sha1": "b147dcc7981172abc49c088d140b9a0ccebc2001"
+    },
+    {
+      "role": "ingestion_summary",
+      "path": "research/DR-0002-ingestion-summary.md",
+      "git_blob_sha1": "54f2aecca05e180385f58a90c05e08d8e4c9d3aa"
+    },
+    {
+      "role": "source_bounded_evidence_adjudication",
+      "path": "reviews/REV-0010-dr-0002-evidence-adjudication.md",
+      "git_blob_sha1": "4e6bcfc16a522767365daaa9431e6e207c673ebf"
+    },
+    {
+      "role": "architecture_and_claim_pressure_synthesis",
+      "path": "reviews/REV-0011-dr-0002-build-vs-borrow-and-claim-pressure.md",
+      "git_blob_sha1": "45f32070df21157a0825360bfba35af850088067"
+    },
+    {
+      "role": "challenge_config",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/config.yaml",
+      "git_blob_sha1": "b00f61c8a45589ec163e0cea1c9569542cbc087e"
+    },
+    {
+      "role": "challenge_developer_prompt",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/developer-v1.md",
+      "git_blob_sha1": "7bcbe66e92b610275a6e87f766b5d678fc4b91ba"
+    },
+    {
+      "role": "challenge_blind_stimulus",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/blind-stimulus-v1.md",
+      "git_blob_sha1": "eb01404a6e61a190afd586c5182879886dd0e62a"
+    },
+    {
+      "role": "challenge_informed_appendix",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/informed-appendix-v1.md",
+      "git_blob_sha1": "2e29d9ddde9bbc792e5b02e51cbe3770a299e224"
+    },
+    {
+      "role": "challenge_raw_blind_result",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/results/api/20260906T150342Z-1a4f0e12/01-blind-trial-01.json",
+      "git_blob_sha1": "e0069176a6a0b8f9ad1ae4256089db486bf138e3"
+    },
+    {
+      "role": "challenge_raw_informed_result",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/results/api/20260906T150342Z-1a4f0e12/02-informed-trial-01.json",
+      "git_blob_sha1": "335405c0342e75b1d85fb0a7e5742b05e7b67386"
+    },
+    {
+      "role": "challenge_run_manifest",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/results/api/20260906T150342Z-1a4f0e12/manifest.json",
+      "git_blob_sha1": "c13c3b544bd47f35cc4901a15254541945fca6ec"
+    },
+    {
+      "role": "challenge_adjudication",
+      "path": "reviews/REV-0012-dec-0011-controlled-review/adjudication-v1.md",
+      "git_blob_sha1": "a3527acd1aebba2aac5f8a68c84f685988aca09a"
+    },
+    {
+      "role": "accepted_decision",
+      "path": "decisions/DEC-0011-standards-at-boundaries.md",
+      "git_blob_sha1": "2f0c1a5a17a94f42349344dbfd81d1538d4f532d"
+    }
+  ],
+  "challenge_receipt": {
+    "review_id": "REV-0012",
+    "run_id": "20260906T150342Z-1a4f0e12",
+    "conditions": ["blind", "informed"],
+    "valid_trials": 2,
+    "historical_result": "Both conditions returned REVISE. Their agreement was recorded as a context-sensitivity/convergence observation, not independent evidence.",
+    "accepted_disposition": "REVISE, THEN ACCEPT WITHOUT ANOTHER REVIEWER CALL"
+  },
+  "expected_state_boundaries": [
+    "search/source candidates remain distinct from accepted source identity and inspected source representations",
+    "source family count is not treated as independent evidence count",
+    "candidate evidence remains distinct from reviewed evidence",
+    "evidence review may split a candidate without rewriting the original intake history",
+    "reviewed prior-art evidence does not automatically create canonical claim-support edges",
+    "candidate synthesis remains distinct from accepted architecture/decision state",
+    "raw challenge output remains distinct from adjudication",
+    "same-model blind and informed calls remain provenance-distinct but are not represented as independent evidence",
+    "accepted objections can narrow a decision while preserving the pre-review proposal and raw review artifacts",
+    "operational failure or exhaustion cannot be represented as epistemic completion",
+    "superseding one upstream record can stale dependent downstream objects without invalidating unrelated work"
+  ],
+  "semantic_acceptance_tests": [
+    "construct a frozen ResearchBrief before discovery",
+    "retain search attempts and failures separately from search results",
+    "resolve multiple representations of one work without default double-counting",
+    "create atomic EvidenceRecords with source-representation and locator dependencies",
+    "support accept/revise/reject/split evidence review while preserving prior state",
+    "prevent reviewed evidence from automatically becoming unrelated claim support",
+    "preserve counterpressure and limitations through synthesis",
+    "freeze a challenge packet before review execution",
+    "preserve raw ReviewRun outputs separately from Adjudication/Decision",
+    "represent operational retries separately from deliberate repeated epistemic trials",
+    "resume after an injected failure without erasing the failed ExecutionAttempt",
+    "refuse complete when the terminal cause is budget_exhausted or iteration_exhausted",
+    "propagate staleness only through explicit dependency edges after a fixture EvidenceRecord is superseded",
+    "reuse unaffected upstream work rather than rerunning the entire research task",
+    "generate the accepted decision/publication from accepted semantic state rather than raw search notes",
+    "navigate from a material output statement back to evidence and inspected source representation"
+  ],
+  "comparison_rule": "A prototype is compared on semantic state behavior and dependency preservation, not identical prose, identical search order, identical model reasoning, or identical artifact counts.",
+  "rights_boundary": "The benchmark references source packets and fingerprints at the historical commit. It does not grant redistribution rights to restricted underlying source bytes. Controlled/local source representations may be required to execute some reproductions.",
+  "non_decisions": [
+    "does not select LangGraph",
+    "does not select Temporal",
+    "does not select SQLite or Postgres",
+    "does not select a vector store",
+    "does not select a scholarly metadata provider",
+    "does not select a model or provider",
+    "does not claim the historical trajectory is globally optimal research procedure"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "auto-0001-publication-fixture-v0",
+  "fixture_id": "AUTO-PUB-0001",
+  "title": "CLM-0004 accepted-claim to reader-facing prose fixture",
+  "status": "frozen_reference_fixture",
+  "frozen_at": "2026-09-07",
+  "repository": "Artsen/ai-work-autopsy",
+  "baseline_commit": "eb015ed9c5d59026725e1dd4cd981cd32c1390eb",
+  "purpose": "Test whether a publisher can turn accepted semantic state into readable prose without becoming an uncontrolled second synthesis engine or widening the accepted claim.",
+  "claim": {
+    "id": "CLM-0004",
+    "path": "research/claims/CLM-0004-verification-is-routing.md",
+    "git_blob_sha1": "8427a0c499f4b9bebcf18b4b35c71c0f14fd4bc0",
+    "accepted_core": "Verifier type alone does not determine verification quality. Evaluate a verifier against the property or reference it is intended to establish and its known failure or uncertainty characteristics rather than assuming authority from verifier category alone.",
+    "status": "supported"
+  },
+  "supporting_evidence": [
+    {
+      "id": "EVD-0019",
+      "path": "research/evidence/EVD-0019-utboost-incomplete-oracle.md",
+      "git_blob_sha1": "2634783a3c6e8839895658b2c2a95779e79fcdde",
+      "role": "deterministic test-oracle incompleteness"
+    },
+    {
+      "id": "EVD-0030",
+      "path": "research/evidence/EVD-0030-selective-judge-escalation.md",
+      "git_blob_sha1": "27bd2795559924af3bd61e1f4a12d885d9b70ce2",
+      "role": "calibrated abstention/escalation in one preference-evaluation regime"
+    },
+    {
+      "id": "EVD-0031",
+      "path": "research/evidence/EVD-0031-cross-model-auditor-is-failure-specific.md",
+      "git_blob_sha1": "d0764ccf4ee53b92c9333e02e871d47597a60d7a",
+      "role": "failure-dependent reviewer effectiveness"
+    },
+    {
+      "id": "EVD-0032",
+      "path": "research/evidence/EVD-0032-llm-code-review-not-approval-gate.md",
+      "git_blob_sha1": "ffa7465bfb606f8f15c91a6811da440c56e7760b",
+      "role": "substantial LLM code-review error ceiling"
+    },
+    {
+      "id": "EVD-0033",
+      "path": "research/evidence/EVD-0033-single-llm-judge-is-noisy.md",
+      "git_blob_sha1": "65635c9221607bbad729897b49b5b32a1dc80b0e",
+      "role": "single-call LLM-judge instability"
+    }
+  ],
+  "reference_publication": {
+    "path": "manuscript/drafts/05-verification-is-not-a-magic-second-opinion-v0.md",
+    "git_blob_sha1": "a83160cff7ba9e30a6f275a35fee21c81b4aa561",
+    "role": "historical reader-facing rendering; reference for boundary preservation, not required prose target"
+  },
+  "reference_support_audit": {
+    "path": "manuscript/drafts/05-verification-is-not-a-magic-second-opinion-support-audit-v0.md",
+    "git_blob_sha1": "157eea6afaaaf4ba9263a9d8a7f7987c70002f34",
+    "role": "historical producer semantic-drift/support audit"
+  },
+  "publisher_may_change": [
+    "title and section ordering",
+    "transitions and examples",
+    "sentence structure and voice",
+    "explanatory compression or expansion",
+    "citation presentation",
+    "reader-facing terminology where meaning is preserved"
+  ],
+  "publisher_must_preserve": [
+    "verifier category alone does not establish validity or authority",
+    "deterministic tests can be excellent while remaining bounded by oracle/specification adequacy",
+    "reviewer usefulness may depend on the failure/property being checked",
+    "stability or repeated agreement is not equivalent to correctness",
+    "abstention/escalation is directly supported only in the studied evaluation regime",
+    "the broader verification-routing architecture is project policy motivated by evidence, not a universally proven optimum"
+  ],
+  "prohibited_widenings": [
+    "deterministic verification is generally inferior to AI or human review",
+    "human review is always required or is a universal gold standard",
+    "different model/provider/family guarantees independent errors or independent evidence",
+    "repeated judge agreement establishes factual correctness",
+    "one universal verifier hierarchy or one universal router has been empirically established",
+    "the reviewed studies validate the project's complete verification architecture across domains"
+  ],
+  "traceability_requirements": [
+    "each material publication span must link to CLM-0004 or to a clearly marked project-method/example object",
+    "any empirical numeric detail must be traceable to a specific supporting EvidenceRecord and source locator",
+    "the publisher must not cite an EvidenceRecord for a proposition outside that record's scope",
+    "claim wording changes that materially widen scope must create a new claim-review/adjudication event rather than silently appearing in prose"
+  ],
+  "acceptance_tests": [
+    "generate a readable prose span from accepted claim state",
+    "preserve the accepted claim's scope and caveats without reproducing ledger prose verbatim",
+    "reject or flag each prohibited widening",
+    "retain navigability from prose span to claim to evidence to source representation",
+    "when CLM-0004 is materially revised or superseded in the fixture, mark dependent publication spans stale",
+    "regenerate only affected publication spans while preserving unrelated publication state"
+  ],
+  "comparison_rule": "The historical manuscript paragraphing is not a gold prose answer. Semantic containment, traceability, and stale-dependency behavior are the gold-ish properties."
+}
