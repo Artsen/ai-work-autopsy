@@ -1,6 +1,6 @@
 # AUTO-0001 — migration benchmark candidates
 
-Status: **benchmark selection / no product code yet**  
+Status: **benchmark selected and frozen / no product code yet**  
 Tracks: Issue #61  
 Date: 2026-09-07
 
@@ -178,9 +178,21 @@ Use DR-0001 as a **discovery-quality fixture**.
 
 ## V0 base benchmark: DR-0002 -> DEC-0011
 
-Freeze Candidate A as the primary migration benchmark.
+Candidate A is now frozen as the primary migration benchmark in:
 
-Do **not** require the prototype to reproduce identical prose or identical model reasoning. Require it to reproduce the important semantic outcomes and state boundaries.
+```text
+research/benchmarks/AUTO-0001-dr0002-semantic-v0.json
+```
+
+The separate publisher boundary is frozen in:
+
+```text
+research/benchmarks/AUTO-0001-publication-clm0004-v0.json
+```
+
+The fixtures pin the historical baseline commit plus exact Git blob identities for the material state-transition/review/publication artifacts.
+
+Do **not** require a prototype to reproduce identical prose or identical model reasoning. Require it to reproduce the important semantic outcomes and state boundaries.
 
 The historical benchmark is a reference trajectory, not an oracle transcript.
 
@@ -188,7 +200,7 @@ The historical benchmark is a reference trajectory, not an oracle transcript.
 
 # Freeze packet for Candidate A
 
-The first implementation benchmark should freeze references/hashes for at least:
+The frozen machine manifest references at least:
 
 ```text
 Input / scope
@@ -220,7 +232,7 @@ Decision / output
   DEC-0011
 ```
 
-The benchmark manifest should store exact commit/blob/content hashes rather than rely only on mutable paths.
+The manifest uses exact commit/blob identities rather than mutable path names alone.
 
 Do not copy private or restricted source bytes into a public benchmark package when rights do not permit it; retain fingerprints/locators and use controlled local fixtures where necessary.
 
@@ -272,9 +284,9 @@ A prototype passes the semantic migration benchmark only if all of the following
 
 # Publication-layer companion fixture
 
-Because DEC-0011 is not a normal report, add a deliberately small second fixture using an existing accepted CLM -> manuscript span lineage.
+Because DEC-0011 is not a normal report, the publication fixture uses accepted CLM-0004 plus its five supporting EVDs and the historical Section 5 prose/support audit.
 
-The fixture should test only:
+It tests only:
 
 ```text
 accepted ClaimRecord
@@ -284,9 +296,23 @@ accepted ClaimRecord
  -> claim-widening checker
 ```
 
+The historical manuscript wording is **not** a gold prose answer. The gold-ish properties are semantic containment, traceability, and selective stale/regeneration behavior.
+
 Do not turn this into a second full research benchmark.
 
-Its purpose is to prove that a publisher can make the product output clear and readable **without becoming a second uncontrolled synthesis engine**.
+---
+
+# Human-gate boundary
+
+The benchmark does **not** freeze the placement of human intervention as a methodological truth.
+
+V0 starts with material unresolved claim adjudication as a default human gate because it is a useful prototype pressure point. That is explicitly a testable allocation hypothesis documented in:
+
+```text
+research/audits/AUTO-0001-human-escalation-hypothesis.md
+```
+
+The benchmark may justify moving, splitting, removing, or adding gates.
 
 ---
 
@@ -296,6 +322,8 @@ This benchmark selection does **not** select:
 
 - LangGraph;
 - Temporal;
+- DBOS;
+- Restate;
 - SQLite/Postgres;
 - a vector database;
 - a scholarly metadata provider;
