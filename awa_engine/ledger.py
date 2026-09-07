@@ -1,6 +1,6 @@
 """SQLite semantic-ledger baseline for AUTO-0002.
 
-The goal of this module is not to become a workflow engine.  It exists to prove
+The goal of this module is not to become a workflow engine. It exists to prove
 that AWA's research semantics can live below any eventual orchestration runtime.
 
 The ledger intentionally separates:
@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
-from typing import Any, Iterable, Iterator, Mapping, Sequence
+from typing import Any, Iterator, Mapping
 
 
 TERMINAL_COMPLETION_STATES = frozenset({"complete", "complete_with_recorded_gaps"})
@@ -37,6 +37,19 @@ TERMINAL_NONCOMPLETION_STATES = frozenset(
         "execution_error",
         "cancelled",
         "superseded",
+    }
+)
+
+# These states must not be laundered into completion by merely issuing a second
+# status transition with no terminal cause. A caller must explicitly resume the
+# work into a nonterminal state first. held_for_adjudication is intentionally
+# excluded because resolve_hold is the explicit adjudication path.
+RESUME_REQUIRED_BEFORE_COMPLETION = frozenset(
+    {
+        "budget_exhausted",
+        "iteration_exhausted",
+        "validity_failure",
+        "execution_error",
     }
 )
 
@@ -109,6 +122,7 @@ class Ledger:
         self._connection = sqlite3.connect(self.database)
         self._connection.row_factory = sqlite3.Row
         self._connection.execute("PRAGMA foreign_keys = ON")
+        self._transaction_depth = 0
         self._initialize_schema()
 
     def close(self) -> None:
@@ -122,14 +136,36 @@ class Ledger:
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
-        try:
+        """Group ledger mutations into one SQLite transaction.
+
+        Ledger mutators normally commit autonomously. While this context is
+        active they defer commits to the outermost transaction so compound
+        semantic operations cannot persist a half-transition.
+        """
+
+        outermost = self._transaction_depth == 0
+        if outermost:
             self._connection.execute("BEGIN")
+        self._transaction_depth += 1
+        try:
             yield self._connection
         except Exception:
-            self._connection.rollback()
+            self._transaction_depth -= 1
+            if outermost:
+                self._connection.rollback()
             raise
         else:
+            self._transaction_depth -= 1
+            if outermost:
+                self._connection.commit()
+
+    def _commit_if_autonomous(self) -> None:
+        if self._transaction_depth == 0:
             self._connection.commit()
+
+    def _rollback_if_autonomous(self) -> None:
+        if self._transaction_depth == 0:
+            self._connection.rollback()
 
     def _initialize_schema(self) -> None:
         self._connection.executescript(
@@ -239,17 +275,20 @@ class Ledger:
                     now,
                 ),
             )
+            self._connection.execute(
+                """
+                INSERT INTO state_transitions(
+                    run_id, record_id, from_status, to_status, cause, metadata_json, created_at
+                ) VALUES (?, ?, NULL, ?, 'created', '{}', ?)
+                """,
+                (run_id, record_id, status, now),
+            )
         except sqlite3.IntegrityError as exc:
-            raise LedgerError(f"record already exists or violates integrity: {record_id}") from exc
-        self._connection.execute(
-            """
-            INSERT INTO state_transitions(
-                run_id, record_id, from_status, to_status, cause, metadata_json, created_at
-            ) VALUES (?, ?, NULL, ?, 'created', '{}', ?)
-            """,
-            (run_id, record_id, status, now),
-        )
-        self._connection.commit()
+            self._rollback_if_autonomous()
+            raise LedgerError(
+                f"record already exists or violates integrity: {record_id}"
+            ) from exc
+        self._commit_if_autonomous()
         return self.get_record(record_id)
 
     def get_record(self, record_id: str) -> Record:
@@ -294,7 +333,7 @@ class Ledger:
             "UPDATE records SET payload_json = ?, updated_at = ? WHERE id = ?",
             (_json(next_payload), now, record_id),
         )
-        self._connection.commit()
+        self._commit_if_autonomous()
         return self.get_record(record_id)
 
     def set_status(
@@ -308,6 +347,14 @@ class Ledger:
     ) -> Record:
         current = self.get_record(record_id)
         self._validate_terminal_state(status, terminal_cause)
+        if (
+            current.status in RESUME_REQUIRED_BEFORE_COMPLETION
+            and status in TERMINAL_COMPLETION_STATES
+        ):
+            raise LedgerError(
+                f"{current.status} cannot transition directly to {status}; "
+                "resume into a nonterminal state first"
+            )
         now = _utc_now()
         self._connection.execute(
             """
@@ -333,7 +380,7 @@ class Ledger:
                 now,
             ),
         )
-        self._connection.commit()
+        self._commit_if_autonomous()
         return self.get_record(record_id)
 
     def set_freshness(self, record_id: str, freshness: str) -> Record:
@@ -346,7 +393,7 @@ class Ledger:
         )
         if result.rowcount != 1:
             raise LedgerError(f"unknown record: {record_id}")
-        self._connection.commit()
+        self._commit_if_autonomous()
         return self.get_record(record_id)
 
     def is_complete(self, record_id: str) -> bool:
@@ -420,12 +467,15 @@ class Ledger:
                 ),
             )
         except sqlite3.IntegrityError as exc:
+            self._rollback_if_autonomous()
             raise LedgerError(
                 f"duplicate/invalid dependency: {parent_id} -> {child_id} ({relation})"
             ) from exc
-        self._connection.commit()
+        self._commit_if_autonomous()
 
-    def direct_dependents(self, record_id: str, *, propagating_only: bool = False) -> list[str]:
+    def direct_dependents(
+        self, record_id: str, *, propagating_only: bool = False
+    ) -> list[str]:
         self.get_record(record_id)
         sql = "SELECT child_id FROM dependency_edges WHERE parent_id = ?"
         params: list[Any] = [record_id]
@@ -458,6 +508,28 @@ class Ledger:
                     queue.append(child)
         return sorted(seen)
 
+    def ancestors(
+        self, record_id: str, *, propagating_only: bool = False
+    ) -> list[str]:
+        """Return every upstream dependency reachable from a record."""
+
+        self.get_record(record_id)
+        seen: set[str] = set()
+        queue: deque[str] = deque([record_id])
+        while queue:
+            child = queue.popleft()
+            sql = "SELECT parent_id FROM dependency_edges WHERE child_id = ?"
+            params: list[Any] = [child]
+            if propagating_only:
+                sql += " AND propagates_staleness = 1"
+            sql += " ORDER BY parent_id"
+            for row in self._connection.execute(sql, params):
+                parent = row[0]
+                if parent not in seen:
+                    seen.add(parent)
+                    queue.append(parent)
+        return sorted(seen)
+
     def mark_dependents_stale(
         self,
         record_id: str,
@@ -485,7 +557,7 @@ class Ledger:
                 """,
                 (_json(payload), now, target),
             )
-        self._connection.commit()
+        self._commit_if_autonomous()
         return targets
 
     def supersede(
@@ -497,22 +569,25 @@ class Ledger:
     ) -> list[str]:
         if replacement_id is not None:
             self.get_record(replacement_id)
-        current = self.get_record(record_id)
-        payload = dict(current.payload)
-        if replacement_id is not None:
-            payload["superseded_by"] = replacement_id
-            self.update_payload(record_id, payload, merge=False)
-        self.set_status(
-            record_id,
-            "superseded",
-            terminal_cause="superseded",
-            cause=cause,
-            metadata={"replacement_id": replacement_id},
-        )
-        return self.mark_dependents_stale(record_id, cause=cause)
+        with self.transaction():
+            current = self.get_record(record_id)
+            payload = dict(current.payload)
+            if replacement_id is not None:
+                payload["superseded_by"] = replacement_id
+                self.update_payload(record_id, payload, merge=False)
+            self.set_status(
+                record_id,
+                "superseded",
+                terminal_cause="superseded",
+                cause=cause,
+                metadata={"replacement_id": replacement_id},
+            )
+            targets = self.mark_dependents_stale(record_id, cause=cause)
+        return targets
 
     def explain_path(self, origin_id: str, target_id: str) -> list[dict[str, Any]]:
         """Return one shortest dependency path from origin to target."""
+
         self.get_record(origin_id)
         self.get_record(target_id)
         if origin_id == target_id:
@@ -617,10 +692,11 @@ class Ledger:
                 ),
             )
         except sqlite3.IntegrityError as exc:
+            self._rollback_if_autonomous()
             raise LedgerError(
                 f"duplicate execution attempt: {run_id}/{operation_id}/{attempt_no}"
             ) from exc
-        self._connection.commit()
+        self._commit_if_autonomous()
         return self.get_attempt(attempt_id)
 
     def get_attempt(self, attempt_id: str) -> ExecutionAttempt:
@@ -745,22 +821,24 @@ class Ledger:
         self.validate_hold(record_id)
         if decision not in {"accept", "revise", "reject", "defer"}:
             raise LedgerError(f"invalid adjudication decision: {decision}")
-        self.update_payload(
-            record_id,
-            {
-                "adjudication": {
-                    "decision": decision,
-                    "rationale": rationale,
-                    "decided_at": _utc_now(),
-                }
-            },
-        )
-        return self.set_status(
-            record_id,
-            next_status,
-            cause="human adjudication resolved",
-            metadata={"decision": decision},
-        )
+        with self.transaction():
+            self.update_payload(
+                record_id,
+                {
+                    "adjudication": {
+                        "decision": decision,
+                        "rationale": rationale,
+                        "decided_at": _utc_now(),
+                    }
+                },
+            )
+            resolved = self.set_status(
+                record_id,
+                next_status,
+                cause="human adjudication resolved",
+                metadata={"decision": decision},
+            )
+        return resolved
 
     # ------------------------------------------------------------------
     # Inspection helpers
