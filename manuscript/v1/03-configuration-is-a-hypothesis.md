@@ -14,25 +14,27 @@ Calling all of them `human + AI` is a little like evaluating transportation by c
 
 This chapter uses **configuration** for that design: who does what, what information each actor sees, what authority each actor has, and how work moves between them. **Assistance design** is narrower: the particular way the AI helps inside that arrangement.
 
-## Augmentation and system performance are different objectives
+## Augmentation is not the same as the best system
 
 A meta-analysis by Vaccaro and colleagues makes the distinction concrete. They separated **augmentation** — whether a human performs better with AI than without it — from **synergy** — whether the human+AI combination beats whichever standalone actor was already stronger.
 
 Across 106 experiments, human+AI systems improved on humans alone on average. Against the stronger standalone baseline, the pooled result went the other direction: the combination underperformed the better standalone actor on average. Some combinations did achieve synergy, and results varied by task and relative human-versus-AI capability.
 
-So `the tool helped the worker` and `this was the best-performing system` should remain separate questions.
+That result should change how we talk about `human in the loop`. Helping the human is one objective. Building the highest-performing system is another. They can diverge.
 
-## Direct assistance is sometimes useful and sometimes redundant
+## More direct assistance is not automatically more value
 
 A fact-checking experiment compared policies for dividing cases between people and AI. One automated cases where the model was confident and sent uncertain cases to humans while showing the AI prediction. Another used the same routing but withheld that prediction. In that setting, the two policies were statistically indistinguishable. The extra direct assistance added negligible value beyond selective automation.
 
-Professional radiology gives another bounded example. In one experiment, AI predictions were more accurate than most participating radiologists, yet showing those predictions did not improve average diagnostic quality. Contextual clinical history did help. Under the study's estimated environment, conditional assignment among human, AI, and assisted-human configurations was preferable for many cases to simply showing the AI output to everyone.
+Professional radiology gives another example. In one experiment, AI predictions were more accurate than most participating radiologists, yet showing those predictions did not improve average diagnostic quality. Contextual clinical history did help. Under the study's estimated environment, conditional assignment among human, AI, and assisted-human configurations was preferable for many cases to simply showing the AI output to everyone.
 
-These experiments do not produce a universal routing rule. They show that a strong component can sit inside a weak combination.
+A strong component can sit inside a weak combination.
 
-There is strong positive evidence for direct assistance too. In a preregistered field experiment with hundreds of Procter & Gamble professionals, individuals using generative AI produced product-innovation solutions with quality comparable to two-person human teams without AI, and AI-assisted individuals crossed normal functional boundaries more often.
+Direct assistance can also work extremely well. In a preregistered field experiment with hundreds of Procter & Gamble professionals, individuals using generative AI produced product-innovation solutions with quality comparable to two-person human teams without AI, and AI-assisted individuals crossed normal functional boundaries more often.
 
-The useful conclusion is local: configuration is part of the treatment.
+The conclusion is not `route everything` or `collaborate on everything`. **Configuration is part of the treatment.** If the arrangement changes, you changed the intervention.
+
+The fact-checking and radiology studies are structured local settings, not a universal routing algorithm. That is a scope boundary, not a reason to weaken the design lesson.
 
 ## `AI-assisted` can erase the experimental variable
 
@@ -56,8 +58,8 @@ Before saying a human-AI system worked, make the intervention legible:
 
 Those questions define the treatment. Section 6 handles what counts as success.
 
-The current evidence does not provide a universal router that can assign every task to human, AI, or an ideal combination in advance. The structured fact-checking and radiology settings support local allocation policies; the broader evidence shows heterogeneity rather than one simple rule.
+The current evidence does not hand us a universal router that can assign every task to human, AI, or an ideal combination in advance. It gives us something more immediately useful: **the arrangement itself is a hypothesis.**
 
-So treat configuration as a hypothesis. Compare plausible alternatives when the stakes justify the cost, measure the outcome that matters, and be willing to change the arrangement when later evidence or review makes it look worse than the alternative.
+Compare plausible alternatives when the stakes justify the cost. Measure what matters. Change the arrangement when another one works better.
 
-`Human in the loop` is a value statement until the actual loop is specified.
+`Human in the loop` is not a design specification. It is a label waiting for one.
