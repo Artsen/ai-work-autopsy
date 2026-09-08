@@ -145,6 +145,8 @@ Issue #24 processes the highest-value omitted or unprogressed studies found by E
 | EVD-0119 | Relative standalone capability strongly moderated synergy | Vaccaro et al. meta-analysis | Reviewed / Issue #24 |
 | EVD-0120 | ChatGPT cut professional-writing time while raising rated quality | Noy & Zhang writing experiment | Reviewed / Issue #24 |
 | EVD-0121 | Lower initial performers received larger writing-quality gains | Noy & Zhang writing experiment | Reviewed / Issue #24 |
+| EVD-0122 | Copilot-exposed OSS projects showed higher development activity and more PR rework | Xu et al. Microsoft OSS quasi-experiment | Reviewed / REV-0021 |
+| EVD-0123 | Copilot exposure coincided with different development/review shifts across contributor strata | Xu et al. Microsoft OSS quasi-experiment | Reviewed / REV-0021 |
 
 ## Previously adjudicated intake context
 
