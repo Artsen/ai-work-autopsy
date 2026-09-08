@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Diagnostic prose-rhythm check for the V3 manuscript workbench.
+"""Diagnostic prose-rhythm check for the V3/V3.1 manuscript workbench.
 
 This is intentionally an editorial heuristic, not a correctness test. It helps catch
 exactly the failure the author flagged in V2/V3 discovery prose: long runs of normal
 reader-facing paragraphs that each contain only one sentence.
 
 The script ignores headings, lists, block quotes, code blocks, horizontal rules,
-workbench metadata, and the draft-support appendix. Short one-sentence paragraphs
-(< 12 words) are treated as intentional punchline/reversal candidates rather than
-violations. Longer one-sentence paragraphs are reported so an editor can decide
-whether they earn the break.
+workbench metadata, and draft-support appendices. Short one-sentence paragraphs
+(< 12 words) are treated as possible deliberate punchline/reversal candidates rather
+than automatic violations. Longer one-sentence paragraphs are reported so an editor
+can decide whether they earn the break.
+
+By default the script now inspects the current assembled V3.1 reader candidate. Paths
+may be supplied explicitly to inspect chapter fragments or older frozen artifacts.
 """
 
 from __future__ import annotations
@@ -19,27 +22,16 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FILES = [
-    "OPENING-SKETCH-v0.md",
-    "01-THE-TURN-WAS-BIGGER-THAN-THE-MESSAGE-v0.md",
-    "02-ANOTHER-AI-IS-NOT-ANOTHER-DEFENSE-v0.md",
-    "03-GIT-KNEW-MORE-THAN-THE-HANDOFF-v0.md",
-    "04-HUMAN-PLUS-AI-IS-NOT-A-TREATMENT-v0.md",
-    "05-WE-FIRED-THE-FRAMEWORK-v0.md",
-    "06-BETTER-AT-WHAT-EXACTLY-v0.md",
-    "07-DID-THE-AUTOPSY-EARN-ITS-KEEP-v0.md",
-    "08-WHAT-I-WOULD-ACTUALLY-DO-v0.md",
-    "09-SO-WHAT-THE-HELL-DID-WE-LEARN-v0.md",
-]
+DEFAULT_FILES = ["AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v0.md"]
 
 SENTENCE_END = re.compile(r"[.!?](?:[\"'”’)*\]]+)?(?=\s|$)")
 WORD = re.compile(r"\b[\w'’-]+\b")
 
 
 def visible_body(text: str) -> str:
-    marker = "## Draft support /"
-    if marker in text:
-        text = text.split(marker, 1)[0]
+    for marker in ("## Draft support /", "## Editorial notes"):
+        if marker in text:
+            text = text.split(marker, 1)[0]
     return text
 
 
@@ -129,21 +121,46 @@ def analyze(path: Path):
     }
 
 
+def resolve_paths(names: list[str]) -> list[Path]:
+    resolved = []
+    for name in names:
+        path = Path(name)
+        if not path.is_absolute():
+            candidate = ROOT / path
+            path = candidate if candidate.exists() else path
+        if not path.exists():
+            raise FileNotFoundError(f"Manuscript path does not exist: {name}")
+        resolved.append(path)
+    return resolved
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "paths",
+        nargs="*",
+        help="Manuscript/chapter paths. Defaults to the assembled V3.1 reader candidate.",
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
-        help="Exit nonzero if any chapter has a run of 3+ long one-sentence prose paragraphs.",
+        help="Exit nonzero if any file has a run of 3+ long one-sentence prose paragraphs.",
+    )
+    parser.add_argument(
+        "--show",
+        action="store_true",
+        help="Print the long one-sentence paragraphs, not just counts/runs.",
     )
     args = parser.parse_args()
+
+    names = args.paths or DEFAULT_FILES
+    paths = resolve_paths(names)
 
     failed = False
     total_paragraphs = 0
     total_long_single = 0
 
-    for name in FILES:
-        path = ROOT / name
+    for path in paths:
         result = analyze(path)
         total_paragraphs += result["paragraphs"]
         total_long_single += len(result["long_single"])
@@ -152,11 +169,18 @@ def main() -> int:
             if result["paragraphs"]
             else 0.0
         )
+        try:
+            label = path.relative_to(ROOT)
+        except ValueError:
+            label = path
         print(
-            f"{name}: paragraphs={result['paragraphs']} "
+            f"{label}: paragraphs={result['paragraphs']} "
             f"long_one_sentence={len(result['long_single'])} "
             f"ratio={ratio:.1%} stacked_runs={result['runs']}"
         )
+        if args.show:
+            for number, paragraph in result["long_single"]:
+                print(f"  P{number}: {paragraph}")
         if result["runs"]:
             failed = True
 
