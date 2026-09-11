@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_FILES = ["AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v4.md"]
+DEFAULT_FILES = ["AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v5.md"]
 
 SENTENCE_END = re.compile(r"[.!?](?:[\"'”’)*\]]+)?(?=\s|$)")
 WORD = re.compile(r"\b[\w'’-]+\b")
@@ -139,7 +139,7 @@ def main() -> int:
     parser.add_argument(
         "paths",
         nargs="*",
-        help="Manuscript/chapter paths. Defaults to the assembled V3.1 successor.",
+        help="Manuscript/chapter paths. Defaults to the assembled V3.1 reader candidate.",
     )
     parser.add_argument(
         "--check",
