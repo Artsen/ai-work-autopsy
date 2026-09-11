@@ -147,6 +147,7 @@ Issue #24 processes the highest-value omitted or unprogressed studies found by E
 | EVD-0121 | Lower initial performers received larger writing-quality gains | Noy & Zhang writing experiment | Reviewed / Issue #24 |
 | EVD-0122 | Copilot-exposed OSS projects showed higher development activity and more PR rework | Xu et al. Microsoft OSS quasi-experiment | Reviewed / REV-0021 |
 | EVD-0123 | Copilot exposure coincided with different development/review shifts across contributor strata | Xu et al. Microsoft OSS quasi-experiment | Reviewed / REV-0021 |
+| EVD-0124 | One human-in-the-loop label contained three different collaboration modes | Randazzo et al. BCG field study | Reviewed / REV-0025 |
 
 ## Previously adjudicated intake context
 
