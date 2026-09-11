@@ -1,157 +1,148 @@
-# REV-0024 preliminary adjudication — V4 incognito zero-context model reader
+# REV-0024 final adjudication — V4 incognito zero-context model reader
 
-Status: **pre-author-read hold.** This review arrived while the author was still reading V4. Preserve it now, but do not let it overwrite or pre-empt the author's artifact-level reaction. No manuscript edits are authorized by this adjudication alone.
+Status: **author gate completed; bounded editorial use authorized.** The review arrived while the author was still reading V4, so it was initially held. The author has now finished the whole manuscript, rejects the reviewer's proposed structural rewrite, and agrees with the project's assessment that the review contains useful local/editorial criticism.
 
 Target: `AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v4.md`, blob `4493e32b9016654dea0a8bf0cd53bcfe173a21c0`.
 
-## High-level read
+Reader condition: unauthenticated/incognito ChatGPT session, no prior conversation or project context supplied; the only instruction before the pasted manuscript was `read this and give me your feedback`. Exact model/settings are unknown. Treat this as a **zero-context model-reader observation**, not as independent evidence.
 
-The review is useful because it converges with several concerns already visible in the V3/V4 editing history while also offering two potentially stronger framing ideas:
+## High-level disposition
+
+The review is useful because it converges with several concerns already visible in the V3/V4 editing history while offering two potentially stronger reader framings:
 
 1. the real unit of serious AI-assisted work is the **arrangement around the prompt**, not the prompt itself;
 2. the deeper book may concern **maintaining epistemic control / responsibility when work is distributed across models, tools, durable state, evidence, and time**.
 
 Those are interpretive reader framings, not new empirical claims.
 
-The review's strongest editorial criticism is also plausible: V4 may still **re-explain conclusions after the reader has already accepted them**. The suggested `15–25%` cut is only a reader estimate, not a target. If the author's own V4 read reports the same drag, the next edit should remove explanatory repetition rather than cut scenes/evidence mechanically.
+The author does **not** accept the recommendation to rebuild the manuscript into a new six-movement structure. His completed V4 read says the flow is much better, Chapter 1 flows, he likes the changes to Chapters 3 and 4, and he especially likes Chapter 7 / `Generation got cheap before acceptance did`.
+
+The useful takeaway is therefore **surgical compression and scene confidence, not architecture reset**.
 
 ## Feedback disposition
 
 ### A. Repeated thesis / over-explanation
 
-**Potentially material; hold for author convergence.**
+**Accept as an editorial lens, not a percentage target.**
 
-This is the most important fresh criticism. It extends the prior author note to `trust the story more`: once a distinction has been demonstrated by a scene and bounded evidence, later restatements may be removable.
+The suggested `15–25%` cut is only a reader estimate and must not become a quota. The stronger principle is: once a scene plus bounded evidence has made the point, later prose should earn its place by adding a new incident, distinction, consequence, evidence item, or necessary transition.
 
-Do not adopt an arbitrary percentage. Candidate edit rule if author concurs: a paragraph should earn its place by adding a new incident, distinction, consequence, evidence item, or necessary transition.
+Next pass should look specifically for `the reader already understands this` paragraphs and cut explanation before cutting story.
 
 ### B. Opening still has too much preamble
 
-**Plausible; hold for author read.**
+**Partially reject based on author read.**
 
-V4 already cut one repeated sparse-steering explanation. The new reader still experiences preamble, suggesting the issue may be broader than the specific duplicated list. If the author independently feels the opening is slow, compress exposition in favor of reaching a consequential incident sooner.
+The author reports that Chapter 1 now feels like it flows. Do not reopen the opening/Chapter 1 architecture broadly. Local redundant sentences may still be trimmed if found during the repetition pass.
 
 ### C. More scenes / fewer retrospective explanations
 
-**Strong craft direction if executed by replacement rather than expansion.**
+**Accept as a craft direction where it shortens the book.**
 
-The manuscript already improved sharply when V2's report voice became V3's scene-first narrative. The review suggests that conversion is incomplete. Do not add a large amount of new scene material on top of existing explanation; where possible, let a concrete ADAM/John/Astra/Git incident replace retrospective explanation.
+V3/V4 already improved sharply by becoming more scene-first. Continue only where a real incident can replace explanation. Do not add a new layer of ADAM/Astra scene material on top of existing exposition.
 
 ### D. ADAM as working relationship, not abstract mechanism
 
-**Useful, bounded opportunity.**
+**Useful but bounded.**
 
-The reviewer is not asking to anthropomorphize ADAM as a fictional character. The useful suggestion is to make distributed attribution felt through a small number of real conversational exchanges. Any published excerpts must remain accurate to private source material and intentionally selected.
+A few accurate conversational exchanges can make distributed attribution felt. Do not anthropomorphize ADAM into a fictional character or expand private-chat publication casually.
 
 ### E. Astra allocation episode underused
 
-**Good candidate scene, not mandatory new chapter.**
+**Good candidate for local emphasis, not expansion.**
 
-The Astra cost/access/local-execution constraint is a compact example of allocation under capability, environment, and resource constraints. It may replace abstract explanation in Chapter 4 rather than expand the book.
+The Astra capability/cost/environment constraint is a compact allocation scene. It may help Chapter 4 if it replaces abstract explanation rather than making the chapter longer.
 
 ### F. Literature sometimes feels bolted on
 
-**Potentially material style issue.**
+**Accept as a style check.**
 
-Preferred local pattern if the author concurs:
+Preferred local pattern:
 
 `incident -> initial interpretation -> external evidence -> boundary on what generalizes -> changed practice`
 
-This would keep the evidence while reducing literature-review mode. Do not remove studies merely to increase pace if they are carrying a unique empirical distinction.
+Do not delete studies carrying unique empirical distinctions simply for pace.
 
 ### G. Project evidence vs external evidence distinction
 
-**Protect, then trust the reader.**
+**Protect once, then trust the reader.**
 
-The reviewer strongly values this boundary but thinks it is restated too often. Keep the early explicit boundary. Later chapters can usually demonstrate it through sourcing/phrasing rather than repeatedly re-teaching it.
+Keep the early explicit boundary. Later chapters can usually demonstrate it through sourcing and phrasing rather than re-teaching it.
 
 ### H. Five questions risk becoming Framework 2.0
 
-**Valid caution; reject arbitrary reduction to four for now.**
+**Accept caution; reject arbitrary reduction to four.**
 
-V4 already adds the explicit self-own and states that the five questions are not ordered or exhaustive. The review's warning is useful, but `reduce to four` is unsupported by any substantive reason. Do not change the count merely to avoid the visual appearance of a framework.
+The author independently found a real Chapter 8 flow defect: V4 says `Yes, I am aware... five questions` before the reader has actually been introduced to the five questions. Repair the order: introduce the five recurring questions, then immediately self-own the suspicious recurrence of five, then explain that they are not stages/order/completeness claims.
 
-Potential improvement after author read: present them more explicitly as recurring diagnostic questions generated by project failures, not a replacement methodology.
+Do not change the count merely for optics.
 
 ### I. Migration episode / `The software had passed. The proposal had lost.`
 
-**Protect and consider giving slightly more narrative weight.**
+**Protect.**
 
-The reader independently identifies this as an encapsulation of execution correctness versus judgment correctness. That distinction fits the manuscript without requiring new jargon.
+The reviewer independently identifies this as an encapsulation of execution correctness versus judgment correctness. No new jargon is required.
 
 ### J. `The safeguards needed safeguards` as emotional center
 
-**Strong confirmation of Chapter 7's role.**
+**Strongly confirmed.**
 
-V4 already treats Chapter 7 as a narrative center. Do not structurally move the book based on this review alone. If tightening occurs, protect the chapter's tension between useful control and control-created failure surface.
+The author's completed read explicitly says he loves Chapter 7, especially `Generation got cheap before acceptance did`. Protect this chapter from broad compression/restructuring. Tighten only if a specific repetition is obvious.
 
 ### K. Cost section
 
 **Protect.**
 
-The reviewer independently highlights `we measured the machine better than we measured ourselves` as one of the strongest observations. V4's corrected cost accounting should remain. Do not pretend to reconstruct missing human opportunity cost after the fact.
+The reviewer independently highlights `we measured the machine better than we measured ourselves`. The author's broader positive reaction to Chapter 7 gives no reason to reopen the section beyond normal copyediting.
 
 ### L. Ending should cut harder
 
-**Plausible; hold for author read.**
+**Keep as a bounded candidate, not a mandate.**
 
-The author previously asked V4 to state what the project positively produced, so do not solve this by deleting the new bounded-positive section. The likely target, if author concurs, is compression *after* the revisability thesis rather than removal of the case/artifact result.
+The author did not independently flag the ending in the completed V4 read. A later paragraph-level repetition pass may still find post-thesis over-explanation, but do not delete the new bounded-positive `what did we end up with?` material merely to satisfy this review.
 
 ### M. Deeper subject: epistemic control / responsibility for distributed work
 
-**High-value interpretive framing; do not promote to empirical claim.**
+**High-value interpretive framing; keep outside canonical empirical claims.**
 
-The reviewer sees a book about more than `how to use AI`: how a person remains responsible for work distributed across AI systems, tools, state, evidence, and time. This explains many existing scenes without requiring a new framework.
-
-Potential later uses:
-
-- subtitle / pitch / jacket-copy framing;
-- sharpened opening or conclusion language;
-- advisor/media explanation of why the project matters.
-
-Do not force every chapter to serve a newly declared thesis until the author reacts to the framing.
+This may be useful for subtitle/pitch/jacket-copy framing or light opening/conclusion sharpening. Do not force every chapter into a newly declared thesis and do not turn `responsibility` into a claim the current evidence did not test.
 
 ### N. Six-movement structural rewrite
 
-**Reject for now.**
+**Rejected.**
 
-The author's V3 whole-book reaction was strongly positive and explicitly argued against another architecture reset. The proposed six-movement structure is an interesting reader sketch, not evidence that the current nine-chapter structure fails. It could also distort actual project chronology. Preserve as an alternate conception only.
+The completed author read says V4 flows much better and explicitly rejects a whole rewrite. Preserve the reviewer's six-movement outline only as an alternate reader conception of the spine, not as an edit plan.
 
 ### O. Reference / source verification
 
-**Accept as publication gate, not manuscript-architecture feedback.**
+**Accepted as publication gate.**
 
-Before publication, independently recheck citation identity, author list, date/version status, sample/effect wording, DOI, publication status, and whether revisions changed consequential findings. The project has stronger provenance infrastructure than the reader can see, but that does not remove the publication-facing verification obligation.
+Before publication, independently recheck citation identity, author list, date/version status, sample/effect wording, DOI, publication status, and whether revisions changed consequential findings.
 
 ### P. V2's false account as final demonstration
 
-**Strong candidate emphasis.**
+**Strong candidate emphasis, but no architecture reset.**
 
-The reviewer identifies V2's process misrepresentation as a near-perfect recursive demonstration: AI produced a coherent account; the account was wrong; durable receipts plus human lived-process knowledge made the error discoverable. This is already in the manuscript but may deserve sharper placement/emphasis if the author also sees it as the autopsy's final proof-of-concept scene.
+The reviewer correctly sees recursive value in the fact that AI produced a coherent process account, the account was wrong, and durable receipts plus lived-process knowledge exposed why. This is already part of the manuscript. Any strengthening should be local.
 
-## What not to do yet
+## Final edit policy derived from REV-0024
 
-Until the author's V4 read is finished:
+Use the review to **trim, replace, and sharpen**, not to rebuild.
 
-- do not cut 15–25% by quota;
-- do not reduce nine chapters to six movements;
-- do not reduce five questions to four merely for optics;
-- do not add enough new ADAM/Astra scene material to make the manuscript longer;
-- do not widen any empirical claim around responsibility, epistemic control, taste, judgment, or human superiority;
-- do not treat this ChatGPT review as independent evidence simply because it was unauthenticated/incognito;
-- do not spend additional reader budget in response to this review.
+Do:
 
-## What to listen for in the author's ongoing V4 read
+- cut explanations that arrive after the point has landed;
+- let existing incidents carry more argument;
+- preserve Chapter 7 and the migration/cost scenes;
+- fix the Chapter 8 five-question introduction;
+- keep `arrangement around the prompt` and `epistemic control / responsibility` as useful reader framings;
+- perform publication-grade source verification later.
 
-Convergence on any of these would materially increase confidence that another surgical pass is warranted:
+Do not:
 
-- `I already got this point` / repetition fatigue;
-- opening takes too long before something happens;
-- literature interrupts the story;
-- ADAM/Astra/Git feel abstract rather than lived;
-- Chapter 7 feels like the true center;
-- five questions still feel suspiciously framework-like despite the self-own;
-- ending continues after it has already landed;
-- the deeper `responsibility / epistemic control over distributed work` framing feels true to the author's intent.
-
-Author reaction remains the next decision gate.
+- cut by percentage;
+- reduce nine chapters to six;
+- change five questions to four for visual optics;
+- add a new framework;
+- widen claims around human taste, responsibility, judgment, or superiority;
+- treat this incognito ChatGPT review as independent evidence.
