@@ -11,8 +11,8 @@ workbench metadata, and draft-support appendices. Short one-sentence paragraphs
 than automatic violations. Longer one-sentence paragraphs are reported so an editor
 can decide whether they earn the break.
 
-By default the script now inspects the current assembled V3.1 reader candidate. Paths
-may be supplied explicitly to inspect chapter fragments or older frozen artifacts.
+By default the script inspects the current assembled V3.1 successor. Paths may be
+supplied explicitly to inspect chapter fragments or older frozen artifacts.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_FILES = ["AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v0.md"]
+DEFAULT_FILES = ["AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v4.md"]
 
 SENTENCE_END = re.compile(r"[.!?](?:[\"'”’)*\]]+)?(?=\s|$)")
 WORD = re.compile(r"\b[\w'’-]+\b")
@@ -139,7 +139,7 @@ def main() -> int:
     parser.add_argument(
         "paths",
         nargs="*",
-        help="Manuscript/chapter paths. Defaults to the assembled V3.1 reader candidate.",
+        help="Manuscript/chapter paths. Defaults to the assembled V3.1 successor.",
     )
     parser.add_argument(
         "--check",
