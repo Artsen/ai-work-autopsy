@@ -1,6 +1,24 @@
-# Manuscript V3 workbench
+# Manuscript V3 / V3.1 workbench
 
-## Status
+## Current review candidate — December 13, 2026
+
+**V6 is a bounded publication-repair candidate for the author's next read.** V5 remains the accepted predecessor, preserved byte-for-byte. The nine-chapter arc and voice are retained.
+
+Read these first:
+
+1. [V6 reader draft](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.md).
+2. [V6 changes, evidence checks, and remaining limits](V3.1-V6-PUBLICATION-REPAIR-AUDIT-2026-12-13.md).
+3. [Accepted V5](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v5.md) and [its author acceptance](V3.1-V5-AUTHOR-ACCEPTANCE-2026-12-13.md).
+
+V6 supplies an actual V2 specimen, corrects chronology around later sources and experiment preparation, shows the reviewer-comparison result and a concrete evidence-to-claim inference, and incorporates the author's December reflection on automation, attention, taste, and judgment. Repeated explanations are reduced. The prose diagnostic now defaults to V6; it remains a heuristic, not a manuscript acceptance test.
+
+PR #70 remains draft and unmerged. V6 author acceptance, full publication source/case verification, and rights/privacy/access decisions are separate from creating this candidate. A public companion is planned; the current links are to private working records.
+
+## Historical V3 discovery plan
+
+The material below is the original reconstruction brief and discovery-stage plan, retained for provenance. Its statements about unfinished V3 discovery work describe that earlier stage; the current read order and candidate status are above.
+
+## Original discovery-stage status
 
 **Structural reconstruction in progress. Not a publication candidate yet.**
 
@@ -10,7 +28,7 @@ The surface workflow was conversational and iterative. The ChatGPT orchestrator 
 
 Do not treat those observations as a universal collaboration framework. They are the reconstructed case this manuscript needs to describe accurately.
 
-## Current read order
+## Original discovery read order
 
 1. [`OPENING-SKETCH-v0.md`](OPENING-SKETCH-v0.md) — cold open / promise / rewind.
 2. [`01-THE-TURN-WAS-BIGGER-THAN-THE-MESSAGE-v0.md`](01-THE-TURN-WAS-BIGGER-THAN-THE-MESSAGE-v0.md) — what the human-orchestrator work unit actually looked like.
@@ -121,7 +139,7 @@ Before a true V3 reader packet is frozen:
 8. build one assembled frozen reader artifact;
 9. only then spend the diverse-reader budget / fresh zero-context review.
 
-## Current editorial test
+## Original editorial test
 
 The next assembled draft should make it possible for a cold reader to answer, without being coached:
 
