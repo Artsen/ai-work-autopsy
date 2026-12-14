@@ -1,18 +1,21 @@
 # Manuscript V3 / V3.1 workbench
 
-## Current review candidate — December 13, 2026
+## Current review candidate — December 14, 2026
 
-**V6 is a bounded publication-repair candidate for the author's next read.** V5 remains the accepted predecessor, preserved byte-for-byte. The nine-chapter arc and voice are retained.
+**V6.1 applies the author's specific corrections to V6.** V5 remains the accepted predecessor. V5 and V6 are preserved byte-for-byte; the nine-chapter arc and voice are retained.
 
 Read these first:
 
-1. [V6 reader draft](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.md).
-2. [V6 changes, evidence checks, and remaining limits](V3.1-V6-PUBLICATION-REPAIR-AUDIT-2026-12-13.md).
-3. [Accepted V5](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v5.md) and [its author acceptance](V3.1-V5-AUTHOR-ACCEPTANCE-2026-12-13.md).
+1. [V6.1 reader draft](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.1.md).
+2. [December 14 corrections and ADAM 4 → ADAM 5 handoff](../../handoffs/ADAM-4-TO-ADAM-5-2026-12-14.md).
+3. [V6 publication repair and its verification limits](V3.1-V6-PUBLICATION-REPAIR-AUDIT-2026-12-13.md), with [V6 preserved](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.md).
+4. [Accepted V5](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v5.md) and [its author acceptance](V3.1-V5-AUTHOR-ACCEPTANCE-2026-12-13.md).
 
-V6 supplies an actual V2 specimen, corrects chronology around later sources and experiment preparation, shows the reviewer-comparison result and a concrete evidence-to-claim inference, and incorporates the author's December reflection on automation, attention, taste, and judgment. Repeated explanations are reduced. The prose diagnostic now defaults to V6; it remains a heuristic, not a manuscript acceptance test.
+V6.1 removes the repeated delegation phrase while retaining its original quotation, identifies Astra as GPT-6 Astra in the Codex extension for VS Code, and separates direct API charges/token counts from included Codex usage. All monetary amounts and token counts are unchanged. A provenance sentence records ADAM 4 without changing the historical ADAM 1–3 analysis.
 
-PR #70 remains draft and unmerged. V6 author acceptance, full publication source/case verification, and rights/privacy/access decisions are separate from creating this candidate. A public companion is planned; the current links are to private working records.
+V6's preceding repairs remain: the actual V2 specimen, corrected source/experiment chronology, reviewer-comparison result, concrete evidence-to-claim inference, and the author's December reflection on automation, attention, taste, and judgment. The prose diagnostic now defaults to V6.1; it remains a heuristic, not a manuscript acceptance test.
+
+PR #70 remains draft and unmerged. Creating this revision does not establish author acceptance or publication clearance. Full publication source/case verification and rights/privacy/access decisions remain open. The handoff's proposed narrative boundary is an editorial recommendation, not an author-approved scope freeze. Raw private chat exports remain outside the repository.
 
 ## Historical V3 discovery plan
 

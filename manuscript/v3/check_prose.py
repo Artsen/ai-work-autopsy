@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_FILES = ["AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.md"]
+DEFAULT_FILES = ["AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.1.md"]
 
 SENTENCE_END = re.compile(r"[.!?](?:[\"'”’)*\]]+)?(?=\s|$)")
 WORD = re.compile(r"\b[\w'’-]+\b")
