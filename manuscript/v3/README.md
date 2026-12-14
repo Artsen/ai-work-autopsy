@@ -4,7 +4,7 @@
 
 - [V6.2 reader manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) — preserved successor to V6.1; factual and citation repair only.
 - [V6.2 factual-repair record](V3.1-V6.2-PUBLICATION-FACTUAL-REPAIR-2026-12-14.md) — exact change list, source-check scope, and open publication gates.
-- V6.1, V6, and accepted V5 are preserved. V6.2 is not author-accepted or publication-cleared. No figures have been inserted.
+- V6.1, V6, and accepted V5 are preserved. V6.2 is not author-accepted or publication-cleared. No figures have been inserted. Initial SVG prototypes are available in the [graphics workbench](../graphics/README.md).
 
 ## Preserved V6.1 review candidate — December 14, 2026
 

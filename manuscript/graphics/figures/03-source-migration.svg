@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="865" viewBox="0 0 960 865" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">The software passed. The proposal lost.</title>
+  <desc id="fig-desc">Read-only audit of 77 source records on September 6, 2026. Twenty-eight records had proposed mappings for all five dimensions, shown as 28 solid squares. Forty-nine had at least one unresolved mapping, shown as 49 diagonally marked squares. All source files were left untouched. Even the 28 resolved proposals still required policy ratification; the test did not authorize migration.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#111111}.mono{font-family:'DejaVu Sans Mono','Courier New',monospace}.meta{font-size:23px;letter-spacing:1px;fill:#55534f}.heading{font-size:57px;font-weight:700;letter-spacing:-1.8px}.sub{font-size:27px;fill:#55534f}.number{font-size:75px;font-weight:700;letter-spacing:-2px}.label{font-size:29px;font-weight:700}.detail{font-size:26px}.red{fill:#b42930}.rule{stroke:#111111;stroke-width:1.5}
+  </style>
+  <defs>
+    <rect id="resolved-cell" width="36" height="36" fill="#111111"/>
+    <g id="unresolved-cell"><rect width="36" height="36" fill="none" stroke="#b42930" stroke-width="2"/><path d="M4 32L32 4" stroke="#b42930" stroke-width="2.5"/></g>
+    <g id="resolved-row"><use xlink:href="#resolved-cell" x="0"/><use xlink:href="#resolved-cell" x="45"/><use xlink:href="#resolved-cell" x="90"/><use xlink:href="#resolved-cell" x="135"/></g>
+    <g id="unresolved-row"><use xlink:href="#unresolved-cell" x="0"/><use xlink:href="#unresolved-cell" x="45"/><use xlink:href="#unresolved-cell" x="90"/><use xlink:href="#unresolved-cell" x="135"/><use xlink:href="#unresolved-cell" x="180"/><use xlink:href="#unresolved-cell" x="225"/><use xlink:href="#unresolved-cell" x="270"/></g>
+  </defs>
+  <rect width="960" height="865" fill="#f4f2eb"/>
+  <rect x="48" y="38" width="8" height="23" fill="#b42930"/>
+  <text x="68" y="57" class="mono meta">AI WORK AUTOPSY / FIG. 03</text>
+  <text x="912" y="57" text-anchor="end" class="mono meta">CH. 07</text>
+  <path d="M48 76H912" class="rule"/>
+  <text x="48" y="139" class="heading">The software passed.</text>
+  <text x="48" y="202" class="heading red">The proposal lost.</text>
+  <text x="48" y="246" class="sub">77 source records · Read-only migration audit</text>
+  <path d="M48 271H912" class="rule"/>
+  <path d="M430 294V704" stroke="#b7b3aa" stroke-width="1.5"/>
+  <text x="76" y="354" class="number">28</text>
+  <text x="76" y="391" class="label">Fully mapped</text>
+  <text x="478" y="354" class="number red">49</text>
+  <text x="478" y="391" class="label red">Unresolved</text>
+  <g transform="translate(76 421)" aria-label="28 fully mapped records"><use xlink:href="#resolved-row" y="0"/><use xlink:href="#resolved-row" y="42"/><use xlink:href="#resolved-row" y="84"/><use xlink:href="#resolved-row" y="126"/><use xlink:href="#resolved-row" y="168"/><use xlink:href="#resolved-row" y="210"/><use xlink:href="#resolved-row" y="252"/></g>
+  <g transform="translate(478 421)" aria-label="49 records with one or more unresolved mappings"><use xlink:href="#unresolved-row" y="0"/><use xlink:href="#unresolved-row" y="42"/><use xlink:href="#unresolved-row" y="84"/><use xlink:href="#unresolved-row" y="126"/><use xlink:href="#unresolved-row" y="168"/><use xlink:href="#unresolved-row" y="210"/><use xlink:href="#unresolved-row" y="252"/></g>
+  <path d="M48 738H912" class="rule"/>
+  <text x="48" y="775" class="detail">Each square = one source record. No source files were changed.</text>
+  <text x="48" y="808" class="detail">Even the 28 mapped records still required policy ratification.</text>
+  <text x="48" y="844" class="mono meta" style="font-size:21px;letter-spacing:0">DEC-0007 / first migration dry run / 06 SEP 2026</text>
+</svg>
