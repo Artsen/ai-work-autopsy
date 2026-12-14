@@ -1,6 +1,12 @@
 # Manuscript V3 / V3.1 workbench
 
-## Current review candidate — December 14, 2026
+## Current review candidate — V6.2 (December 14, 2026)
+
+- [V6.2 reader manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) — preserved successor to V6.1; factual and citation repair only.
+- [V6.2 factual-repair record](V3.1-V6.2-PUBLICATION-FACTUAL-REPAIR-2026-12-14.md) — exact change list, source-check scope, and open publication gates.
+- V6.1, V6, and accepted V5 are preserved. V6.2 is not author-accepted or publication-cleared. No figures have been inserted.
+
+## Preserved V6.1 review candidate — December 14, 2026
 
 **V6.1 applies the author's specific corrections to V6.** V5 remains the accepted predecessor. V5 and V6 are preserved byte-for-byte; the nine-chapter arc and voice are retained.
 
