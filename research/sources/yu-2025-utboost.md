@@ -22,12 +22,12 @@ provenance:
 
 summary: >
   Audits the executable test oracles used by SWE-Bench and introduces an LLM-driven test augmentation pipeline.
-  The authors identify benchmark tasks whose original tests were too weak to distinguish correct fixes from bad patches,
-  showing that deterministic evaluation can be objective while still being incomplete.
+  The authors found both insufficient test coverage and errors in the parser that read the test logs.
+  They re-evaluated patches with both changes in place and recalculated the leaderboard rankings.
 
 method:
   sample: "SWE-Bench task instances and generated patches; 36 instances identified with insufficient tests"
-  design: "Benchmark audit plus LLM-generated test augmentation and intramorphic oracle construction"
+  design: "Benchmark audit with additional tests, intramorphic testing and a revised log parser"
   measures: "Patch pass/fail status under augmented tests, leaderboard impacts, parser/test coverage failures"
   important_limitations:
     - "Software benchmark setting; not a general study of verification in all knowledge work"
@@ -40,8 +40,9 @@ useful_quotes: []
 
 what_it_establishes:
   - "An executable deterministic test suite can systematically misclassify incorrect AI-generated artifacts when the oracle is incomplete."
-  - "In this audit, 345 erroneous patches had been incorrectly labeled as passing by the original SWE-Bench tests."
+  - "The combined re-evaluation identified 345 incorrect passes across Lite (176) and Verified (169)."
 what_it_does_not_establish:
+  - "That missing test coverage alone explains all 345 incorrect passes."
   - "That deterministic verification is weak or should be deprioritized."
   - "That UTBoost's augmented tests completely specify production correctness."
 

@@ -1,10 +1,14 @@
 # Manuscript V3 / V3.1 workbench
 
-## Current review candidate — V6.2 (December 14, 2026)
+## Frozen V6.2 · December 15, 2026
 
-- [V6.2 reader manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) — preserved successor to V6.1; factual and citation repair only.
-- [V6.2 factual-repair record](V3.1-V6.2-PUBLICATION-FACTUAL-REPAIR-2026-12-14.md) — exact change list, source-check scope, and open publication gates.
-- V6.1, V6, and accepted V5 are preserved. V6.2 is not author-accepted or publication-cleared. No figures have been inserted. Initial SVG prototypes are available in the [graphics workbench](../graphics/README.md).
+John Crafts approved [V6.2](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) without further edits. The [acceptance record](V3.1-V6.2-AUTHOR-ACCEPTANCE-2026-12-15.md) pins the exact text. Preserve it for future editions.
+
+- [Illustrated reading proof](../graphics/reading-proof.html) with the ten approved figures and a proposed front cover. Open locally in a browser.
+- [Artwork and source files](../graphics/README.md), including the editable SVGs and copies with lettering converted to paths.
+- [December 15 verification](../../research/audits/V6.2-PUBLICATION-VERIFICATION-2026-12-15.md) and [December 14 factual repairs](V3.1-V6.2-PUBLICATION-FACTUAL-REPAIR-2026-12-14.md).
+
+The cover and final layout are provisional. Publication and repository access remain separate decisions. Earlier versions and their dated review notes follow.
 
 ## Preserved V6.1 review candidate — December 14, 2026
 

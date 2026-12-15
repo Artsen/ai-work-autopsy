@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1094" viewBox="0 0 960 1094" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Better at what, exactly?</title>
+  <desc id="desc">Five studies compared different outcomes. Selected consulting tasks took less time with GPT-4, but accuracy fell on another task. Developers took longer with early AI tools. Students improved at assisted practice, with no detectable tutor gain on a later exam. Radiologists saw no average benefit from seeing AI predictions. The pooled result for human and AI teams depended on the comparison.</desc>
+  <rect x="0" y="0" width="960" height="1094" fill="#f4f2eb"/>
+  <g id="header-2">
+    <g id="mast-3">
+      <rect x="48" y="75.6" width="864" height="1.5" fill="#111111"/>
+      <g id="flag-4">
+        <rect x="48" y="38.3" width="8" height="23" fill="#b42930"/>
+      </g>
+      <text id="meta-5-1" x="68" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" letter-spacing="1">AI WORK AUTOPSY / FIG. 07</text>
+      <text id="meta-6-1" x="912" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" text-anchor="end" letter-spacing="1">CH. 06</text>
+    </g>
+    <text id="h1-7-1" x="48" y="135.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="53" fill="#111111" font-weight="700" letter-spacing="-1.5">Better at what, exactly?</text>
+    <text id="sub-8-1" x="48" y="179.315" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="27" fill="#55534f">Five studies asked different questions about AI at work.</text>
+  </g>
+  <g id="studies-9">
+    <g id="box-10">
+      <rect x="59" y="225.09" width="842" height="135.76" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="study-11">
+        <text id="h2-12-1" x="84" y="268.19" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">Consulting tasks</text>
+        <text id="kicker-13-1" x="876" y="266.39" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" text-anchor="end" font-weight="700" letter-spacing="0.35">JAGGED FRONTIER</text>
+      </g>
+      <text id="p-14-1" x="84" y="305.33" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">GPT-4 users took 25.1% less time on selected tasks.</text>
+      <text id="p-14-2" x="84" y="335.81" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">On a different task, they were less likely to be right.</text>
+    </g>
+    <g id="box-15">
+      <rect x="59" y="378.85" width="842" height="135.76" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="study-16">
+        <text id="h2-17-1" x="84" y="421.95" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">Software development</text>
+        <text id="kicker-18-1" x="876" y="420.15" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" text-anchor="end" font-weight="700" letter-spacing="0.35">METR</text>
+      </g>
+      <text id="p-19-1" x="84" y="459.09" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">With early-2025 AI tools available, experienced developers took</text>
+      <text id="p-19-2" x="84" y="489.57" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">19% longer on issues in familiar repositories.</text>
+    </g>
+    <g id="box-20">
+      <rect x="59" y="532.61" width="842" height="135.76" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="study-21">
+        <text id="h2-22-1" x="84" y="575.71" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">Math practice and exams</text>
+        <text id="kicker-23-1" x="876" y="573.91" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" text-anchor="end" font-weight="700" letter-spacing="0.35">BASTANI ET AL.</text>
+      </g>
+      <text id="p-24-1" x="84.07" y="612.85" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">The AI tutor group beat the control group by 127% in practice.</text>
+      <text id="p-24-2" x="84" y="643.33" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Researchers found no gain on the unaided exam.</text>
+    </g>
+    <g id="box-25">
+      <rect x="59" y="686.37" width="842" height="135.76" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="study-26">
+        <text id="h2-27-1" x="84" y="729.47" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">Diagnostic quality</text>
+        <text id="kicker-28-1" x="876" y="727.67" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" text-anchor="end" font-weight="700" letter-spacing="0.35">AGARWAL ET AL.</text>
+      </g>
+      <text id="p-29-1" x="84" y="766.61" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">In a study of 227 radiologists, displaying AI predictions did not</text>
+      <text id="p-29-2" x="84" y="797.09" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">improve diagnostic quality on average.</text>
+    </g>
+    <g id="box-30">
+      <rect x="59" y="840.13" width="842" height="135.76" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="study-31">
+        <text id="h2-32-1" x="84" y="883.23" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">Human and AI teams</text>
+        <text id="kicker-33-1" x="876" y="881.43" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" text-anchor="end" font-weight="700" letter-spacing="0.35">VACCARO ET AL.</text>
+      </g>
+      <text id="p-34-1" x="84" y="920.37" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">On average, teams beat humans working alone. They fell short</text>
+      <text id="p-34-2" x="84" y="950.85" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">of the stronger solo performer, whether human or AI.</text>
+    </g>
+  </g>
+  <g id="footer-35">
+    <rect x="48" y="1012.89" width="864" height="1.5" fill="#111111"/>
+    <text id="note-36-1" x="48.064" y="1052.07" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">Time saved on a task and later exam scores measure different things.</text>
+  </g>
+</svg>

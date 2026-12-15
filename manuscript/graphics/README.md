@@ -1,16 +1,39 @@
-# AI Work Autopsy — graphics workbench
+# AI Work Autopsy · Illustrated V6.2
 
-**Status:** first three vector prototypes, December 14, 2026. Text baseline: [V6.2](../v3/AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md), blob `6c743b451cfe3e254dc98618a5e4595ab7159e0f` at `0cbf147b4e05a453f14caf55865c222dd33c1971`. Figure IDs are production identifiers, not final publication numbering. No figures are inserted in the manuscript yet.
+John Crafts approved all ten figures, including the revised 04–09. The [December 15 freeze](../v3/V3.1-V6.2-AUTHOR-ACCEPTANCE-2026-12-15.md) keeps the manuscript separate from layout. Open either HTML file in a local checkout to see the images.
 
-Open [preview.html](preview.html) in a browser from a local checkout. SVG is the editable master format: text, lines, shapes and arrows are native SVG elements, without raster embedding, external image assets, scripts, or embedded fonts. PNG/WebP are optional derivative exports; the manuscript/layout should prefer vector masters where supported.
+- [Reading proof](reading-proof.html) includes the opening, nine chapters, references, all ten illustrations and a first cover. The index links to individual chapters and figures. Use **Enlarge** to inspect details or **Hide figures** to read the text alone.
+- [Figure gallery](preview.html) includes descriptions, editable masters, outlines and PNG downloads.
+- [Cover proof 01](cover/AI-Work-Autopsy-Cover-Proof-01.png) is a proposed front cover. A red slash breaks a loop of continuous printer paper. The generated image includes the lettering. It is a 1024 × 1536 RGB screen proof. Final typography, trim, bleed, back and spine depend on the edition.
 
-## Initial figures
+## Where the figures appear
 
-| ID | Proposed placement | Master |
-|---|---|---|
-| 01 | Opening, after the September 4–6 date anchor | [Weekend timeline](figures/01-weekend-timeline.svg) |
-| 02 | Chapter 1, after the observed-loop paragraph | [Orchestrator loop](figures/02-orchestrator-loop.svg) |
-| 03 | Chapter 7, after “The software had passed. The proposal had lost.” | [Source migration](figures/03-source-migration.svg) |
+The numbers identify the artwork. This table follows reading order so the numbers stay stable if placement changes.
+
+| ID | Text location | Editable SVG | What to check |
+|---|---|---|---|
+| 01 | Opening | [Weekend timeline](figures/01-weekend-timeline.svg) | Eastern time, selected events |
+| 02 | Chapter 1 | [The working loop](figures/02-orchestrator-loop.svg) | Who steered, executed and returned evidence |
+| 04 | Chapter 1 | [Turn lengths](figures/04-turn-shapes.svg) | Median visible words in the saved transcripts |
+| 05 | Chapter 3 | [Stale handoff](figures/05-stale-handoff.svg) | The review results preceded the new conversation |
+| 06 | Chapter 5 | [Retiring the framework](figures/06-framework-death.svg) | The questions survived the fixed sequence |
+| 07 | Chapter 6 | [Study outcomes](figures/07-study-outcomes.svg) | Five different outcomes, each with its own comparison |
+| 03 | Chapter 7 | [Source migration](figures/03-source-migration.svg) | The first read-only audit, 77 records |
+| 08 | Chapter 7 | [Costs and unmeasured time](figures/08-measured-vs-not.svg) | The experiment estimate falls inside reported usage |
+| 10 | Chapter 8 | [Five questions](figures/10-five-questions.svg) | The five chapter prompts |
+| 09 | Chapter 8 | [From paper to manuscript](figures/09-source-evidence-claim.svg) | Two evidence records from one study |
+
+The [verification record](../../research/audits/V6.2-PUBLICATION-VERIFICATION-2026-12-15.md) gives the sources and interpretation limits. The [text](../v3/AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) stays authoritative. The reading proof is a layout copy.
+
+## Files and reproduction
+
+- [figures/](figures/) contains the ten approved native SVG masters. Preserve live text when editing. [outlined/](outlined/) contains the display copies from the illustrated proof, with lettering converted to paths to keep font substitutions from moving labels. Keep the descriptions in both HTML files when embedding these copies. [exports/](exports/) contains the 2× PNGs.
+- [SHA256SUMS](SHA256SUMS) covers those 30 files. From this directory run `sha256sum -c SHA256SUMS` on a checkout with LF line endings. The cover, proof layout and generation code are outside that artwork checksum list.
+- [layout.html](source/layout.html) is the input for 04–09. The archived HTML had earlier wording for 05, 07, 08 and 09. The working source now reproduces all six approved SVGs byte for byte. The other four masters are authored directly as SVG.
+- Run `python source/check.py` from this directory to typeset in a temporary folder, compare with the six masters and measure text bounds and clearances with Inkscape. The check leaves the approved files untouched. To produce a revision, work in a separate copy. Running `python source/render.py` directly writes the six editable SVGs in that copy.
+- The verified environment used PyMuPDF 1.26.6, lxml 6.1.1, fonttools 4.61.1 and Inkscape 1.4. The renderer expects DejaVu Sans, DejaVu Sans Mono and Liberation Sans under `/usr/share/fonts/truetype` or the equivalent `FIGURE_FONTS` directory. Geometry checks also exercise Noto Sans, Noto Sans Mono, Nimbus Sans and Liberation Mono. No fonts are bundled.
+
+## Original production notes for 01–03
 
 ### FIG-01 — A weekend, not months.
 
@@ -35,11 +58,3 @@ Caption: The first DEC-0007 read-only audit found 28 of 77 source records fully 
 Alt text: A unit chart with 28 solid squares and 49 diagonally marked squares. Each represents one source record. The audit completed without changing source files, but the proposed automatic migration was not justified.
 
 Evidence: [First dry-run report](../../research/audits/DEC-0007-source-state-dry-run.md), [validation receipt](../../research/audits/DEC-0007-source-state-dry-run-validation.md). The chart represents records, not unresolved fields. Do not confuse this run with the later scoped dry run.
-
-## Visual treatment and checks
-
-- Warm paper `#f4f2eb`, ink `#111111`, muted type `#55534f`, red `#b42930`. Red highlights a consequential rejection or human steering; shape, text and line style preserve meaning without color.
-- Arial/Helvetica sans serif and DejaVu Sans Mono/Courier New fallbacks; no font redistribution. Final publication font selection and print proofs remain open.
-- 960-unit SVG widths, intentional figure-specific heights, no decorative photography. Body labels use at least 23 units except small technical annotations. Aim for full text-column width; proof at final trim size before publication.
-- SVG XML parsed and rasterized at 2× in the authoring environment; full-size previews visually checked. Local PNG and lossless WebP exports are derivatives, not canonical data. No claim of final print-layout approval.
-- Future figure candidates: visible turn lengths, framework retirement, cost measurement boundary, source/evidence/claim/manuscript, and five questions. Choose final placement/order after author reviews these prototypes. Do not add a replacement framework or graph unrelated study metrics on a common performance scale.
