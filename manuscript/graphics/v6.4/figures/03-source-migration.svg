@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="994" viewBox="0 0 960 994" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">The software passed. The proposal lost.</title>
+  <desc id="fig-desc">On September 6, 2026, a dry run mapped all five fields for 28 of 77 sources. The other 49 needed judgment. Thirty had unresolved rights and another open field. Nineteen had other open fields only. Dropping rights leaves all 49 unresolved. The mappings still needed approval. No source files changed.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#111111}.mono{font-family:'DejaVu Sans Mono','Courier New',monospace}.meta{font-size:23px;letter-spacing:1px;fill:#55534f}.heading{font-size:57px;font-weight:700;letter-spacing:-1.8px}.sub{font-size:27px;fill:#55534f}.number{font-size:75px;font-weight:700;letter-spacing:-2px}.label{font-size:29px;font-weight:700}.detail{font-size:26px}.red{fill:#b42930}.rule{stroke:#111111;stroke-width:1.5}
+  </style>
+  <defs>
+    <rect id="resolved-cell" width="36" height="36" fill="#111111"/>
+    <g id="unresolved-cell"><rect width="36" height="36" fill="none" stroke="#b42930" stroke-width="2"/><path d="M4 32L32 4" stroke="#b42930" stroke-width="2.5"/></g>
+    <g id="resolved-row"><use xlink:href="#resolved-cell" x="0"/><use xlink:href="#resolved-cell" x="45"/><use xlink:href="#resolved-cell" x="90"/><use xlink:href="#resolved-cell" x="135"/></g>
+    <g id="rights-and-other"><rect width="36" height="36" fill="#b42930" stroke="#b42930" stroke-width="2"/><path d="M4 32L32 4" stroke="#f4f2eb" stroke-width="3"/></g>
+  </defs>
+  <rect width="960" height="994" fill="#f4f2eb"/>
+  <rect x="48" y="38" width="8" height="23" fill="#b42930"/>
+  <text x="68" y="57" class="mono meta">AI WORK AUTOPSY / FIG. 07</text>
+  <text x="912" y="57" text-anchor="end" class="mono meta">CH. 07</text>
+  <path d="M48 76H912" class="rule"/>
+  <text x="48" y="139" class="heading">The software passed.</text>
+  <text x="48" y="202" class="heading red">The proposal lost.</text>
+  <text x="48" y="246" class="sub">77 sources · Proposed mappings still needed approval</text>
+  <path d="M48 271H912" class="rule"/>
+  <path d="M430 294V704" stroke="#b7b3aa" stroke-width="1.5"/>
+  <text x="76" y="354" class="number">28</text>
+  <text x="76" y="391" class="label">Fully mapped</text>
+  <text x="478" y="354" class="number red">49</text>
+  <text x="478" y="391" class="label red">Unresolved</text>
+  <g transform="translate(76 421)" aria-label="28 fully mapped records"><use xlink:href="#resolved-row" y="0"/><use xlink:href="#resolved-row" y="42"/><use xlink:href="#resolved-row" y="84"/><use xlink:href="#resolved-row" y="126"/><use xlink:href="#resolved-row" y="168"/><use xlink:href="#resolved-row" y="210"/><use xlink:href="#resolved-row" y="252"/></g>
+  <g transform="translate(478 421)" aria-label="49 unresolved records">
+    <use xlink:href="#rights-and-other" x="0" y="0"/>
+    <use xlink:href="#rights-and-other" x="45" y="0"/>
+    <use xlink:href="#rights-and-other" x="90" y="0"/>
+    <use xlink:href="#rights-and-other" x="135" y="0"/>
+    <use xlink:href="#rights-and-other" x="180" y="0"/>
+    <use xlink:href="#rights-and-other" x="225" y="0"/>
+    <use xlink:href="#rights-and-other" x="270" y="0"/>
+    <use xlink:href="#rights-and-other" x="0" y="42"/>
+    <use xlink:href="#rights-and-other" x="45" y="42"/>
+    <use xlink:href="#rights-and-other" x="90" y="42"/>
+    <use xlink:href="#rights-and-other" x="135" y="42"/>
+    <use xlink:href="#rights-and-other" x="180" y="42"/>
+    <use xlink:href="#rights-and-other" x="225" y="42"/>
+    <use xlink:href="#rights-and-other" x="270" y="42"/>
+    <use xlink:href="#rights-and-other" x="0" y="84"/>
+    <use xlink:href="#rights-and-other" x="45" y="84"/>
+    <use xlink:href="#rights-and-other" x="90" y="84"/>
+    <use xlink:href="#rights-and-other" x="135" y="84"/>
+    <use xlink:href="#rights-and-other" x="180" y="84"/>
+    <use xlink:href="#rights-and-other" x="225" y="84"/>
+    <use xlink:href="#rights-and-other" x="270" y="84"/>
+    <use xlink:href="#rights-and-other" x="0" y="126"/>
+    <use xlink:href="#rights-and-other" x="45" y="126"/>
+    <use xlink:href="#rights-and-other" x="90" y="126"/>
+    <use xlink:href="#rights-and-other" x="135" y="126"/>
+    <use xlink:href="#rights-and-other" x="180" y="126"/>
+    <use xlink:href="#rights-and-other" x="225" y="126"/>
+    <use xlink:href="#rights-and-other" x="270" y="126"/>
+    <use xlink:href="#rights-and-other" x="0" y="168"/>
+    <use xlink:href="#rights-and-other" x="45" y="168"/>
+    <use xlink:href="#unresolved-cell" x="90" y="168"/>
+    <use xlink:href="#unresolved-cell" x="135" y="168"/>
+    <use xlink:href="#unresolved-cell" x="180" y="168"/>
+    <use xlink:href="#unresolved-cell" x="225" y="168"/>
+    <use xlink:href="#unresolved-cell" x="270" y="168"/>
+    <use xlink:href="#unresolved-cell" x="0" y="210"/>
+    <use xlink:href="#unresolved-cell" x="45" y="210"/>
+    <use xlink:href="#unresolved-cell" x="90" y="210"/>
+    <use xlink:href="#unresolved-cell" x="135" y="210"/>
+    <use xlink:href="#unresolved-cell" x="180" y="210"/>
+    <use xlink:href="#unresolved-cell" x="225" y="210"/>
+    <use xlink:href="#unresolved-cell" x="270" y="210"/>
+    <use xlink:href="#unresolved-cell" x="0" y="252"/>
+    <use xlink:href="#unresolved-cell" x="45" y="252"/>
+    <use xlink:href="#unresolved-cell" x="90" y="252"/>
+    <use xlink:href="#unresolved-cell" x="135" y="252"/>
+    <use xlink:href="#unresolved-cell" x="180" y="252"/>
+    <use xlink:href="#unresolved-cell" x="225" y="252"/>
+    <use xlink:href="#unresolved-cell" x="270" y="252"/>
+  </g>
+  <path d="M48 738H912" class="rule"/>
+  <g transform="translate(49 768) scale(.76)"><use xlink:href="#rights-and-other"/></g>
+  <text x="98" y="791" class="detail">30 needed a decision on rights and at least one other field.</text>
+  <g transform="translate(49 813) scale(.76)"><use xlink:href="#unresolved-cell"/></g>
+  <text x="98" y="836" class="detail">19 had open questions only on other fields.</text>
+  <text x="48" y="892" class="label">Drop the rights field and all 49 still need a decision.</text>
+  <path d="M48 922H912" class="rule"/>
+  <text x="48" y="955" class="mono meta" style="font-size:21px;letter-spacing:0">DEC-0007 · 06 SEP 2026 · One square per source · Sources unchanged</text>
+</svg>

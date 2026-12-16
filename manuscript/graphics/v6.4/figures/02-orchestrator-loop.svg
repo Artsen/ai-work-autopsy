@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1160" viewBox="0 0 960 1160" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">The actual working loop</title>
+  <desc id="fig-desc">A descriptive reconstruction of ADAM 1–3. John steers the work; ADAM reads current Git state and decomposes the task. ADAM either works directly with tools or routes local work through John to Astra in Codex, with John returning the receipt. ADAM interprets the result and records a change or explicit no-change in Git. John can accept, reject, or redirect; the next turn repeats the interaction. This is not a prescribed methodology.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#111111}.mono{font-family:'DejaVu Sans Mono','Courier New',monospace}.meta{font-size:23px;letter-spacing:1px;fill:#55534f}.heading{font-size:53px;font-weight:700;letter-spacing:-1.5px}.sub{font-size:27px;fill:#55534f}.node{fill:#f4f2eb;stroke:#111111;stroke-width:2}.store{fill:#e7e4dc;stroke:#111111;stroke-width:1.5}.label{font-size:24px;font-weight:700}.detail{font-size:26px}.small{font-size:23px;fill:#55534f}.red{fill:#b42930}.flow{fill:none;stroke:#111111;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}.branch{fill:none;stroke:#111111;stroke-width:2.8;stroke-linejoin:round}.feedback{fill:none;stroke:#b42930;stroke-width:2.8;stroke-dasharray:10 7;stroke-linejoin:round;marker-end:url(#redarrow)}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#111111"/></marker>
+    <marker id="redarrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#b42930"/></marker>
+  </defs>
+  <rect width="960" height="1160" fill="#f4f2eb"/>
+  <rect x="48" y="38" width="8" height="23" fill="#b42930"/>
+  <text x="68" y="57" class="mono meta">AI WORK AUTOPSY / FIG. 02</text>
+  <text x="912" y="57" text-anchor="end" class="mono meta">CH. 01</text>
+  <path d="M48 76H912" stroke="#111111" stroke-width="1.5"/>
+  <text x="48" y="135" class="heading">The actual working loop</text>
+  <text x="48" y="174" class="sub">A reconstruction of the case, not a prescribed workflow.</text>
+  <g>
+    <rect x="78" y="208" width="812" height="103" class="node"/>
+    <rect x="78" y="208" width="7" height="103" fill="#b42930"/>
+    <text x="105" y="245" class="mono label red">JOHN / HUMAN STEERING</text>
+    <text x="105" y="281" class="detail">Questions, constraints, corrections, receipts.</text>
+  </g>
+  <path d="M344 311V350" class="flow"/>
+  <g>
+    <rect x="78" y="355" width="510" height="110" class="node"/>
+    <text x="104" y="393" class="mono label">ADAM / ORCHESTRATOR</text>
+    <text x="104" y="430" class="detail">Check state. Decompose the task.</text>
+    <rect x="674" y="355" width="216" height="110" class="store"/>
+    <text x="693" y="392" class="mono label">GIT</text>
+    <text x="693" y="429" class="detail">Current state</text>
+    <text x="631" y="393" text-anchor="middle" class="mono small" style="font-size:20px">READ</text>
+    <path d="M674 410H593" class="flow"/>
+  </g>
+  <path d="M333 465V494H267V522" class="flow"/>
+  <path d="M333 494H698V522" class="flow"/>
+  <g>
+    <rect x="78" y="529" width="378" height="111" class="node"/>
+    <text x="103" y="568" class="mono label">ADAM / DIRECT TOOLS</text>
+    <text x="103" y="604" class="detail">GitHub, research, checks.</text>
+    <rect x="506" y="529" width="384" height="111" class="node"/>
+    <text x="530" y="568" class="mono label">JOHN → ASTRA</text>
+    <text x="530" y="604" class="detail">Local / private execution.</text>
+  </g>
+  <text x="481" y="568" text-anchor="middle" class="mono small" style="font-size:20px">OR</text>
+  <path d="M698 640V664" class="flow"/>
+  <g>
+    <rect x="506" y="670" width="384" height="65" class="node"/>
+    <text x="530" y="710" class="detail">John returns the receipt.</text>
+  </g>
+  <path d="M267 640V759H333V786" class="flow"/>
+  <path d="M698 735V759H333" class="branch"/>
+  <g>
+    <rect x="78" y="793" width="510" height="110" class="node"/>
+    <text x="104" y="830" class="mono label">ADAM / ADJUDICATION</text>
+    <text x="104" y="867" class="detail">Interpret what the result changes.</text>
+    <rect x="674" y="793" width="216" height="110" class="store"/>
+    <text x="693" y="830" class="mono label">GIT</text>
+    <text x="693" y="858" class="detail" style="font-size:24px">Change or</text>
+    <text x="693" y="885" class="detail" style="font-size:24px">no change</text>
+    <text x="631" y="832" text-anchor="middle" class="mono small" style="font-size:20px">RECORD</text>
+    <path d="M588 848H668" class="flow"/>
+  </g>
+  <path d="M333 903V948" class="flow"/>
+  <g>
+    <rect x="78" y="954" width="812" height="103" class="node"/>
+    <rect x="78" y="954" width="7" height="103" fill="#b42930"/>
+    <text x="105" y="991" class="mono label red">JOHN / DECISION</text>
+    <text x="105" y="1027" class="detail">Accept, reject, redirect, or ask what happened.</text>
+  </g>
+  <path d="M78 1005H27V260H72" class="feedback"/>
+  <text x="48" y="633" transform="rotate(-90 48 633)" text-anchor="middle" class="mono red" font-size="20" letter-spacing="1">NEXT HUMAN TURN</text>
+  <path d="M48 1103H912" stroke="#111111" stroke-width="1.5"/>
+  <text x="48" y="1136" class="mono meta" style="font-size:21px;letter-spacing:0">Case reconstruction: ADAM 1–3 and repository history.</text>
+</svg>

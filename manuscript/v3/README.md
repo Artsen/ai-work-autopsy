@@ -1,5 +1,11 @@
 # Manuscript V3 / V3.1 workbench
 
+## V6.4 review candidate · December 16, 2026
+
+[Read the manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.4.md) · [Illustrated proof](../graphics/v6.4/reading-proof.html) · [Figures](../graphics/v6.4/preview.html) · [Editorial notes](V3.1-V6.4-EDITORIAL-REVIEW.md)
+
+Read Chapters 2 and 9 together, then compare Figures 01, 07 and 08. Open the HTML locally for the segmented reading bar. [Export instructions](../graphics/v6.4/README.md) cover both the offline book and the three before-and-after comparisons. V6.4 awaits author review.
+
 ## V6.3 review candidate · December 15, 2026
 
 [Read the manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.3.md) · [Illustrated proof](../graphics/v6.3/reading-proof.html) · [Figures](../graphics/v6.3/preview.html) · [Editorial notes](V3.1-V6.3-EDITORIAL-REVIEW.md) · [Guide to the records](../companion/v6.3/README.md)
