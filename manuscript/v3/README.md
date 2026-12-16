@@ -4,11 +4,11 @@
 
 John Crafts approved [V6.2](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) without further edits. The [acceptance record](V3.1-V6.2-AUTHOR-ACCEPTANCE-2026-12-15.md) pins the exact text. Preserve it for future editions.
 
-- [Illustrated reading proof](../graphics/reading-proof.html) with the ten approved figures and a proposed front cover. Open locally in a browser.
+- [Illustrated reading proof](../graphics/reading-proof.html) with all ten approved figures and the [approved front cover](../graphics/cover/AI-Work-Autopsy-Cover-Proof-02.png). Open locally in a browser.
 - [Artwork and source files](../graphics/README.md), including the editable SVGs and copies with lettering converted to paths.
 - [December 15 verification](../../research/audits/V6.2-PUBLICATION-VERIFICATION-2026-12-15.md) and [December 14 factual repairs](V3.1-V6.2-PUBLICATION-FACTUAL-REPAIR-2026-12-14.md).
 
-The cover and final layout are provisional. Publication and repository access remain separate decisions. Earlier versions and their dated review notes follow.
+Figure placement and final layout remain provisional. Publication and repository access remain separate decisions. Earlier versions and their dated review notes follow.
 
 ## Preserved V6.1 review candidate — December 14, 2026
 

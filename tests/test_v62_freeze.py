@@ -1,4 +1,4 @@
-"""Protect the December 15 text and the ten approved figures, independently of the cover."""
+"""Protect the frozen V6.2 text, approved figures and front cover."""
 import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
@@ -35,6 +35,18 @@ class FrozenEdition(unittest.TestCase):
             "62acd860230d90a7c665ed72b0f0c2b0926d3d87bdbf7f219076624252f2ac15",
             "Preserve the accepted text and use a new version for changes.",
         )
+
+    def test_approved_front_cover(self):
+        cover = "cover/AI-Work-Autopsy-Cover-Proof-02.png"
+        self.assertEqual(
+            digest(GRAPHICS / cover),
+            "b3122afff786ab1c8fae3d559b68d440226c4c76338fbbab5e7cf323b2394d59",
+        )
+        proof = Images()
+        proof.feed((GRAPHICS / "reading-proof.html").read_text(encoding="utf-8"))
+        self.assertEqual([img["src"] for img in proof.items if img["src"].startswith("cover/")], [cover])
+        gallery = (GRAPHICS / "preview.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{cover}"', gallery)
 
     def test_figure_set(self):
         sums = (GRAPHICS / "SHA256SUMS").read_text(encoding="utf-8").splitlines()

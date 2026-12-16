@@ -2,9 +2,9 @@
 
 John Crafts approved all ten figures, including the revised 04–09. The [December 15 freeze](../v3/V3.1-V6.2-AUTHOR-ACCEPTANCE-2026-12-15.md) keeps the manuscript separate from layout. Open either HTML file in a local checkout to see the images.
 
-- [Reading proof](reading-proof.html) includes the opening, nine chapters, references, all ten illustrations and a first cover. The index links to individual chapters and figures. Use **Enlarge** to inspect details or **Hide figures** to read the text alone.
+- [Reading proof](reading-proof.html) includes the opening, nine chapters, references, all ten illustrations and the approved front cover. The index links to individual chapters and figures. Use **Enlarge** to inspect details or **Hide figures** to read the text alone.
 - [Figure gallery](preview.html) includes descriptions, editable masters, outlines and PNG downloads.
-- [Cover proof 01](cover/AI-Work-Autopsy-Cover-Proof-01.png) is a proposed front cover. A red slash breaks a loop of continuous printer paper. The generated image includes the lettering. It is a 1024 × 1536 RGB screen proof. Final typography, trim, bleed, back and spine depend on the edition.
+- [Approved front cover](cover/AI-Work-Autopsy-Cover-Proof-02.png) is the 1024 × 1536 RGB image John Crafts selected on December 15, 2026. The printer paper forms a 3D-modeled Möbius strip. The red diagonal and generated lettering come from [proof 01](cover/AI-Work-Autopsy-Cover-Proof-01.png), retained for design history. Print dimensions, bleed, spine and back cover depend on the chosen edition.
 
 ## Where the figures appear
 
@@ -28,7 +28,7 @@ The [verification record](../../research/audits/V6.2-PUBLICATION-VERIFICATION-20
 ## Files and reproduction
 
 - [figures/](figures/) contains the ten approved native SVG masters. Preserve live text when editing. [outlined/](outlined/) contains the display copies from the illustrated proof, with lettering converted to paths to keep font substitutions from moving labels. Keep the descriptions in both HTML files when embedding these copies. [exports/](exports/) contains the 2× PNGs.
-- [SHA256SUMS](SHA256SUMS) covers those 30 files. From this directory run `sha256sum -c SHA256SUMS` on a checkout with LF line endings. The cover, proof layout and generation code are outside that artwork checksum list.
+- [SHA256SUMS](SHA256SUMS) covers those 30 files. From this directory run `sha256sum -c SHA256SUMS` on a checkout with LF line endings. [The freeze tests](../../tests/test_v62_freeze.py) check the approved cover separately and verify that the reading proof and gallery point to it.
 - [layout.html](source/layout.html) is the input for 04–09. The archived HTML had earlier wording for 05, 07, 08 and 09. The working source now reproduces all six approved SVGs byte for byte. The other four masters are authored directly as SVG.
 - Run `python source/check.py` from this directory to typeset in a temporary folder, compare with the six masters and measure text bounds and clearances with Inkscape. The check leaves the approved files untouched. To produce a revision, work in a separate copy. Running `python source/render.py` directly writes the six editable SVGs in that copy.
 - The verified environment used PyMuPDF 1.26.6, lxml 6.1.1, fonttools 4.61.1 and Inkscape 1.4. The renderer expects DejaVu Sans, DejaVu Sans Mono and Liberation Sans under `/usr/share/fonts/truetype` or the equivalent `FIGURE_FONTS` directory. Geometry checks also exercise Noto Sans, Noto Sans Mono, Nimbus Sans and Liberation Mono. No fonts are bundled.
