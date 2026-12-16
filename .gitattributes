@@ -2,3 +2,10 @@
 experiments/EXP-0008/results/api/20260906T015421Z-6e37faa7/*.json -text
 experiments/EXP-0008/preflight/*/preflight.json -text
 experiments/EXP-0008/analysis/** -text
+
+# The V6.7 approval pins the exact HTML and its embedded files, including CSV line endings.
+manuscript/graphics/v6.7/reading-proof.html -text
+manuscript/graphics/v6.7/outlined/*.svg -text
+manuscript/graphics/v6.7/records/*.csv -text
+manuscript/graphics/v6.7/SHA256SUMS text eol=lf
+manuscript/v3/AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.7.md -text
