@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="John Crafts">
+<title>AI Work Autopsy · John Crafts · V6.3 · Illustrated reading proof</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf9f5;--ink:#141310;--trim:#d0cdc4;--label:#5c5952;--accent:#aa242b;--sans:Arial,Helvetica,sans-serif;--mono:"DejaVu Sans Mono",Consolas,monospace;color-scheme:light}
+html{scroll-padding-top:83px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:.23em}
+a:hover,summary:hover,label:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.bar{position:sticky;z-index:3;top:0;background:var(--paper);border-bottom:1px solid var(--trim)}
+.tools{margin:auto;width:min(1150px,95%);min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:15px;font:13px/1.35 var(--mono)}
+.brand{font-weight:700;border-left:6px solid var(--accent);padding-left:10px;letter-spacing:.07em;text-decoration:none}
+.actions{display:flex;align-items:center;gap:20px}
+.actions label,.controls label,summary{cursor:pointer}
+.check{position:absolute;width:1px;height:1px;opacity:0}
+#noart:focus-visible ~ .bar label[for=noart],.check:focus-visible ~ figcaption label{outline:3px solid var(--accent)}
+#noart:checked ~ main figure,#noart:checked ~ main .plate-index{display:none}
+.show,.fit{display:none}
+#noart:checked ~ .bar .show,.zoom:checked ~ figcaption .fit{display:inline}
+#noart:checked ~ .bar .hide,.zoom:checked ~ figcaption .enlarge{display:none}
+main{max-width:890px;margin:0 auto;padding:0 24px 10vh}
+.mast{padding:clamp(52px,8vw,114px) 0 clamp(36px,5.5vw,75px)}
+.kicker,figcaption,.navname,.by{font:13px/1.5 var(--mono);color:var(--label)}
+.kicker,.navname,.by{letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:var(--accent);font-weight:700}
+h1,h2,h3{font-family:var(--sans);text-wrap:balance}
+.mast h1{font-size:clamp(50px,9.6vw,106px);margin:17px 0 24px;line-height:.96;letter-spacing:-.068em}
+.mast h2{font-weight:400;letter-spacing:-.028em;font-size:clamp(23px,3.3vw,34px);line-height:1.2;max-width:760px;margin:0}
+.by{color:var(--ink);margin-top:31px;font-size:15px;font-weight:bold}
+nav{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 0 27px;display:grid;grid-template-columns:1.27fr 1fr;gap:30px}
+.navname{font-weight:700;color:var(--accent);margin:0 0 10px}
+nav a{display:grid;grid-template-columns:32px 1fr;gap:6px;padding:7px 0;line-height:1.3;font-size:16px;text-decoration:none;border-bottom:1px solid var(--trim)}
+nav a:last-child{border:0}
+nav a span{font:13px/1.58 var(--mono);color:var(--label)}
+nav a:hover{text-decoration:underline}
+article{margin:70px auto 0;font:clamp(20px,2.25vw,23px)/1.59 Georgia,"Iowan Old Style","Liberation Serif",serif;overflow-wrap:anywhere}
+article>p,article>ul,article>div,article>h2,article>h3,article>blockquote{max-width:665px;margin:0 auto 1.06em}
+article>h2,article>h3{font-size:clamp(27px,3.5vw,35px);letter-spacing:-.035em;line-height:1.12;margin-top:1.8em;margin-bottom:.8em}
+article>h3:first-child{margin-top:0}
+article h1{font-size:clamp(39px,5.9vw,62px);line-height:1.02;letter-spacing:-.05em;margin:0 auto 47px;max-width:725px}
+article>hr{border:0;border-top:2px solid var(--ink);margin:clamp(68px,9vw,122px) auto 33px}
+article>blockquote{padding:.25em 0 .3em 1.1em;border-left:5px solid var(--accent);margin-top:1.52em;margin-bottom:1.52em;font-family:var(--sans);font-size:1.05em;line-height:1.38;letter-spacing:-.02em}
+blockquote p{margin:0}
+article li{margin-bottom:1em}
+article code{font: .78em/1.5 var(--mono);background:#eeebe3;padding:.07em .12em;overflow-wrap:anywhere}
+article h1 code,article h2 code{font:inherit;background:none;padding:0}
+article pre{background:#f0ede5;padding:1.1em;border-top:1.5px solid;border-bottom:1.5px solid;overflow:auto;font-size:.82em;white-space:pre-wrap}
+article pre code{padding:0;background:none}
+.fu,.kw{color:#922128}
+article #references~p,article #references~ul{font-size:.84em;line-height:1.55}
+figure{position:relative;margin:2.2em auto 2.45em;break-inside:avoid}
+.art{overflow-x:auto;outline:1px solid var(--trim);background:#f4f2eb}
+figure img{display:block;width:100%;height:auto}
+.zoom:checked ~ .art img{width:1200px;max-width:none}
+figcaption{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:18px;margin-top:9px}
+figcaption a,figcaption label{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#948f83}
+footer{border-top:1px solid var(--ink);padding:22px 0;margin-top:65px;color:var(--label);font:13px/1.55 var(--mono)}
+@media (max-width:705px){
+main{padding-left:20px;padding-right:20px}.tools{width:calc(100% - 32px);font-size:12px;gap:5px}.actions{gap:13px}.brand{letter-spacing:0;padding-left:6px;border-left-width:4px}
+nav{display:block}.plate-index{margin-top:27px}figure{margin-inline:-10px}figcaption{padding:0 10px}
+article{font-size:19.5px}article h1{margin-bottom:30px}.kicker{font-size:12px}.by{font-size:13px}
+}
+@media (max-width:380px){.tools{font-size:11px}.brand{max-width:97px}.mast h1{font-size:46px}.actions{gap:10px}}
+@media print{
+@page{margin:20mm 20mm 22mm}body{background:white}main{padding:0;max-width:none}.bar,nav,figcaption,footer,.check{display:none}
+article{font-size:12pt;line-height:1.45;margin-top:0}article h1{break-before:page;font-size:28pt}article h2,article h3{font-size:18pt;break-after:avoid}
+article hr{display:none}article p{orphans:3;widows:3}article blockquote,article pre{break-inside:avoid}
+.art{outline:none;overflow:visible}figure img,.zoom:checked~.art img{width:100%;max-height:221mm;object-fit:contain}.mast{break-after:page}.mast h1{font-size:60pt}
+}
+
+.front-cover{margin:clamp(20px,4vh,55px) auto 0;text-align:center}
+.front-cover img{display:block;height:auto;width:min(100%,520px,52vh);margin:0 auto;outline:1px solid var(--trim)}
+.front-cover a{display:inline-block;font:12px/1.5 var(--mono);margin-top:15px;color:var(--label);letter-spacing:.06em;text-transform:uppercase}
+.front-cover + .mast{padding-top:clamp(34px,5vw,70px)}
+#noart:checked ~ main .front-cover{display:none}
+@media print{
+.front-cover{margin:0;break-after:page}
+.front-cover img{width:146mm;max-width:100%;height:auto;outline:none}
+.front-cover a{display:none}
+}
+
+.dates{font:16px/1.5 var(--sans);color:var(--label);margin:.45rem 0 0}
+.by{margin-bottom:0}
+article p,article li{text-wrap:pretty}
+article>h1,article>h2,article>h3{text-wrap:balance}
+article>p,article>li{hyphens:manual}
+article>blockquote>p{max-width:100%}
+article .sourceCode{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+article>div.sourceCode{max-width:665px}
+article pre.sourceCode{padding:1em}
+article code.sourceCode{font-size:1em}
+article li>p{margin:0}
+article figure{font:16px/1.45 var(--sans)}
+.art{overscroll-behavior-x:contain}
+figure details{color:var(--label);font:13px/1.5 var(--mono);margin-right:auto;min-width:0}
+figure details[open]{flex-basis:100%}
+figure details summary{width:fit-content}
+figure dl{font:17px/1.48 var(--sans);color:var(--ink);margin-top:14px;border-left:3px solid var(--accent);padding:0 1em;max-width:44em}
+figure dt{font-weight:700;margin:.66em 0 .1em}
+figure dd{margin:0}
+.actions,figcaption{column-gap:0}
+.actions a,figcaption a{margin-left:19px}
+.actions label,.actions a,figcaption summary,figcaption a,figcaption label{display:inline-block;padding-block:6px}
+figcaption summary{display:list-item}
+figcaption{gap:10px 0}
+.zoom:checked ~ .art img{width:1100px}
+@media(max-width:705px){
+    .dates{font-size:15px}
+    .zoom:checked ~ .art img{width:850px}
+    article h1{letter-spacing:-.045em}
+    article blockquote{padding-left:.78em}
+    figcaption{font-size:12px;column-gap:0;justify-content:space-between}
+    .actions a,figcaption a{margin-left:14px}
+    .hide-extra{display:none}
+    figure details{font-size:12px}
+    figcaption label,figcaption a,figcaption summary{padding:6px 0}
+}
+@media print{
+    .front-cover img{max-height:216mm;object-fit:contain}
+    figure,.art{break-inside:avoid}
+    figure img,.zoom:checked~.art img{width:100%;max-height:218mm;object-fit:contain}
+    h1,h2,h3{break-after:avoid}
+    .art{outline:none}
+    article p,article li{widows:2;orphans:2}
+}
+</style></head>
+<body id="top">
+<input class="check" id="noart" type="checkbox" aria-label="Hide figures for text-only reading">
+<div class="bar"><div class="tools"><a href="#top" class="brand">AI WORK AUTOPSY</a>
+<div class="actions"><label for="noart"><span class="hide">Hide figures</span><span class="show">Show figures</span></label><a href="#index">Index</a></div></div></div>
+<main>
+<div class="front-cover"><img src="../cover/AI-Work-Autopsy-Cover-Proof-02.png" width="1024" height="1536" alt="Cover of AI Work Autopsy by John Crafts. A red diagonal line crosses a Möbius strip of continuous printer paper bearing code and a flowchart."><a href="#index">Skip to contents ↓</a></div>
+
+<header class="mast"><div class="kicker">Private reading proof &nbsp; / &nbsp; V6.3</div><h1 id="ai-work-autopsy">AI Work Autopsy</h1><h2 id="a-weekend-of-researching-ai-assisted-work-with-ai-and-what-survived-when-the-project-started-checking-itself">A weekend of researching AI-assisted work with AI, and what survived when the project started checking itself</h2><div class="by">John Crafts</div><div class="dates"><em>The investigation ran from September 4 to 6, 2026. The writing, reconstruction and review continued through December.</em></div></header>
+<nav aria-label="Contents" id="index"><div><p class="navname">Contents</p><a href="#okay-what-the-hell-did-we-just-do"><span>00</span>Opening</a><a href="#1-the-turn-was-bigger-than-the-message"><span>01</span>The turn was bigger than the message</a><a href="#2-another-ai-is-not-another-line-of-defense"><span>02</span>Another AI is not another line of defense</a><a href="#3-git-knew-more-than-the-handoff"><span>03</span>Git knew more than the handoff</a><a href="#4-human--ai-is-not-one-treatment"><span>04</span>Human + AI is not one treatment</a><a href="#5-we-fired-the-framework"><span>05</span>We fired the framework</a><a href="#6-better-at-what-exactly"><span>06</span>Better at what, exactly?</a><a href="#7-the-safeguards-needed-safeguards"><span>07</span>The safeguards needed safeguards</a><a href="#8-what-i-would-keep"><span>08</span>What I would keep</a><a href="#9-so-what-the-hell-did-we-learn"><span>09</span>So what the hell did we learn?</a><a href="#references"><span>REF</span>References</a></div><div class="plate-index"><p class="navname">Figures</p><a href="#fig-01"><span>01</span>The weekend timeline</a><a href="#fig-02"><span>02</span>The working loop</a><a href="#fig-03"><span>03</span>Short prompts, long replies</a><a href="#fig-04"><span>04</span>What the handoff missed</a><a href="#fig-05"><span>05</span>What broke the sequence?</a><a href="#fig-06"><span>06</span>Better at what, exactly?</a><a href="#fig-07"><span>07</span>The source migration</a><a href="#fig-08"><span>08</span>What we measured</a><a href="#fig-09"><span>09</span>Five questions</a><a href="#fig-10"><span>10</span>From paper to manuscript</a></div></nav>
+<article><h3 id="okay-what-the-hell-did-we-just-do">Okay, what the hell did we just do?</h3>
+<p>Late in the weekend, after we had built enough research machinery to make a small compliance department feel underdressed, I asked ChatGPT a very simple question:</p>
+<blockquote>
+<p><strong>what has happened, what did we do, what did we learn, what did we change, what is left, and what is next</strong></p>
+</blockquote>
+<p>I genuinely wanted to know. By then the project had a GitHub repository full of papers, evidence records, claims, decisions, experiments, adversarial reviews, failed runs, and automated checks that reran whenever important files changed. We had killed the framework the project started with, questioned how we'd picked the evidence, handed the work between giant ChatGPT sessions, and somehow reached the point where a conversation about using AI had its own software validation pipeline.</p>
+<p>The human steering it was asking the AI to explain what the fuck we had learned.</p>
+<p>That's where I should have started the first two versions of this book. They made it sound as if I had designed a formal research protocol, executed it carefully, and documented the result. I had chatted with ChatGPT until the conversation grew a research system around itself.</p>
+<p>A couple of days before that late-weekend question, I had started with something much less serious:</p>
+<blockquote>
+<p><strong>if i were to write a book about AI useage based on how you and i work together what would it be about?</strong></p>
+</blockquote>
+<p>ChatGPT gave me a pretty good answer, which turned out to be the first problem. It said the interesting thing was not prompt tricks but the larger system around the prompt: context, evidence, iteration, tools, constraints, memory, multiple perspectives, and human judgment. It proposed pillars, a maturity model, and a title like <em>Beyond Prompting</em>. I could already see the PDF.</p>
+<p>There is a whole genre of AI advice where somebody uses the tool constantly, becomes unusually good at making it do what they want, and eventually decides that personal compatibility with a stochastic software product has qualified them to name a methodology. I was standing suspiciously close to that genre myself, so my next response was:</p>
+<blockquote>
+<p><strong>fair, its very possible my own useage of AI is fucked and should improve</strong></p>
+</blockquote>
+<p>That sentence changed the project. I did not want a book explaining why my habits were secretly brilliant. I wanted to know which parts survived contact with outside evidence, what researchers had already learned, which things I was overconfident about, and whether we were about to spend a weekend rediscovering “give the model context” and acting like we had split the atom.</p>
+<p><em>I use AI constantly. I think I have gotten pretty good at it. Which parts of what I am doing are actually any good?</em> That gave us permission to use my workflow as a specimen instead of a success story. If something I liked turned out to be dumb, good. If somebody else had already solved a problem we were congratulating ourselves for noticing, I wanted that in the record too.</p>
+<p>The first research pass made the original answer worse in the useful way. AI could produce large gains on one task and a loss on an adjacent one. Experienced developers could expect and perceive a speedup while recorded completion times showed a slowdown. Large context windows did not guarantee reliable use of everything inside them. And the deeper we looked, the less convincing <em>human + AI</em> became as a description of one stable way of working.</p>
+<p>So we revised the answer. That is where the five verbs came from:</p>
+<blockquote>
+<p><strong>Choose → Ground → Collaborate → Verify → Compound</strong></p>
+</blockquote>
+<p>Remember, we'd already done the research pass. This was the <strong>fixed</strong> answer. <em>Choose</em> dealt with the fact that AI performance was uneven. <em>Ground</em> meant giving it useful information, which was already proving considerably harder than giving it lots of information. <em>Collaborate</em> sounded like the way I worked, going back and forth with these things all day. <em>Verify</em> was in there because I kept getting beautifully formatted wrong answers. <em>Compound</em> addressed a problem I already had. How do you stop relearning the same context, decisions, corrections, and failures every Tuesday?</p>
+<p>Five words and one arrow chain. It was annoyingly good, so we built a repository around it.</p>
+<h3 id="the-conversation-grew-an-exoskeleton">The conversation grew an exoskeleton</h3>
+<p>The private GitHub repo began as a second brain. The ChatGPT Project could hold conversations and a curated set of documents, but the work was already threatening to become larger than any one chat could reliably carry. I wanted a place to version the manuscript, preserve sources and decisions, keep consequential failures somewhere durable, and eventually make enough of the process public that a reader could inspect how the thing had been made.</p>
+<p>I did not want the final disclosure to be “AI was used in the preparation of this document”, which tells you almost nothing. I wanted somebody to be able to inspect the commits, rejected ideas, reviews, sources, experiments, changes of mind, and places where either the AI or I had confidently done something stupid. The book could tell you what survived; the repo could show you the bodies.</p>
+<p>I also gave the project a tonal reference that had very little to do with modern AI publishing. I grew up liking old hacker and phreak zines: ugly text files, bad ASCII art, juvenile jokes, and articles that nevertheless respected the reader enough to show the mechanism. That was closer to what I wanted than a corporate whitepaper: technical when precision matters, informal when it does not, skeptical of bullshit, willing to implicate itself, and useful enough that somebody else can open the hood.</p>
+<p>The repository grew fast. Sources became separate from the evidence we extracted from them. Evidence became separate from the larger claims we were willing to make. Decisions got their own records. Losing arguments stayed in there too. Over the weekend those records helped us narrow claims, preserve invalid runs, question the value of another AI reviewer, and stop a bad migration before it touched the source files. One of the casualties was the five-verb framework itself.</p>
+<p><strong>We killed the answer we already thought we had fixed.</strong></p>
+<figure id="fig-01" aria-label="Figure 01. The weekend timeline">
+<input type="checkbox" id="zoom-01" class="check zoom" aria-label="Enlarge figure 01">
+<div class="art" tabindex="0" role="region" aria-label="The weekend timeline"><img width="960" height="1090" src="outlined/01-weekend-timeline.svg" alt="A weekend, not months. Selected project milestones in Eastern time, not to scale. September 4, 2026: repository initialized at 23:18. September 5: early evidence and integrity work, five-verb framework retired at 17:57. September 6: Brain Swap at 11:21–11:37, migration dry run at 12:57, framework-blind experiment merged at 17:50 and omitted evidence intake at 19:09. September 7–11: manuscript rejection, reconstruction and new drafts. December 13–14: V5 accepted and publication repairs prepared. December 15: John approved V6.2 and the front cover. Calendar span is not measured human work time."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>September 4–6</dt><dd>The repository began on Friday at 23:18 Eastern. The five-stage sequence was retired on Saturday at 17:57. On Sunday came the handoff at 11:21–11:37, migration audit at 12:57, experiment merge at 17:50 and evidence intake at 19:09.</dd><dt>September 7–11</dt><dd>John rejected V2. Reconstruction of the investigation began.</dd><dt>December 13–15</dt><dd>John accepted V5, then approved V6.2 and the cover on December 15. These dates show elapsed time, not hours of labor.</dd></dl></details><label for="zoom-01"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><h3 id="i-was-not-sitting-there-operating-a-research-protocol">I was not sitting there operating a research protocol</h3>
+<p>If you read the finished repository without the conversations that produced it, you can get a very flattering and very wrong impression of me. The repo contains claim ledgers, decision records, frozen review packets, experiment manifests, source-state audits, exact software checks, and enough formal vocabulary to make it look as if I sat down Friday night and said:</p>
+<blockquote>
+<p>First, I shall freeze a bounded research question and define its falsification conditions.</p>
+</blockquote>
+<p>I did not. I chatted with ChatGPT. I would ask what we should do next, throw it a paper, say something smelled wrong, ask whether we were rebuilding shit somebody else had already made, complain about using up my Codex allowance on work ChatGPT could do itself, or paste back the result of a local command.</p>
+<p>Then the ChatGPT session would disappear into tools for a while. It might inspect GitHub, compare current state with a handoff, edit files, open or merge work, design a test, check whether a claim actually had the support we thought it did, or stop because the next step required my local machine. When local work was needed, it gave me a bounded command or a prompt for Astra, the GPT-6 Astra model running in the Codex extension for VS Code. I ran it and brought back the receipt. The orchestrator then decided what that result changed.</p>
+<p>I eventually named the giant project-level ChatGPT conversations <strong>ADAM 1</strong>, <strong>ADAM 2</strong>, and <strong>ADAM 3</strong> so I could tell them apart.</p>
+<p>When I say <strong>I</strong>, the observation, mistake, preference, or decision was mine. <strong>ADAM</strong> means I can attribute an action to the orchestrator. <strong>We</strong> is the irritating middle category where the result genuinely emerged from the interaction.</p>
+<p>When there's any doubt, I want you to be able to ask four questions. <strong>Who noticed the problem? Who broke it into pieces? Who did each piece? Who decided what the result meant?</strong></p>
+<p>The studies in this book tell you what researchers found under particular conditions. The conversations and the repository tell you what happened here. Something weird happening between me and ADAM can illustrate a problem. It takes considerably more evidence to tell you it's going to happen to you.</p>
+<p>AI helped research a book about working with AI, build checks around that research, review the prose, and reconstruct the conversations after I rejected an AI-written manuscript for misrepresenting the AI-assisted process.</p>
+<p>Good luck writing a disclosure paragraph that clears that up.</p>
+<p>So let me show you what happened.</p>
+<hr>
+<h1 id="1-the-turn-was-bigger-than-the-message">1. The turn was bigger than the message</h1>
+<p>If I showed you one of my prompts and one of ADAM's answers, how much of the work would you be looking at?</p>
+<p>A lot of the time I would type something offensively small like:</p>
+<blockquote>
+<p><strong>Okay my dude, take a wheel</strong></p>
+</blockquote>
+<p>and then nothing visible would happen for a while. Behind the answer box, the orchestrator might inspect GitHub, check issues, compare current state with a handoff, edit files, open or merge work, decide what dependency came next, and only then return with a response explaining what it had already done.</p>
+<p>In that particular episode, ADAM 2 finished a review of prior work, merged the pull request, closed the issue, opened a branch to fix how we tracked sources, and revised a proposal. Then it stopped. The next job needed my local checkout.</p>
+<p>My visible contribution to that interval was twenty-six characters of management wisdom.</p>
+<p>I can tell you who typed the message. To tell you who decided what to do next, you need the message <em>before</em> it. ADAM 2 had already laid out the next job and explained when it would need me again. I gave it the go-ahead. Hang on to that distinction. We'll come back to the job in Chapter 7.</p>
+<figure id="fig-02" aria-label="Figure 02. The working loop">
+<input type="checkbox" id="zoom-02" class="check zoom" aria-label="Enlarge figure 02">
+<div class="art" tabindex="0" role="region" aria-label="The working loop"><img width="960" height="1160" src="outlined/02-orchestrator-loop.svg" alt="The actual working loop. A descriptive reconstruction of ADAM 1–3. John steers the work; ADAM reads current Git state and decomposes the task. ADAM either works directly with tools or routes local work through John to Astra in Codex, with John returning the receipt. ADAM interprets the result and records a change or explicit no-change in Git. John can accept, reject, or redirect; the next turn repeats the interaction. This is not a prescribed methodology."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>John</dt><dd>Asks a question, sets a constraint, makes a correction or brings back a result.</dd><dt>ADAM</dt><dd>Checks the current Git record and breaks down the task. It can work directly or give John a job for Astra to run locally.</dd><dt>The next turn</dt><dd>ADAM interprets the result. Git records what changed or why it stayed the same. John can accept, reject or redirect the work.</dd></dl></details><label for="zoom-02"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><h2 id="the-finished-repository-makes-the-human-look-much-more-methodical">The finished repository makes the human look much more methodical</h2>
+<p>A decision record has context, alternatives, evidence, caveats, reconsideration triggers, and review history. An experiment has a question, controls, validity rules, success conditions, kill conditions, and a run receipt. Once those artifacts exist, it is easy to read history backward and imagine somebody conceived the whole apparatus in that language.</p>
+<p>Usually I didn't. My side of the interaction sounded more like <em>this seems wrong</em>, <em>are we rebuilding shit somebody already made?</em>, <em>why are we paying for this?</em>, or <em>what the fuck did we actually learn?</em> Some of those interruptions changed the direction of the work. Some were late. Some were wrong.</p>
+<p>One of the clearest examples came from our early adversarial-review work. We were comparing supposedly blind and informed AI reviews by copying frozen packets into fresh ChatGPT windows. I eventually asked how much of that setup we controlled. A fresh product window still had things we could not see or reproduce from the pasted packet alone. So I suggested moving the review into the API, where we could at least record exactly what <strong>we</strong> supplied and how the call was configured.</p>
+<p>That is what the API experiment bought us. We could freeze the packet, log the model and reasoning settings, preserve raw outputs, and know much more precisely what entered each reviewer call. It made the review setup cleaner and easier to inspect.</p>
+<p>It did <strong>not</strong> make the reviewers independent. Two cleanly separated calls can still share the same model family's habits, training influences, easiest-to-notice criticisms, or blind spots. The API gave us a better receipt for the review condition. It did not give the second reviewer a different brain.</p>
+<p>The prior-art audit began similarly. We had become very good at building machinery around sources, review, and provenance when I finally asked the engineering question that should usually come before more architecture: <strong>has somebody already built this shit?</strong> That casual question became a bounded search across adjacent systems and research practices. I did not design the search protocol; I changed what ADAM thought the next problem was.</p>
+<h2 id="short-prompts-were-not-small-tasks">Short prompts were not small tasks</h2>
+<p>The ADAM 2 export is sequential enough to quantify the shape of this without pretending word count equals intellectual contribution. Across 32 human-to-ADAM turn pairs, the median human turn was 58 words and the median visible ADAM response was 757 words. Twelve of the 32 human turns were 25 words or fewer; several were things like <code>Great! Now what?</code>, <code>Sounds good, please continue</code>, and <code>nice lets keep going!</code>.</p>
+<p>ADAM 3 showed the same basic shape. Across 36 visible human-to-ADAM pairs, the median human turn was 37.5 words and the median visible ADAM response was 566 words; fourteen human turns were 25 words or fewer. ADAM 1 is messier to treat as a simple sequence because its export history has ordering and coverage problems, so I am not pretending all three chats can be dropped into one clean chart without qualification.</p>
+<figure id="fig-03" aria-label="Figure 03. Short prompts, long replies">
+<input type="checkbox" id="zoom-03" class="check zoom" aria-label="Enlarge figure 03">
+<div class="art" tabindex="0" role="region" aria-label="Short prompts, long replies"><img width="960" height="919" src="outlined/04-turn-shapes.svg" alt="Short prompts, long replies. Human prompts and ADAM replies on one word-count scale. Across 32 pairs in ADAM 2 the medians were 58 and 757 words. Across 36 pairs in ADAM 3 the medians were 37.5 and 566. Gaps and out-of-order messages keep ADAM 1 out of the comparison."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>ADAM 2</dt><dd>In 32 pairs the median prompt was 58 words and the median reply was 757. Twelve prompts were 25 words or fewer.</dd><dt>ADAM 3</dt><dd>In 36 pairs the medians were 37.5 and 566 words. Fourteen prompts were 25 words or fewer.</dd><dt>ADAM 1</dt><dd>Gaps and ordering issues limit comparisons. Word counts do not measure intellectual effort.</dd></dl></details><label for="zoom-03"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><p>A rough coding of ADAM 2 put 13 of my 32 turns in “returning a local/execution receipt” and seven in “continue/delegate/approve.” Those are one person's judgments about what the messages were doing. Try estimating my share of the thinking from them. Do I get more credit for pasting a page of terminal output than I do for asking why the hell we're running it?</p>
+<p>The API example gives you some idea how slippery that arithmetic gets. I raised the problem with the review setup. ADAM designed the experiment. A local worker could execute it, I could return the result, and ADAM could decide what changed. I could still reject the interpretation afterward.</p>
+<h2 id="sometimes-my-highest-value-contribution-was-being-annoying">Sometimes my highest-value contribution was being annoying</h2>
+<p>The API-harness debugging episode is the purest example. We wanted to validate the controlled-review harness, but the API kept throwing bare 400 errors. ADAM isolated SDK behavior, endpoint behavior, model IDs, request shapes, service tiers, environment variables, project routing, raw HTTPS, and other increasingly credible suspects. Local tooling built diagnostics; I ran them; we generated a respectable little pile of failure receipts.</p>
+<p>Then I wrote:</p>
+<blockquote>
+<p><strong>so embarrassingly, it was me that fucked the pooch, i couldnt paste my api key with ctrl+v so i tried right click instead lol</strong></p>
+</blockquote>
+<p>I had entered the key wrong.</p>
+<p>The operator was embarrassed. The useful question for the next run was which of those diagnostics were worth keeping after I learned how to paste.</p>
+<p>The trouble with knowing what a check tells you came up in less funny places. A review could correctly identify a manuscript defect without the edit fixing it. A paper could exist in the repository without being active in the synthesis that needed it. A handoff could summarize yesterday accurately and still be stale today. A test could pass while testing the wrong property.</p>
+<h2 id="the-human-could-reject-the-decomposition-too">The human could reject the decomposition too</h2>
+<p>ADAM would sometimes build a beautiful formal object and I would respond, approximately, <strong>what the fuck are you talking about?</strong> Late in the weekend I asked it to explain what had happened, what we had learned, what had changed, what was left, and what came next because the repository had become more legible to a validator than the investigation had become to me.</p>
+<p>In V2 I finally had a sentence I could put my finger on.</p>
+<blockquote>
+<p><strong>Then we spent months trying to prove it.</strong></p>
+</blockquote>
+<p>The core investigation had taken a weekend. That was a plain chronology error. The more subtle problem sat in its tidy account of how the project unfolded:</p>
+<blockquote>
+<p><strong>Because AI was helping build the argument, we created ways for the argument to lose</strong></p>
+</blockquote>
+<p>V2 openly acknowledged that AI had helped research, critique, code, and write the work. It even defined <em>we</em> as the mixed human/model process. But that disclosure did not tell you who had turned a vague concern into a protocol, or how much of the formal sequence only became visible afterward. In that earlier delegation episode, I supplied the go-ahead; ADAM chose and broke down the next work. Reading the finished records backward made my role look much more methodical than it had been.</p>
+<p>I rejected that account. Human oversight in this project often looked less like approving every step and more like periodically saying: <strong>No. That is not what happened. That is not what I meant. That is not worth the cost. That is not understandable. That is not actually fixed.</strong></p>
+<p>Sparse oversight can miss things. Ours did. It is still a more accurate description than pretending I was the meticulous protocol operator the repository makes me look like.</p>
+<p>In a single stretch of work I could go from setting the direction, to carrying messages between two machines, to being the guy who threw out the result. Look at just one of those turns and you can tell three completely different stories about who's running this thing.</p>
+<p>That's why I want the turns on either side of the prompt.</p>
+<hr>
+<h1 id="2-another-ai-is-not-another-line-of-defense">2. Another AI is not another line of defense</h1>
+<p>The first time we tried to make the project more trustworthy, we did the obvious thing: we asked another AI to review it. If one model can make a mistake, have a second model check the first one. Use a fresh chat if you are feeling rigorous; use a different model if you are feeling fancy; put three agents in a room and call it a council if you are feeling ceremonial.</p>
+<p>What do I get for the second call? Ideally, a mistake the first one missed. We were using AI critics to review AI-produced claims about AI-assisted work, so I had a fairly immediate interest in the answer.</p>
+<h2 id="a-cleaner-execution-environment-did-not-create-independence">A cleaner execution environment did not create independence</h2>
+<p>The API comparison gave us a result we could inspect. We ran ten reviews of the same claim with one model configuration, recorded as GPT-5.6 Sol/high: five received the evidence packet alone, and five also received the project's explanation of its reasoning. All ten recommended revision. In the recorded coding, eight criticisms appeared in every response.</p>
+<p>Extra context changed some of what they criticized. All five informed reviews objected to treating our working principles as additional empirical evidence; none of the blind reviews did. The extra material gave the reviewer something else to inspect. That was useful without establishing that we had created an independent judge.</p>
+<p>We had one task and one adjudicator's coding. Nobody independently replicated that coding. We could compare what the reviews said. Which condition was more accurate, and how often the reviewers made the same errors, were still open questions.</p>
+<p>The research gave us concrete reasons to keep that boundary. Xu and colleagues tested self-evaluation and self-refinement across six LLMs and found that models tended to favor their own generations; self-refinement could improve fluency and understandability while amplifying self-bias, without necessarily improving the intended task metric (Xu et al., 2024). Zhang and colleagues, evaluating several multi-agent-debate methods across multiple benchmarks and foundation models, found that more agents and more inference did not reliably beat strong simpler baselines (Zhang et al., 2025).</p>
+<p>I had a much better reason to use another reviewer if I could explain what the last one was likely to miss.</p>
+<h2 id="a-test-can-be-perfectly-objective-and-still-be-incomplete">A test can be perfectly objective and still be incomplete</h2>
+<p>Software gave us a cleaner version of the same lesson. I like exact tests because they are cheap, repeatable, and refreshingly uninterested in whether the prose around them sounds confident. JSON either parses or it does not. A hash either matches the bytes or it does not. A unit test either sees the behavior it was written to see or it does not.</p>
+<p>The catch is in that last sentence.</p>
+<p>UTBoost's audit of the SWE-Bench coding benchmark identified 36 task instances with insufficient tests. After improving both test coverage and the parser that interpreted test logs, the researchers identified a combined 345 erroneous patch results previously marked as passing across SWE-Bench Lite and Verified (Yu et al., 2025). Some tests missed the behavior that mattered; elsewhere the evaluation pipeline misread the results. Neither problem required a hallucinating test.</p>
+<p>That is a useful mental model for the rest of the book. A citation checker can verify that a citation exists without telling you whether the paper supports the sentence. A source hash can prove which bytes were reviewed without proving we interpreted them fairly. A human editor can verify that every reviewer comment received an edit and still fail to notice that the revised manuscript is boring as shit.</p>
+<p>For a manuscript, I can give one reader the book and see what story they think it tells. I can give somebody else the records and ask them to check that story. Those are two different jobs. A second reader doing the first job might be useful too. I'd like to know which one I'm buying.</p>
+<hr>
+<h1 id="3-git-knew-more-than-the-handoff">3. Git knew more than the handoff</h1>
+<p>On Sunday we had to replace the ChatGPT conversation running the project.</p>
+<p>I called the handoff <strong>Brain Swap</strong> because apparently “new orchestrator session” was not dramatic enough for me. ADAM 2 opened with:</p>
+<blockquote>
+<p><strong>Brain swapped. I checked Git before trusting the handoff, and the handoff was already slightly stale.</strong></p>
+</blockquote>
+<p>The handoff was not garbage. It described the active research lane, what had been decided, and what was supposed to happen next. But it froze a view of the project while the project kept moving. By the time ADAM 2 arrived, Git already contained newer controlled-review results and a branch state beyond the handoff's checkpoint. The successor did the boring correct thing: it read the current repository before obeying the summary.</p>
+<p>There was an uglier reason not to treat the chat tail as durable state. When one of these giant sessions hit ChatGPT's practical message limit, the interface could start complaining that I needed a new chat while still appearing to accept a few more messages. After leaving and reopening the session, some of that visible tail could disappear from the export. Those last turns were exactly where we were trying to explain how the next ADAM should take over. I cannot mechanically prove the exact missing-message count for every session, but I saw enough of the behavior to stop trusting the cliff. The operational lesson was simple: commit consequential state <strong>before</strong> the session is dying, not in the last gasps after it tells you to move.</p>
+<p>Then I found the other half of the problem. ADAM 2 had recovered what the project <strong>contained</strong> but still did not completely understand how we were supposed to work: when it should operate directly, when I should run something locally, when a task justified using the Codex allowance, and which outputs should not be treated as independent evidence merely because another model touched them. I had to restore that operating context conversationally.</p>
+<p>Brain Swap exposed two different state problems at once. Git could answer <strong>What has happened?</strong> It could not, by itself, fully answer <strong>What matters for this task right now?</strong> or <strong>How are we supposed to work together?</strong></p>
+<figure id="fig-04" aria-label="Figure 04. What the handoff missed">
+<input type="checkbox" id="zoom-04" class="check zoom" aria-label="Enlarge figure 04">
+<div class="art" tabindex="0" role="region" aria-label="What the handoff missed"><img width="960" height="1073" src="outlined/05-stale-handoff.svg" alt="What the handoff missed. During Brain Swap on September 6, ADAM 2 found newer review results in Git than the handoff described. ADAM 2 assessed the results and revised the decision. John still had to explain who should run local work."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>11:21</dt><dd>The project saved review results after the first chat had described the next step.</dd><dt>11:33</dt><dd>ADAM 2 checked the newer Git record and assessed the findings.</dd><dt>11:37</dt><dd>ADAM 2 revised and accepted DEC-0011. John still had to explain the division of local work. All times are Eastern, September 6.</dd></dl></details><label for="zoom-04"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><h2 id="context-is-doing-too-much-work-as-a-word">Context is doing too much work as a word</h2>
+<p>AI people use <em>context</em> the way normal people use <em>stuff</em>: prompt context, long context, retrieved context, memory context, project context, agent context, context engineering. In this project I eventually needed at least three separate questions: <strong>what state exists, what state is active for this task, and what happens when active state conflicts?</strong></p>
+<p>Research on long-context use and persistent memory made those distinctions less philosophical. Liu and colleagues found that model performance on several long-context tasks changed depending on where relevant information appeared in the input (Liu et al., 2024). The exact curves belong to the models they tested, but the basic warning is durable: accepting a huge context window is not the same thing as using every part of it equally well.</p>
+<p>STALE tested a different failure. It created conflict scenarios where newer observations invalidated older information and then asked downstream questions that depended on the update. Evaluated memory systems could retrieve newer evidence and still continue to accept stale premises (Chao et al., 2026). Finding the update and letting the update win are different operations.</p>
+<p>That was exactly the kind of distinction Brain Swap had made visible in ordinary project work. A summary can exist. The repository can contain newer state. The system can retrieve both. Something still has to decide which one controls what happens next.</p>
+<h2 id="the-paper-that-was-already-there">The paper that was already there</h2>
+<p>A later framework-blind discovery run surfaced a software-developer paper by Cui and colleagues. We checked the repository and found that the paper already had a source record. The file existed, but it had not moved into the reviewed-evidence path that controlled the relevant synthesis.</p>
+<p>Cui and colleagues reported three randomized company field experiments with 4,867 developers. Their pooled analysis found a positive completed-task effect among developers using the AI tool, with noisy experiment-level results and larger adoption/gains among less-experienced developers in that setting (Cui et al., 2026). It mattered to us because it pushed against any temptation to turn the slowdown among experienced developers in Chapter 6 into “AI slows developers”.</p>
+<p>The embarrassing part was that our search for papers we'd missed had found one <em>in our own repository</em>.</p>
+<p>When somebody now says “the AI had the information”, I want to know what that means. Was it available? Retrieved? Current? Allowed to outrank stale state? Had it even entered the part of the workflow whose decisions were supposed to depend on it? Those are different failure modes, and calling all of them “context failure” hides what you need to fix.</p>
+<p>For persistent AI-assisted work, the practical question is not just what information can be stored. It is <strong>which state is allowed to control the next decision</strong>.</p>
+<hr>
+<h1 id="4-human--ai-is-not-one-treatment">4. Human + AI is not one treatment</h1>
+<p>At some point during the weekend I gave ADAM one of the most important practical constraints in the project:</p>
+<blockquote>
+<p><strong>lets make sure we only use astra when we need to (i gotta pay to use it :'( )</strong></p>
+</blockquote>
+<p>Astra was useful. It had access to my local checkout, private files, hashes, scripts, credentials, and mechanical work the chat could not perform. Using it for work ADAM could do directly consumed part of my included Codex allowance. So the configuration changed: ADAM kept GitHub-side reasoning, sequencing, and safe edits whenever it could; Astra became the local hands for work that genuinely required local or private execution; I became the bridge when the environments could not talk directly.</p>
+<p>I had a limited allowance and two tools capable of doing some of the same work. That was enough to change who did what.</p>
+<h2 id="the-plus-sign-hides-the-system">The plus sign hides the system</h2>
+<p>Look at the plus sign in <em>human + AI</em>. That's where somebody has stuffed the entire job description.</p>
+<p>Maybe the AI writes and the human edits. Maybe the human writes and the AI critiques. Maybe the model only ranks cases and sends the uncertain ones to a person. Maybe it retrieves evidence, proposes options, automates the easy cases, or does most of the task and asks for help only when something goes sideways. Those are different systems hiding behind the same plus sign.</p>
+<p>It is a little like reporting an experiment as <strong>person + vehicle</strong>. The result probably depends on whether the vehicle is a bicycle, a forklift, or a city bus, and whether the person is driving it or standing in front of it.</p>
+<p>Two later additions helped explain the problem. Vaccaro's meta-analysis entered the reviewed collection after the framework's retirement on September 5; Randazzo's study entered during the September 11 manuscript revision. They sharpened the explanation of a decision we had already made.</p>
+<p>In a working paper, Randazzo and colleagues examined how 244 Boston Consulting Group (BCG) consultants used generative AI across a problem-solving workflow. What could all be described loosely as “human in the loop” broke into three observed modes: tightly interwoven <strong>Cyborgs</strong>, human-directed <strong>Centaurs</strong>, and more heavily delegated <strong>Self-Automators</strong>. Their useful distinction was not the cute names. It was who decided <strong>what</strong> needed to be done and who decided <strong>how</strong> it got done (Randazzo et al., 2025). One label, different divisions of authority. The Jagged Frontier paper discussed in Chapter 6 points to this related qualitative work; I am using it to explain the workflow, not as a second independent test of productivity.</p>
+<p>Vaccaro, Almaatouq, and Malone gave us another distinction that helped clean this up. Their meta-analysis separated <strong>augmentation</strong>, where the human does better with AI than without it, from <strong>synergy</strong>, where the human+AI combination beats whichever standalone actor was already better (Vaccaro et al., 2024). Across the literature they reviewed, human+AI combinations improved on humans alone on average, but the pooled comparison against the better standalone actor was negative. Those are different success criteria.</p>
+<p>The radiology evidence made the integration problem concrete. Agarwal and colleagues recruited 227 professional radiologists. On the study's classification measure, AI alone outperformed most of the radiologists, yet displaying its predictions did not improve average diagnostic quality against the expert-derived standard. Under the study's estimated environment, selectively assigning cases to humans, AI, or assisted humans could outperform routinely showing AI predictions to everyone (Agarwal et al., 2023/2026).</p>
+<p>Getting a good prediction and figuring out when to put it in front of somebody are two separate problems.</p>
+<p>At Procter &amp; Gamble, researchers tried changing the size of the team. In the April 2025 working paper on the Cybernetic Teammate experiment, 776 professionals tackled product-innovation challenges alone or in pairs, with or without AI. Individuals with AI produced solutions comparable in quality to those of two-person teams without it (Dell'Acqua et al., 2025). Here the interesting comparison was between two ways of staffing the same task.</p>
+<p>That was the problem with two of my five verbs. <em>Choose</em> was supposed to settle who should do what. <em>Collaborate</em> described one possible answer. So did delegation, routing an uncertain case to a person, or leaving the AI out of it entirely.</p>
+<p><strong>Who should do this part, under this setup, for the outcome we care about?</strong> Useful question. Bad box.</p>
+<hr>
+<h1 id="5-we-fired-the-framework">5. We fired the framework</h1>
+<p>By Saturday evening, September 5, I could still make a perfectly sensible case for every verb on the diagram. Decide where AI belongs, give it useful information, figure out how to work with it, check the result, and hang on to what you learn. I'd give somebody that advice today.</p>
+<p>The part I couldn't defend was the drawing. <strong>Five jobs of equal standing, in that order.</strong> That evening the project formally retired the sequence as its organizing model.</p>
+<h2 id="the-boxes-started-stealing-each-others-jobs">The boxes started stealing each other's jobs</h2>
+<p><em>Collaborate</em> was already leaking into allocation. <em>Ground</em> sounded like something you did before work began, but persistent memory, stale assumptions, source updates, supersession, and handoffs kept happening after the work started because time continued to exist. <em>Compound</em> had absorbed durable state, learning, feedback, persistence, and whatever else sounded like “make the next round better”. By the time we were supposed to get to <em>Verify</em>, we'd have already checked the sources and the review packet.</p>
+<p>An early reviewer had asked what it would take for us to give up on the framework. ADAM 1 wrote down explicit <strong>kill criteria</strong>. I am very glad those existed, because you can keep a framework alive almost indefinitely with a decent vocabulary. “Collaborate includes delegation.” “Ground includes long-term memory.” “Verify includes deployment measurement.” “Compound includes whatever we forgot.” Keep doing that and the framework eventually explains the entire observable universe.</p>
+<p>Here was one way the whole thing could lose.</p>
+<blockquote>
+<p><strong>A simpler model explains the evidence just as well.</strong></p>
+</blockquote>
+<p>The project's own assessment found it could explain just as much with fewer boxes. Put collaboration under allocation. Separate remembering something from changing what you do in response to it. A critic got the same frozen evidence and claims without seeing the project's proposed replacement. It also recommended retiring the sequence.</p>
+<p>The two reviews shared a packet. If we'd stacked the deck when we picked the evidence, both reviewers could have been looking at the same lousy hand.</p>
+<p><strong>We fired the org chart. The employees stayed.</strong></p>
+<figure id="fig-05" aria-label="Figure 05. What broke the sequence?">
+<input type="checkbox" id="zoom-05" class="check zoom" aria-label="Enlarge figure 05">
+<div class="art" tabindex="0" role="region" aria-label="What broke the sequence?"><img width="960" height="1040" src="outlined/06-framework-death.svg" alt="What broke the sequence? On September 5 the project retired a five-stage sequence. Collaboration was one choice about how to allocate work. Grounding and compounding both involved keeping information current. Compounding also covered feedback. Verification happened throughout the work."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>Choose and Collaborate</dt><dd>Collaboration was one way to divide up a task.</dd><dt>Ground and Compound</dt><dd>Both dealt with information that has to stay current.</dd><dt>Compound</dt><dd>Keeping a result and deciding what to change were different jobs.</dd><dt>Verify</dt><dd>The project checked sources, prompts and claims at different times. The September 5 decision retired the sequence and left its successor open.</dd></dl></details><label for="zoom-05"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><h2 id="a-replacement-was-already-waiting">A replacement was already waiting</h2>
+<p>There were already applicants for the vacancy. The project had a four-part candidate, <em>Allocate / State / Evaluate / Adapt</em>. The critic came up with something closer to <em>Allocate / Condition / Evaluate</em>.</p>
+<p>The decision record kept four problems open. Who gets the work? What information guides it? How do we check the result? What do we measure and change once it's in use? It left the job of organizing the book vacant.</p>
+<p>I could pick a new diagram later. First I wanted to know how much of the old one we'd baked into the evidence.</p>
+<h2 id="we-attacked-the-evidence-organization-next">We attacked the evidence organization next</h2>
+<p>A critic can object to the way you've read a paper. It's a hell of a lot harder to object to a paper you never got to see. What had the five verbs led us to look for in the first place?</p>
+<p>That became the <strong>framework-blind experiment</strong>. One condition asked what structure emerged from our reviewed evidence collection when the model was not shown the five verbs, any proposed replacement map, current claim names, or our earlier framework autopsy. A second condition started from the research question and searched outward for relevant literature the reviewed collection might have missed.</p>
+<p>The clustering condition received 98 reviewed evidence records mapped into 73 pseudonymous source families. They covered empirical findings as well as technical frameworks, standards, documentation and limitations. One source could supply several records; this was not a collection of 98 separate papers or independent experiments. It produced fifteen clusters, ten cross-cutting relationships, six forced-fit warnings, no orphaned records, and an <em>ambiguous</em> judgment on whether one compact top-level map was warranted. In other words, it did not regenerate our five verbs, but it also did not hand us a superior three-box truth machine.</p>
+<p>That is one of my favorite results because it is commercially useless. The evidence appeared layered and cross-cutting; several organizations were defensible; there was no new diagram for free.</p>
+<p>The discovery condition hurt more. It surfaced relevant studies outside the reviewed collection. In a separate follow-up, ADAM 2 checked candidates against primary or first-party material and added evidence on learning, group outcomes, combinations of people and AI, interface design, and organizational effects. I brought back the local review results. ADAM 2 judged which claims needed to change. Some of the additions were strong positive results that kept the project from becoming an anti-AI scrapbook.</p>
+<p>Two new claim boundaries eventually became necessary: <strong>better assisted performance does not by itself establish better later unaided performance</strong>, and <strong>individual or local gains do not by themselves establish collective or organizational improvement</strong>.</p>
+<p>I could have put the verbs on the cover and written a chapter about each one. I'd have had a hell of a time deciding where to put the kid who got better grades with AI and then did worse on the exam.</p>
+<p>If I were doing this again, I would use an early framework as a <strong>searchlight, not a constitution</strong>. Let it help you notice things, give it conditions under which it loses, and make sure the evidence can survive after the organizing diagram dies.</p>
+<hr>
+<h1 id="6-better-at-what-exactly">6. Better at what, exactly?</h1>
+<p>ADAM could get me a new draft of this book faster than I could read the old one. If you wanted to demonstrate an impressive productivity gain, I'd suggest timing the part where ADAM writes.</p>
+<p>Now start the clock in the same place and stop it when I'm willing to put my name on the book.</p>
+<p>I wish I'd timed that one.</p>
+<p>I kept running into versions of that problem in the papers. You could change the answer just by moving the finish line. In one study all you had to do was wait for the exam.</p>
+<h2 id="then-the-assistance-went-away">Then the assistance went away</h2>
+<p>Bastani and colleagues ran a field experiment with nearly 1,000 high-school mathematics students, randomly assigning classrooms to different conditions. During practice, a standard GPT-4-based system improved grades by 48% relative to control, while a GPT-4 tutor supplied with teacher-designed hints and safeguards improved practice grades by 127% (Bastani et al., 2025).</p>
+<p>Stop there and you've got a hell of a slide for the school board.</p>
+<p>On the later exam the students worked without AI. The unrestricted-GPT group scored 17% worse than control. The guardrailed tutor largely removed that disadvantage. The researchers found no statistically significant gain over control on the exam for the tutor group.</p>
+<p>If I'm picking a tool to help somebody study, the number I'm most interested in is the one from the day they can't use it.</p>
+<h2 id="what-happened-to-everybody-elses-story">What happened to everybody else's story?</h2>
+<p>Doshi and Hauser ran an experiment with 293 writers and 600 separate evaluators. Writers with access to GPT-4-generated story ideas produced stories that received higher average ratings on several creativity-related dimensions, especially among writers with lower baseline creativity scores. At the same time, the AI-assisted stories were more similar to one another than the human-only stories (Doshi &amp; Hauser, 2024).</p>
+<p>You can prefer the story in front of you and still wish the next one were a little less like it. You'd have a hard time spotting that second effect if you only ever graded one writer at a time.</p>
+<p>The same mistake shows up when people move from a task result to an organizational claim. Evidence that one person completed one kind of task faster does not, by itself, tell you what happened to review burden, coordination, downstream maintenance, or total organizational output. The local result may still be excellent. It just has not answered the larger question yet.</p>
+<h2 id="where-for-whom-and-compared-with-what">Where, for whom, and compared with what?</h2>
+<p>Changing the task alone can reverse the story. The Jagged Frontier experiment assigned 758 knowledge workers to conditions with or without GPT-4. On the selected inside-frontier consulting tasks, participants with AI completed 12.2% more tasks, took 25.1% less time on average, and produced higher-quality output than those without AI. On a task selected outside that frontier, AI use reduced correctness (Dell'Acqua et al., 2026).</p>
+<p>Then there are the developers who thought they were saving time. Model Evaluation &amp; Threat Research (METR) studied 16 experienced developers working through 246 real issues in repositories they knew well. With early-2025 AI tools available, tasks took 19% longer on average. The developers had expected a speedup. Afterward, they still thought they'd had one (Becker et al., 2025).</p>
+<p>Remember the Cui paper sitting in our repository? Across those company experiments the pooled result was positive for tasks completed. Finishing more tasks and taking longer on a familiar issue are different measurements, made with different people in different settings. Neither result gives you a speed estimate for your team.</p>
+<p>Even an average for a single population can hide who lost. Among 640 Kenyan entrepreneurs, Otis and colleagues found no statistically distinguishable positive average effect of an AI business assistant on revenue or profit. The results varied with prior business performance. Lower-performing entrepreneurs did worse with the tool (Otis et al., 2026).</p>
+<figure id="fig-06" aria-label="Figure 06. Better at what, exactly?">
+<input type="checkbox" id="zoom-06" class="check zoom" aria-label="Enlarge figure 06">
+<div class="art" tabindex="0" role="region" aria-label="Better at what, exactly?"><img width="960" height="1222" src="outlined/07-study-outcomes.svg" alt="Better at what, exactly? Five studies used different measures. GPT-4 users took 25.1% less time on selected consulting tasks. Developers took 19% longer on familiar issues. Against control, math practice grades rose 48% with standard GPT and 127% with the tutor. On the unaided exam, standard GPT users scored 17% lower and the tutor group had no significant gain. Displaying AI predictions did not improve average diagnostic quality. People with AI beat people alone on average but fell short of the stronger solo performer."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>Consulting</dt><dd>GPT-4 users took 25.1% less time on selected tasks. On a different task they were less likely to be right.</dd><dt>Development</dt><dd>Experienced developers using familiar repositories took 19% longer when early-2025 AI tools were available.</dd><dt>Math, standard GPT</dt><dd>Against the control group, practice grades rose 48%. Unaided exam grades fell 17%.</dd><dt>Math, GPT tutor</dt><dd>Against the same control, practice grades rose 127%. There was no statistically significant exam gain.</dd><dt>Radiology</dt><dd>In a study of 227 radiologists, displaying AI predictions did not improve average diagnostic quality.</dd><dt>People working with AI</dt><dd>On average the combination outperformed people alone but fell short of the stronger solo performer, human or AI.</dd></dl></details><label for="zoom-06"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><p>A useful result tells me who was doing the work, what help they got, what changed, what the comparison was, and how long anybody bothered to watch.</p>
+<p>Which brings me back to this book. I can give you a cost estimate for two of the model calls down to a fraction of a cent. I can't tell you how much of my Sunday I spent figuring out whether to believe them.</p>
+<hr>
+<h1 id="7-the-safeguards-needed-safeguards">7. The safeguards needed safeguards</h1>
+<p>By Sunday, the project needed rules for the rules, which should make any reasonable person suspicious.</p>
+<p>The first few were easy to justify. Keeping a source separate from a claim made it possible to correct one without silently changing the other. A frozen packet let me check what a reviewer saw. Saving the decisions that lost meant the next ADAM could tell the difference between “we tried this” and “nobody thought of it.” Software could catch a broken reference before somebody wasted an afternoon following it.</p>
+<p>Then there was the matter of the filing cabinet.</p>
+<h2 id="what-happened-after-those-twenty-six-characters">What happened after those twenty-six characters?</h2>
+<p>Remember the job ADAM 2 handed back to me in Chapter 1? By the time I gave it the go-ahead, it had already told me where it was going.</p>
+<p>Every source in the repository had a field called <code>status</code>. One possible value was <code>canonical</code>. Sounds official as hell. Try figuring out from that one word whether I have the PDF.</p>
+<p>I'd asked another ChatGPT session to look at the repository cold. It suggested splitting the field into four. Had the source been reviewed? Was the version pinned down? Did we have a copy? Was it a peer-reviewed paper, a preprint, documentation, or something else? ADAM 1 wrote up the proposal.</p>
+<p>ADAM 2 wanted a fifth. Even if I had a copy of the paper, was I allowed to give you one?</p>
+<p>ADAM 2 added rights to the proposed <strong>schema</strong>, the rules for how the information would be stored. One overloaded field had become five tidy ones.</p>
+<p>There were 77 source records in the old format. I could see how to spend the rest of my Sunday.</p>
+<p>ADAM 2 stopped there and gave me a job for Astra. Try the conversion and leave the original records alone. Programmers call this a <strong>dry run</strong>.</p>
+<p>I ran it through Astra and brought the result back. The tooling worked. The tests passed. The source files were untouched.</p>
+<p><strong>Twenty-eight of the 77 records fit. Forty-nine needed fresh judgment.</strong></p>
+<p>You might suspect the new rights field. Look at the saved results. Thirty records had an unresolved rights question. Every one of those thirty had at least one <em>other</em> unresolved field. Ignore the rights column and you're still stuck with the same forty-nine.</p>
+<p>The proposal put all five answers on the source. Take “reviewed.” Somebody might have checked a particular table in a particular PDF to support one sentence in this book. How much of the paper have they vouched for? And if a revised PDF appears tomorrow, which copy gets the checkmark? “Available” had a similar problem. A record showing that somebody saved the file in September tells you very little about whether I can open it today.</p>
+<p>The filing cabinet was prettier, but our stuff still didn't fit in the drawers. ADAM 2 changed the proposal. A second dry run tested the revised rules.</p>
+<p><strong>The software had passed. The proposal had lost.</strong></p>
+<figure id="fig-07" aria-label="Figure 07. The source migration">
+<input type="checkbox" id="zoom-07" class="check zoom" aria-label="Enlarge figure 07">
+<div class="art" tabindex="0" role="region" aria-label="The source migration"><img width="960" height="865" src="outlined/03-source-migration.svg" alt="The software passed. The proposal lost. Read-only audit of 77 source records on September 6, 2026. Twenty-eight records had proposed mappings for all five dimensions, shown as 28 solid squares. Forty-nine had at least one unresolved mapping, shown as 49 diagonally marked squares. All source files were left untouched. Even the 28 resolved proposals still required policy ratification; the test did not authorize migration."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>28 of 77</dt><dd>The dry run produced a mapping for all five fields. The mappings still needed approval.</dd><dt>49 of 77</dt><dd>At least one field needed judgment. No source files changed during the September 6 audit.</dd></dl></details><label for="zoom-07"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><h2 id="how-to-tell-a-blind-reviewer-what-its-blind-to">How to tell a blind reviewer what it's blind to</h2>
+<p>The framework-blind experiment produced my favorite example of a safeguard creating work for itself.</p>
+<p>To see what a model would make of the evidence without our framework, ADAM 2 prepared a version that hid the five verbs, the claim names, and other clues. Then it caught clues in the setup itself. One prompt told the model not to infer a hidden framework.</p>
+<p>Hell of a way to let somebody know you've hidden a framework.</p>
+<p>ADAM 2 removed the hint and tightened the masking. I brought back the local check on the revised material.</p>
+<p>The setup had other problems. One reproducibility check depended on the repository's current Git position. Make a legitimate new commit, and the historical experiment could fail because the repository had moved forward. A receipt intended to preserve history was accidentally demanding that history remain the present.</p>
+<p>One validity rule also treated “did the model return the requested JSON shape?” too much like “did the research run produce a usable result?” The clustering condition needed structured JSON; the discovery condition needed a completed search with usable source receipts. Treating both conditions identically could reject useful discovery work for the wrong reason. Beautifully formatted JSON could still contain complete nonsense.</p>
+<p>These were preflight repairs. The corrected prompts, corpus, and condition-specific validity rules were in place before the recorded live run on September 6. The results in Chapter 5 came from that run, after the corrections.</p>
+<p>If I build a machine with twelve moving parts and proudly tell you it caught eleven mistakes, you are allowed to ask how many of those mistakes existed because I built a machine with twelve moving parts.</p>
+<h2 id="green-was-another-dangerous-word">Green was another dangerous word</h2>
+<p>By then I'd suggested turning the project into an automated research tool. A small prototype in SQLite gave us a <strong>semantic ledger</strong>. That's a grand name for a way of following the connections from a source to the evidence taken from it, on to claims and decisions, and eventually into the manuscript. If a paper changed, I wanted to know which conclusions I had to reopen.</p>
+<p>The implementation had tests. They were green when ADAM 3 took over.</p>
+<p>In its first reply ADAM 3 pointed out that an exhausted run could slip into a completed state if the caller left out the reason it had stopped. In its next reply it reported another problem. A database update that was supposed to happen all at once could save the first part, fail halfway through, and leave the first part in place.</p>
+<p>Both bugs got fixed. All the earlier green checks had told us was that the software could answer the questions in the tests. Two important questions were missing.</p>
+<p>I knew the editorial version of that little green checkmark. Reviewers had complained about repetitive caveats, a formulaic AI rhythm, and a weak ending. ADAM 3 rewrote the manuscript. There was a record of the work. Then I sat down to read V2.</p>
+<p>Here's how my notes on the introduction started.</p>
+<blockquote>
+<p><strong>0. BORING</strong></p>
+</blockquote>
+<h2 id="generation-got-cheap-before-acceptance-did">Generation got cheap before acceptance did</h2>
+<p>ADAM could take that feedback and give me a new introduction in short order. It could also change a chapter, reorganize the argument, or give me a new version of the entire book faster than I could read the one it had just given me.</p>
+<p>Unfortunately, I still had to read it.</p>
+<p>It takes a while to hear a joke turn into a tic, notice where the story drags, decide how much technical explanation a reader will put up with, and figure out whether an AI has polished the life out of the prose. Some of the worst offenders read beautifully. They just weren't what happened.</p>
+<p>One of the things I'd underestimated was how much work there is in saying <em>yes</em>.</p>
+<p>I can reject a thousand words with “that is not what happened.” To accept the next thousand I might have to go back through the conversations, check a few commits, and read the chapter on either side to see if the whole thing still makes sense.</p>
+<h2 id="the-direct-api-calls-were-the-cheap-part">The direct API calls were the cheap part</h2>
+<p>The framework-blind experiment gave us one clean model-cost receipt: the two planned API calls cost about <strong>$1.48</strong> at the list prices captured at the time. Looking a little wider, my direct API usage for September 6 and 7 totaled <strong>$3.79</strong>: 191,109 input tokens and 112,312 output tokens on September 6, then 44,515 input and 24,054 output on September 7. The $1.48 experiment estimate sits within that $3.79 usage period, not on top of it. Those charges and token counts cover direct API calls only; they do not include Codex usage.</p>
+<p>I also had a <strong>$20/month ChatGPT subscription</strong>, which is a fixed account cost rather than a per-experiment charge. My Codex use came out of the daily and weekly allowances included in my plan. Additional credits would have cost extra, but I bought none for this work. Those allowances were limited enough that I repeatedly told ADAM not to burn them on work ChatGPT could already do. Adding a whole month of ChatGPT to two days of API usage gives you $23.79 and no particular reason to call that the cost of the project.</p>
+<p>Those numbers are useful precisely because they show how little of the real cost they capture.</p>
+<p>Somebody still had to prepare the evidence collection, check that the supposedly blind version was actually blind, debug the harness, read the results, decide whether the criticism mattered, inspect newly discovered studies, update evidence records, reconsider claims, rerun exact checks, keep the repository synchronized afterward, and read the manuscript again when the edits were supposedly finished. We did not measure most of that human attention prospectively.</p>
+<p>I know a lot about $1.48 worth of that weekend. I know far less about what it cost me to check the results. <strong>We measured the machine better than we measured ourselves.</strong></p>
+<p>If I repeated the project, I would measure human setup, review, interpretation, maintenance, and recovery time as the work happened. A cheap model call wrapped in two hours of careful human checking is not a two-dollar workflow.</p>
+<figure id="fig-08" aria-label="Figure 08. What we measured">
+<input type="checkbox" id="zoom-08" class="check zoom" aria-label="Enlarge figure 08">
+<div class="art" tabindex="0" role="region" aria-label="What we measured"><img width="960" height="1077" src="outlined/08-measured-vs-not.svg" alt="What we measured. What we didn’t. The reported $3.79 in direct API usage on September 6 and 7 included an estimated $1.48 for two experiment calls. The $20 monthly plan was separate. The project did not track total human time or establish an overall return."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>$3.79</dt><dd>John’s reported September 6–7 API usage covered 235,624 input tokens and 136,366 output tokens.</dd><dt>$1.48</dt><dd>Estimated list price of the two planned calls within that usage period.</dd><dt>$20 per month</dt><dd>Separate ChatGPT subscription including a limited Codex allowance. John bought no extra credits.</dd><dt>Unknown</dt><dd>Total human time spent setting up, checking, interpreting and fixing the work.</dd></dl></details><label for="zoom-08"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><h2 id="what-earned-its-place">What earned its place</h2>
+<p>By then I was much less interested in maximum rigor than in <strong>proportional rigor</strong>: the amount of process should roughly match the cost of the failure you are trying to prevent or recover from. Version control helped because we kept changing our minds and needed to know what changed. A current-state note helped because chat summaries went stale. Keeping a source separate from what we claimed the source showed helped because otherwise citation drift became almost invisible. Preserving failed and superseded work helped because several later lessons depended on seeing the version that had lost.</p>
+<p>Simple automated checks earned their place when the failure was simple enough to specify exactly. A broken link between records should be caught by software. A claim pointing at a nonexistent evidence record should not require a philosopher.</p>
+<p>The heavier controls made sense only at particular boundaries. A blind review can be useful when framing contamination is the thing we specifically care about. A frozen packet can be useful when reviewer conditions need the same input. Dependency tracking can be useful when one changed source would otherwise force a giant manual re-audit. Those tools do not deserve to exist merely because they sound rigorous.</p>
+<p>The question changed from <strong>How do we make this project maximally inspectable?</strong> to <strong>What specific failure gets easier to catch or recover from if we add this thing?</strong> If I cannot answer the second question, the process does not get to justify itself by looking serious.</p>
+<p>After watching all of this, you might reasonably want to know how much of it you're supposed to do on Monday morning.</p>
+<hr>
+<h1 id="8-what-i-would-keep">8. What I would keep</h1>
+<p>You can probably get through Monday without a database capable of explaining which sentence depended on which PDF at 4:12 on Saturday afternoon.</p>
+<p>I kept coming back to <strong>five questions</strong>.</p>
+<p>Yes, five.</p>
+<p>I told you we fired the org chart. I owe you an explanation of where the employees went.</p>
+<p><em>Choose</em> swallowed <em>Collaborate</em>. Working side by side with a model is one way of dividing up a job. <em>Ground</em> picked up the part of <em>Compound</em> about what information to keep around for next time. The rest of <em>Compound</em> went into deciding when to change the setup. What counts as a win got a question of its own.</p>
+<p>And <em>Verify</em>? I ran the test through Astra, ADAM changed the proposal, and back it went for another test, all before a single source record moved. Good luck putting that in a box marked “Step 4.”</p>
+<p>If you want to call the questions a framework, fair enough. The nice thing about a list of questions is I can start with whichever one I can't answer.</p>
+<h2 id="who-does-what">Who does what?</h2>
+<p>Who starts the job? What does the AI do? Who can accept the result? Who handles uncertainty? When the model and the person disagree, who wins? How would you do the job without this arrangement?</p>
+<p>For a writing assignment, this might be enough.</p>
+<blockquote>
+<p>The AI writes a first draft from approved sources. A human owns the final answer. Claims that affect the decision have to point back to the source material. If the AI cannot support an important claim, the human resolves it.</p>
+</blockquote>
+<p>Now I know who gets the phone call when the citation doesn't say what the document claims it does.</p>
+<h2 id="which-information-is-in-control">Which information is in control?</h2>
+<p>Having information somewhere is not the same as using the right information now. Which requirement is current? Which source version matters? What is merely history? What happens when a newer decision contradicts an older one? If the work moves into another chat tomorrow, what survives outside the conversation?</p>
+<p>After Brain Swap, Git outranked the handoff on what had already happened. When it came to who was supposed to run what, the new chat still needed me.</p>
+<p>You do not need Git specifically. You need some durable place where current important state can outrank a stale summary.</p>
+<h2 id="what-does-each-check-establish">What does each check establish?</h2>
+<p>If the problem is malformed JSON, use a parser. If the problem is whether a number matches a table in a paper, compare it with the table. If the problem is whether a passage is understandable to a normal reader, a schema validator is not going to save you. If another model reviews the answer, ask what you expect it to catch and how you will judge whether it helped, instead of treating “second opinion” as a magic property.</p>
+<p>Then look at the thing you fixed. I can show you a pull request that says the ending got rewritten. You're going to have to read the ending to tell me whether it got any better.</p>
+<h2 id="what-outcome-are-we-calling-success">What outcome are we calling success?</h2>
+<p>“Productivity improved” is not specific enough. Did the task become faster? Was the output better? Did the person learn anything they could still do later without the tool? Did the individual improve while the team inherited more review work? Did the model produce more highly rated ideas while making the total set of ideas more similar?</p>
+<p>Before deploying something important, I'd make myself finish this sentence.</p>
+<blockquote>
+<p>For <strong>this group of people</strong>, <strong>this setup</strong> should improve <strong>this outcome</strong> compared with <strong>this alternative</strong> over <strong>this period of time</strong>.</p>
+</blockquote>
+<p>If that later becomes “AI transformed organizational productivity”, somebody should be able to point at the moment where the claim grew beyond the thing we measured.</p>
+<h2 id="what-would-make-us-change-the-setup-or-conclusion">What would make us change the setup or conclusion?</h2>
+<p>What result would make us stop using the current arrangement? What level of review burden would erase the speed gain? What new evidence would force us to rewrite the conclusion? What tool change would make the old measurement stale? What would show that the local improvement never reached the outcome we cared about?</p>
+<p>You do not need an elaborate protocol for every email draft. For consequential work, two or three conditions written down before you become attached to the answer can be enough.</p>
+<figure id="fig-09" aria-label="Figure 09. Five questions">
+<input type="checkbox" id="zoom-09" class="check zoom" aria-label="Enlarge figure 09">
+<div class="art" tabindex="0" role="region" aria-label="Five questions"><img width="960" height="930" src="outlined/10-five-questions.svg" alt="What I would keep. Who does what? Which information is in control? What does each check establish? What outcome are we calling success? What would make us change the setup or conclusion? The questions can be used in any order."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>Who does what?</dt><dd>Who can reject the work?</dd><dt>Which information is in control?</dt><dd>When the chat and the record disagree, which one wins?</dd><dt>What does each check establish?</dt><dd>An open link and a supported claim are different things.</dd><dt>What outcome are we calling success?</dt><dd>Time to a draft or time to an approved result?</dd><dt>What would make us change the setup or conclusion?</dt><dd>How much review time would wipe out the gain?</dd></dl></details><label for="zoom-09"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><h2 id="what-does-this-look-like-in-a-normal-project">What does this look like in a normal project?</h2>
+<p>Suppose you want AI to produce a weekly research brief from a folder of approved reports. Start with the fourth question.</p>
+<p><strong>Success.</strong> I want the brief on my desk sooner, with no increase in important claims the sources can't support. Time the whole job, including review, and compare it with the old way. If the analyst is supposed to learn something in the process, check that separately.</p>
+<p><strong>Who does what?</strong> The AI drafts. An analyst signs off. The analyst also gets to send it back or throw it out.</p>
+<p><strong>Which information wins?</strong> The current instructions and approved reports control the draft. Keep superseded reports in the archive, out of the working folder.</p>
+<p><strong>What do we check?</strong> Software can tell us whether the links open. The analyst compares important claims with the passages and tables they came from, starting with anything that could change a decision.</p>
+<p><strong>What would change the plan?</strong> If the analyst spends all the time saved on drafting hunting down questionable claims, try giving the AI a smaller job. Have it find the relevant passages and let the analyst write the brief. Time that version too.</p>
+<p>A shared folder, a document template, and a checklist can do all of that. The project should earn complexity by failing in ways the simpler version cannot handle.</p>
+<h2 id="when-complexity-earns-a-trial">When complexity earns a trial</h2>
+<p>Here are the failures I'd wait for before building more of it.</p>
+<ul>
+<li><strong>If summaries keep going stale</strong>, add a durable current-state note with an explicit <code>current</code>/<code>superseded</code> distinction.</li>
+<li><strong>If reviewers keep disagreeing because they saw different inputs</strong>, freeze the input packet before adding more reviewers.</li>
+<li><strong>If a source correction makes you hunt manually through dozens of outputs</strong>, dependency tracking has probably earned a trial.</li>
+<li><strong>If you keep finding that a paper exists but never reaches the conclusion that should depend on it</strong>, separate source intake from reviewed evidence and make progression visible.</li>
+<li><strong>If maintenance of the control costs more than the failure it catches</strong>, simplify or delete the control.</li>
+</ul>
+<p>I have a weakness for the phrase “it would be really cool if.” I've started wanting an example of the last time I needed the thing.</p>
+<h2 id="okay-but-what-did-our-ridiculous-version-look-like">Okay, but what did <em>our</em> ridiculous version look like?</h2>
+<p>All of the talk about sources, evidence, and claims can make the repository sound more mystical than it is. The basic separation was simple. A <strong>source</strong> told us what work we were relying on. An <strong>evidence record</strong> captured one bounded thing that source showed. A <strong>claim</strong> combined several pieces of evidence into a conclusion we were willing to make. The <strong>manuscript</strong> explained that conclusion to a reader.</p>
+<p>Here's a simplified version of the project's first evidence record, <code>EVD-0001</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">id</span><span class="kw">:</span><span class="at"> EVD-0001</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span><span class="kw">:</span><span class="at"> Dell'Acqua et al., Jagged Technological Frontier</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> reviewed</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">what_the_source_showed</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  In an experiment with 758 knowledge workers, participants given GPT-4</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  on selected consulting tasks completed 12.2% more tasks, took</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  25.1% less time on average, and produced higher-quality output than participants</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  without AI.</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">scope</span><span class="kw">:</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">population</span><span class="kw">:</span><span class="at"> 758 knowledge workers</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">setting</span><span class="kw">:</span><span class="at"> management-consulting tasks selected inside the tested frontier</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">model</span><span class="kw">:</span><span class="at"> GPT-4</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">what_it_does_not_show</span><span class="kw">:</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> AI improves every knowledge-work task</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> the same effect sizes apply to current or future models</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> speed and quality gains automatically become organizational ROI</span></span></code></pre></div>
+<p>That was not yet our conclusion. The next record, <code>EVD-0002</code>, came from the same study. On a task selected outside GPT-4's tested capability frontier, participants using AI were less likely to reach the correct solution (Dell'Acqua et al., 2026). These were two findings from one study. Keeping both stopped us from turning the first record into “AI makes consultants better at their jobs”. We could say it helped on the selected tasks and reduced correctness on another.</p>
+<p>The METR study added a different setting and a different measure: completion time on real repository issues (Becker et al., 2025). We could not add its percentage to the consulting results or treat speed and correctness as one outcome. Alongside the other evidence, these records supported our narrower claim, <code>CLM-0005</code>: AI's effects should not be assumed to transfer uniformly across tasks, people, assistance designs, outcomes, or time horizons.</p>
+<p>Testing a deployment locally was our proposed response to that uncertainty. The papers had not tested our whole workflow, and the two findings from the consulting study did not become independent replications because we put them in separate files.</p>
+<figure id="fig-10" aria-label="Figure 10. From paper to manuscript">
+<input type="checkbox" id="zoom-10" class="check zoom" aria-label="Enlarge figure 10">
+<div class="art" tabindex="0" role="region" aria-label="From paper to manuscript"><img width="960" height="1272" src="outlined/09-source-evidence-claim.svg" alt="From paper to manuscript. One consulting study produced two evidence records. Participants with GPT-4 finished more tasks in one setting and were less accurate on another task. These results and other studies informed claim CLM-0005 about limits on generalization. Testing locally was the author’s recommendation."></div>
+<figcaption class="controls"><details><summary>Read as text</summary><dl><dt>Source</dt><dd>Dell’Acqua and colleagues studied 758 knowledge workers.</dd><dt>EVD-0001</dt><dd>On selected consulting tasks, GPT-4 users completed 12.2% more tasks in 25.1% less time on average.</dd><dt>EVD-0002</dt><dd>On another task, GPT-4 users were less likely to be correct. These findings belong to the same study.</dd><dt>CLM-0005</dt><dd>These records and other studies led the project to question whether gains would carry over to a different setting. The local test was the author’s recommendation.</dd></dl></details><label for="zoom-10"><span class="enlarge">Enlarge<span class="hide-extra"> figure</span></span><span class="fit">Fit to width</span></label><a href="#index">Index ↑</a></figcaption></figure><p>Suppose somebody points out an error in this chapter. I can go back and ask where it first showed up. Did the paper change? Did we copy the wrong number? Was the number right but the claim too broad? Or did I manage to screw up a perfectly defensible claim when I tried to make the sentence more interesting? Each answer sends me to a different place to fix it.</p>
+<p>Prompting still matters inside all of this. A bad prompt can ruin a task. A good one can dramatically improve it. But the best prompt in the world cannot make an old requirement current, make an unreviewed source reviewed, make a weak test cover behavior it never specified, turn individual speed into organizational improvement, or make a second model call independent by ceremonial declaration.</p>
+<hr>
+<h1 id="9-so-what-the-hell-did-we-learn">9. So what the hell did we learn?</h1>
+<p>I started with a personal question. Which parts of the way I work with AI are any good?</p>
+<p>Apparently the part where I make it possible for somebody to tell me I'm full of shit is worth keeping.</p>
+<h2 id="what-changed-in-how-i-work">What changed in how I work?</h2>
+<p>Looking back in December, I seem to have survived the weekend with my enthusiasm for building elaborate systems around AI completely intact. While there was still a manuscript to finish, I suggested to ADAM 2 that we turn the whole operation into an autonomous research tool.</p>
+<p>I still want the automation. I also have a better idea of what I'm willing to let go wrong. In December I set up a shared troubleshooting journal so AI agents could leave each other notes about things they'd tried. I wanted them to check in every three hours. I also wanted to avoid building a whole goddamn enforcement system for a notebook.</p>
+<p>The instructions say to check every three hours if the agent can schedule it, and to check when it's active otherwise. An agent might miss a message. I can live with that. I was considerably less relaxed about the prospect of rewriting 77 source records on a bad assumption.</p>
+<p>That's a choice I can point to. I can't tell you whether I'd have made it differently in August, or whether the journal saves more work than it creates.</p>
+<p>When I can get another draft for almost nothing, my attention matters more. I still have to know what I'm asking for, recognize what's wrong with the result, and decide whether it's worth keeping. How good I am at that depends in part on my experience and taste.</p>
+<h2 id="the-sentence-i-approved">The sentence I approved</h2>
+<p>On December 15 I approved a version of this book with the following sentence in Chapter 7.</p>
+<blockquote>
+<p>So we designed a cleaner <strong>schema</strong>, which is just a set of rules for how a kind of information is stored.</p>
+</blockquote>
+<p>Claude read that proof without access to the private repository and had a question about the second word.</p>
+<p>Who was “we”?</p>
+<p>You know the answer now. A reviewer suggested four fields. ADAM 1 wrote up the proposal. ADAM 2 wanted a fifth. I gave it the go-ahead and came back with the results of the test. By the last chapter I'd managed to turn the same episode into an example of me asking ADAM to build something unnecessarily complicated.</p>
+<p>I gave you the rule for catching that mistake in the opening of the book. Then I read the book and approved it.</p>
+<h2 id="what-it-costs-to-say-yes">What it costs to say yes</h2>
+<p>Generation got cheap before acceptance did. I'd spent a lot of time on that approval. It took a reader who couldn't see a single commit to get us to go back and look at one.</p>
+<p>I'm glad somebody else read it. I still can't tell you how much one more reviewer is worth on the next job, which parts of that job to hand over, or how much history you'll need to keep. I don't even know whether the time I spent maintaining this project's records paid for itself.</p>
+<p>The test I care about now is whether any of this helps somebody finish work that has nothing to do with writing a book about AI. If the only place <em>AI Work Autopsy</em> is useful is <em>AI Work Autopsy</em>, we've built a very ornate method for producing a book-shaped README.</p>
+<p>That's why I want to keep the old manuscripts. Put V2, the draft I approved in December, and the one you're reading side by side. You get to decide whether I fixed the problem or just wrote a more charming explanation of it.</p>
+<blockquote>
+<p><strong>If a decision matters, make it possible for reality to change it.</strong></p>
+</blockquote>
+<p>That is less neat than the diagram we started with. Good. The diagram was the first thing the autopsy killed.</p>
+<hr>
+<h1 id="references">References</h1>
+<p>Agarwal, N., Moehring, A., Rajpurkar, P., &amp; Salz, T. (2023; revised August 2026). <strong>Combining Human Expertise with Artificial Intelligence: Experimental Evidence from Radiology.</strong> NBER Working Paper 31422. DOI: 10.3386/w31422.</p>
+<p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). <strong>Generative AI without guardrails can harm learning: Evidence from high school mathematics.</strong> <em>Proceedings of the National Academy of Sciences</em>, 122(26), e2422633122. DOI: 10.1073/pnas.2422633122.</p>
+<p>Becker, J., Rush, N., Barnes, B., &amp; Rein, D. (2025). <strong>Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.</strong> METR. arXiv:2507.09089v2 (July 25, 2025).</p>
+<p>Chao, H., Bai, Y., Sheng, R., Li, T., &amp; Sun, Y. (2026). <strong>STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?</strong> arXiv:2605.06527v1 (May 7, 2026).</p>
+<p>Cui, K. Z., Demirer, M., Jaffe, S., Musolff, L., Peng, S., &amp; Salz, T. (2026). <strong>The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers.</strong> <em>Management Science</em>. DOI: 10.1287/mnsc.2025.00535.</p>
+<p>Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K. R. (2026). <strong>Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality.</strong> <em>Organization Science</em>, 37(2), 403–423. DOI: 10.1287/orsc.2025.21838.</p>
+<p>Dell'Acqua, F., Ayoubi, C., Lifshitz, H., Sadun, R., Mollick, E., Mollick, L., Han, Y., Goldman, J., Nair, H., Taub, S., &amp; Lakhani, K. R. (2025). <strong>The Cybernetic Teammate: A Field Experiment on Generative AI Reshaping Teamwork and Expertise.</strong> NBER Working Paper 33641 (April 2025). DOI: 10.3386/w33641.</p>
+<p>Doshi, A. R., &amp; Hauser, O. P. (2024). <strong>Generative AI enhances individual creativity but reduces the collective diversity of novel content.</strong> <em>Science Advances</em>, 10(28), eadn5290. DOI: 10.1126/sciadv.adn5290.</p>
+<p>Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., &amp; Liang, P. (2024). <strong>Lost in the Middle: How Language Models Use Long Contexts.</strong> <em>Transactions of the Association for Computational Linguistics</em>. DOI: 10.1162/tacl_a_00638.</p>
+<p>Otis, N. G., Clarke, R., Delecourt, S., Holtz, D., &amp; Koning, R. (2026). <strong>The Uneven Impact of Generative Artificial Intelligence on Entrepreneurial Performance: Evidence from a Field Experiment in Kenya.</strong> <em>Management Science</em>. DOI: 10.1287/mnsc.2024.06909.</p>
+<p>Randazzo, S., Lifshitz-Assaf, H., Kellogg, K. C., Dell'Acqua, F., Mollick, E. R., Candelon, F., &amp; Lakhani, K. R. (2025). <strong>Cyborgs, Centaurs and Self-Automators: The Three Modes of Human-GenAI Knowledge Work and Their Implications for Skilling and the Future of Expertise.</strong> Harvard Business School Working Paper 26-036 (December 2025 revision). DOI: 10.2139/ssrn.4921696.</p>
+<p>Vaccaro, M., Almaatouq, A., &amp; Malone, T. (2024). <strong>When combinations of humans and AI are useful: A systematic review and meta-analysis.</strong> <em>Nature Human Behaviour</em>, 8, 2293–2303. DOI: 10.1038/s41562-024-02024-1.</p>
+<p>Xu, W., Zhu, G., Zhao, X., Pan, L., Li, L., &amp; Wang, W. Y. (2024). <strong>Pride and Prejudice: LLM Amplifies Self-Bias in Self-Refinement.</strong> <em>Proceedings of ACL 2024</em>. DOI: 10.18653/v1/2024.acl-long.826.</p>
+<p>Yu, B., Zhu, Y., He, P., &amp; Kang, D. (2025). <strong>UTBoost: Rigorous Evaluation of Coding Agents on SWE-Bench.</strong> <em>Proceedings of ACL 2025</em>. DOI: 10.18653/v1/2025.acl-long.189.</p>
+<p>Zhang, H., Cui, Z., Chen, J., Wang, X., Zhang, Q., Wang, Z., Wu, D., &amp; Hu, S. (2025). <strong>Stop Overvaluing Multi-Agent Debate—We Must Rethink Evaluation and Embrace Model Heterogeneity.</strong> arXiv:2502.08788v3 (June 21, 2025). DOI: 10.48550/arXiv.2502.08788.</p>
+<h2 id="project-records">Project records</h2>
+<p>The historical session analysis covers ADAM 1–3. The December manuscript revisions continued in ADAM 4. For this edition, ChatGPT checked Claude's comments on the V6.2 proof against the project records, recounted the first migration audit, and helped revise the text and illustrations.</p>
+<p>The manuscript also relies on the project's source records, evidence records, claim ledger, decisions, experiments, reviews, audits, Git history, and private ADAM conversation exports as <strong>case evidence about this project</strong>. Those records do not function as external empirical proof about AI-assisted work generally. In an evidence record, <code>reviewed</code> means the relevant source representation was inspected for that extraction; it does not mean every claim in the source was independently validated.</p>
+<p>These links point into the private working repository. A public companion will need a separate review of permissions and privacy. I intend to share a guide to the manuscript versions, decisions, experiments, and selected redacted excerpts where I can. That promise excludes the raw conversations and restricted source files. Until readers can inspect the supporting material, some case claims depend on private records.</p>
+<ul>
+<li><p><strong>The wording in Chapter 9</strong> comes from the <a href="https://github.com/Artsen/ai-work-autopsy/blob/f3e896a9819fb97d5b50f5d0e48ce62a615e2646/manuscript/v3/AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md#L361">approved December 15 manuscript</a>. The <a href="https://github.com/Artsen/ai-work-autopsy/blob/f3e896a9819fb97d5b50f5d0e48ce62a615e2646/reviews/REV-0001-zero-context-adversarial-review.md">first review</a>, <a href="https://github.com/Artsen/ai-work-autopsy/commit/ef51b48c384c51a801c244e7d66feef4a3c544ac">change to the proposal</a>, and <a href="https://github.com/Artsen/ai-work-autopsy/blob/4226d5bc3fc5fd2b86492b866cd4c53c8f5f8506/research/audits/DEC-0007-source-state-dry-run.json">read-only trial</a> document the proposal and its test. In the first trial, count each source once if any proposed value is unresolved. All 30 with unresolved rights also have at least one other unresolved value.</p></li>
+<li><p><strong>Dates and division of work:</strong> <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/research/audits/ORCHESTRATOR-WEEKEND-CHRONOLOGY.md">weekend chronology</a>, <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/manuscript/v3/V3.1-CASE-ATTRIBUTION-RECONCILIATION.md">interaction and attribution reconciliation</a>, and <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/handoffs/AGENT-HANDOFF-2026-09-07.md">retained operating handoff</a>.</p></li>
+<li><p><strong>The failed V2 account:</strong> <a href="https://github.com/Artsen/ai-work-autopsy/blob/bbf7fc78ebc023452ffa7177d60f788347112f15/manuscript/v2/AI-WORK-AUTOPSY-V2-DRAFT.md">historical manuscript</a>. Its chronology error and its AI/pronoun disclosure both remain visible.</p></li>
+<li><p><strong>Framework retirement:</strong> <a href="https://github.com/Artsen/ai-work-autopsy/blob/30d50d4c69068fd2b3fb834ae9d30ed342f27c0b/research/framework-kill-criteria.md">criteria before the decision</a> and <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/decisions/DEC-0009-retire-five-verb-framework.md">DEC-0009</a>.</p></li>
+<li><p><strong>Reviewer comparison:</strong> <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/experiments/EXP-0008/analysis/adjudication-v1.md">EXP-0008 frozen adjudication and coding links</a>. Counts describe one adjudicator's grouping of the responses.</p></li>
+<li><p><strong>Framework-blind run:</strong> <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/experiments/EXP-0009/trial-validity.md">pre-live validity rules</a>, <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/experiments/EXP-0009/results/api/20260906T212012Z-adf6e1fc/manifest.json">recorded run manifest</a>, and <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/experiments/EXP-0009/analysis/EXP-0009-adjudication.md">adjudication</a>.</p></li>
+<li><p><strong>The evidence-to-claim example:</strong> <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/research/claims/CLM-0005-ai-effects-are-conditional.md">CLM-0005 and its supporting evidence</a>.</p></li>
+<li><p><strong>The December reflection:</strong> <a href="https://github.com/Artsen/ai-work-autopsy/blob/a0d51861ecc50621baf730bdc34baf9575b65e23/manuscript/v3/V5-PUBLICATION-REPAIR-AUTHOR-REFLECTION-AND-WRITING-AUDIT-2026-12-13.md">author statement and editorial context</a>. This is later personal testimony, separate from the September event record.</p></li>
+</ul>
+</article>
+<footer>AI WORK AUTOPSY &nbsp; / &nbsp; V6.3 &nbsp; / &nbsp; PRIVATE READING PROOF
+<p>Prepared for author review. The approved V6.2 edition is preserved. Project links require private repository access.</p>
+<a href="#top">Back to cover ↑</a></footer></main></body></html>

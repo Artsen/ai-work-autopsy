@@ -1,5 +1,11 @@
 # Manuscript V3 / V3.1 workbench
 
+## V6.3 review candidate · December 15, 2026
+
+[Read the manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.3.md) · [Illustrated proof](../graphics/v6.3/reading-proof.html) · [Figures](../graphics/v6.3/preview.html) · [Editorial notes](V3.1-V6.3-EDITORIAL-REVIEW.md) · [Guide to the records](../companion/v6.3/README.md)
+
+V6.3 is ready for an author read. The accepted text and graphics below remain frozen. Open the HTML files in a local checkout to load their artwork.
+
 ## Frozen V6.2 · December 15, 2026
 
 John Crafts approved [V6.2](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) without further edits. The [acceptance record](V3.1-V6.2-AUTHOR-ACCEPTANCE-2026-12-15.md) pins the exact text. Preserve it for future editions.

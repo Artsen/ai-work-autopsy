@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1040" viewBox="0 0 960 1040" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">What broke the sequence?</title>
+  <desc id="desc">On September 5 the project retired a five-stage sequence. Collaboration was one choice about how to allocate work. Grounding and compounding both involved keeping information current. Compounding also covered feedback. Verification happened throughout the work.</desc>
+  <rect x="0" y="0" width="960" height="1040" fill="#f4f2eb"/>
+  <g id="header-2">
+    <g id="mast-3">
+      <rect x="48" y="75.6" width="864" height="1.5" fill="#111111"/>
+      <g id="flag-4">
+        <rect x="48" y="38.3" width="8" height="23" fill="#b42930"/>
+      </g>
+      <text id="meta-5-1" x="68" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" letter-spacing="1">AI WORK AUTOPSY / FIG. 05</text>
+      <text id="meta-6-1" x="912" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" text-anchor="end" letter-spacing="1">CH. 05</text>
+    </g>
+    <text id="h1-7-1" x="48" y="135.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="53" fill="#111111" font-weight="700" letter-spacing="-1.5">What broke the sequence?</text>
+    <text id="sub-8-1" x="48" y="179.315" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="27" fill="#55534f">Five verbs looked like five separate jobs.</text>
+  </g>
+  <g id="stack-9">
+    <g id="box-10">
+      <rect x="58" y="224.09" width="844" height="110.29" fill="#e7e4dc"/>
+      <rect x="59" y="225.09" width="842" height="108.29" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="cross-11" transform="translate(84 258.235)">
+        <path d="M3 3 L39 39 M3 39 L39 3" stroke="#b42930" stroke-width="5" fill="none"/>
+      </g>
+      <g id="tight-12">
+        <text id="kicker-13-1" x="142" y="268.135" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">RETIRED / 05 SEP 2026</text>
+        <text id="verbs-14-1" x="142" y="303.58" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111" font-weight="700">Choose → Ground → Collaborate → Verify → Compound</text>
+      </g>
+    </g>
+    <g id="div-15">
+      <g id="question-16">
+        <rect x="58" y="354.38" width="844" height="1.5" fill="#b7b3aa"/>
+        <text id="verb-17-1" x="62" y="417.9" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#b42930" font-weight="700">Choose</text>
+        <text id="verb-17-2" x="62" y="450.14" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#b42930" font-weight="700">+ Collaborate</text>
+        <g id="reason-18">
+          <text id="h3-19-1" x="301" y="400.54" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">One decision covered both.</text>
+          <text id="p-20-1" x="301" y="437.04" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Working together was one way to divide a job.</text>
+          <text id="p-20-2" x="301" y="467.52" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Handing it off was another.</text>
+        </g>
+      </g>
+      <g id="question-21">
+        <rect x="58" y="496.56" width="844" height="1.5" fill="#b7b3aa"/>
+        <text id="verb-22-1" x="62" y="560.08" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#b42930" font-weight="700">Ground</text>
+        <text id="verb-22-2" x="62" y="592.32" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#b42930" font-weight="700">+ Compound</text>
+        <g id="reason-23">
+          <text id="h3-24-1" x="301" y="542.72" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Both dealt with memory.</text>
+          <text id="p-25-1" x="301.047" y="579.22" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Yesterday’s decision could be today’s starting</text>
+          <text id="p-25-2" x="301" y="609.7" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">point. A newer decision could overrule it.</text>
+        </g>
+      </g>
+      <g id="question-26">
+        <rect x="58" y="638.74" width="844" height="1.5" fill="#b7b3aa"/>
+        <text id="verb-27-1" x="62" y="718.38" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#b42930" font-weight="700">Compound</text>
+        <g id="reason-28">
+          <text id="h3-29-1" x="301" y="684.9" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">One verb did two jobs.</text>
+          <text id="p-30-1" x="301" y="721.4" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Saving a result was one thing. Deciding what to</text>
+          <text id="p-30-2" x="301" y="751.88" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">change because of it took another judgment.</text>
+        </g>
+      </g>
+      <g id="question-31">
+        <rect x="58" y="780.92" width="844" height="1.5" fill="#b7b3aa"/>
+        <text id="verb-32-1" x="62" y="860.56" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#b42930" font-weight="700">Verify</text>
+        <g id="reason-33">
+          <text id="h3-34-1" x="301" y="827.08" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Checking kept coming back.</text>
+          <text id="p-35-1" x="301" y="863.58" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">We checked sources at intake, prompts before</text>
+          <text id="p-35-2" x="301" y="894.06" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">runs and claims afterward.</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="footer-36">
+    <rect x="48" y="959.1" width="864" height="1.5" fill="#111111"/>
+    <text id="note-37-1" x="48.064" y="998.28" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">The retirement decision left the choice of a successor open.</text>
+  </g>
+</svg>
