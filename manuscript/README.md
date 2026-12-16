@@ -6,7 +6,13 @@ It is deliberately **not** the canonical evidence ledger, source archive, experi
 
 ## Current reader-facing manuscript
 
-The current materially edited manuscript is **V1 / EDIT-0003** under [`manuscript/v1/`](v1/).
+John Crafts approved **V6.7** on December 16, 2026. The [standalone reading proof](graphics/v6.7/reading-proof.html) is frozen for human review. Download it and open it in a browser. It includes the cover, ten illustrations, four expandable records and two CSV downloads.
+
+[Markdown manuscript](v3/AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.7.md) · [Acceptance record](v3/V3.1-V6.7-AUTHOR-ACCEPTANCE-2026-12-16.md) · [Version history](v3/README.md)
+
+## Historical V1 / EDIT-0003
+
+The earlier assembled edition remains under [`manuscript/v1/`](v1/).
 
 Start with:
 

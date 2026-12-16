@@ -1,5 +1,13 @@
 # Manuscript V3 / V3.1 workbench
 
+## Frozen V6.7 · December 16, 2026
+
+John Crafts approved the [illustrated proof](../graphics/v6.7/reading-proof.html) for human review. Download the HTML file and open it locally to read the approved edition. The HTML is self-contained. Its source links open online.
+
+[Manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.7.md) · [Acceptance record](V3.1-V6.7-AUTHOR-ACCEPTANCE-2026-12-16.md) · [Figures, records and checksums](../graphics/v6.7/README.md)
+
+Keep this version unchanged. Collect reader feedback separately and give any revision its own version. The earlier V6.2 freeze remains intact. Publication is a separate decision.
+
 ## V6.4 review candidate · December 16, 2026
 
 [Read the manuscript](AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.4.md) · [Illustrated proof](../graphics/v6.4/reading-proof.html) · [Figures](../graphics/v6.4/preview.html) · [Editorial notes](V3.1-V6.4-EDITORIAL-REVIEW.md)
