@@ -23,12 +23,12 @@ provenance:
   license: "CC BY 4.0 via ACL Anthology"
 
 summary: >
-  Studies self-bias in LLM self-refinement across six model families and multiple tasks/languages. Models systematically
-  favor their own generations; iterative self-refinement can improve fluency while amplifying self-bias rather than the
-  intended task metric. Larger models and genuinely accurate external feedback reduce the problem.
+  Across six LLMs the authors found a preference for self-generated answers. In the tasks studied,
+  self-refinement could increase fluency and this preference without improving task performance.
+  More accurate external feedback could reduce bias.
 
 method:
-  sample: "Six LLM families across translation, constrained text generation, and mathematical reasoning, with multiple languages"
+  sample: "Six LLMs across four languages and three tasks covering translation, constrained generation and mathematical reasoning"
   design: "Controlled self-evaluation/self-refinement experiments comparing model assessments with reference/human evaluation"
   measures: "Self-bias statistics, downstream task quality, fluency/understandability, external-feedback effects"
   important_limitations:

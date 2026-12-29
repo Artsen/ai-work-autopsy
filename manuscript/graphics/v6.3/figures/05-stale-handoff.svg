@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1073" viewBox="0 0 960 1073" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">What the handoff missed</title>
+  <desc id="desc">During Brain Swap on September 6, ADAM 2 found newer review results in Git than the handoff described. ADAM 2 assessed the results and revised the decision. John still had to explain who should run local work.</desc>
+  <rect x="0" y="0" width="960" height="1073" fill="#f4f2eb"/>
+  <g id="header-2">
+    <g id="mast-3">
+      <rect x="48" y="75.6" width="864" height="1.5" fill="#111111"/>
+      <g id="flag-4">
+        <rect x="48" y="38.3" width="8" height="23" fill="#b42930"/>
+      </g>
+      <text id="meta-5-1" x="68" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" letter-spacing="1">AI WORK AUTOPSY / FIG. 04</text>
+      <text id="meta-6-1" x="912" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" text-anchor="end" letter-spacing="1">CH. 03</text>
+    </g>
+    <text id="h1-7-1" x="48" y="135.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="53" fill="#111111" font-weight="700" letter-spacing="-1.5">What the handoff missed</text>
+    <text id="sub-8-1" x="48" y="179.315" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="27" fill="#55534f">During Brain Swap, ADAM 2 checked the summary against Git.</text>
+  </g>
+  <g id="section-9">
+    <g id="two-10">
+      <g id="box-11">
+        <rect x="59" y="225.09" width="406" height="210.53" fill="none" stroke="#111111" stroke-width="2"/>
+        <text id="kicker-12-1" x="84" y="266.135" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#111111" font-weight="700" letter-spacing="0.35">HANDOFF</text>
+        <text id="h2-13-1" x="84" y="307.48" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">The last checkpoint</text>
+        <text id="p-14-1" x="84.07" y="346.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">The first chat outlined the</text>
+        <text id="p-14-2" x="84.035" y="377.1" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">work so far and proposed the</text>
+        <text id="p-14-3" x="84" y="407.58" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">next step.</text>
+      </g>
+      <g id="box-15">
+        <rect x="494" y="224.09" width="408" height="212.53" fill="#e7e4dc"/>
+        <rect x="495" y="225.09" width="406" height="210.53" fill="none" stroke="#111111" stroke-width="2"/>
+        <text id="kicker-16-1" x="520" y="266.135" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#111111" font-weight="700" letter-spacing="0.35">GIT</text>
+        <text id="h2-17-1" x="520" y="307.48" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">The current branch</text>
+        <text id="p-18-1" x="520.07" y="346.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">The branch already held</text>
+        <text id="p-18-2" x="520" y="377.1" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">review results newer than</text>
+        <text id="p-18-3" x="520" y="407.58" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">the summary’s checkpoint.</text>
+      </g>
+    </g>
+    <g id="join-19" transform="translate(58 436.62)">
+      <path d="M204 0 V20 H640 V0 M422 20 V44" stroke="#111111" stroke-width="2.5" fill="none"/>
+      <path d="M413 38 H431 L422 52 Z" fill="#111111"/>
+    </g>
+    <g id="box-20">
+      <rect x="59" y="491.62" width="842" height="180.05" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="kicker-21-1" x="84" y="532.665" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">WHAT WENT STALE?</text>
+      <text id="h2-22-1" x="84" y="574.01" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">The plan for what to do next.</text>
+      <text id="p-23-1" x="84" y="613.15" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">ADAM 2 compared the records, read the new findings and</text>
+      <text id="p-23-2" x="84" y="643.63" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">revised the decision before moving on.</text>
+    </g>
+    <g id="stack-24">
+      <text id="code-25-1" x="58" y="722.41" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#55534f">06 SEP 2026 / GIT HISTORY / EASTERN TIME</text>
+      <g id="log-26">
+        <rect x="58" y="749.55" width="844" height="1.5" fill="#b7b3aa"/>
+        <text id="code-27-1" x="58" y="786.59" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#55534f">11:21</text>
+        <text id="code-28-1" x="162" y="786.59" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#b42930">c9cb894</text>
+        <text id="p-29-1" x="298.07" y="787.49" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">The project saved the review results.</text>
+      </g>
+      <g id="log-30">
+        <rect x="58" y="815.53" width="844" height="1.5" fill="#b7b3aa"/>
+        <text id="code-31-1" x="58" y="852.57" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#55534f">11:33</text>
+        <text id="code-32-1" x="162" y="852.57" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#55534f">076c90c</text>
+        <text id="p-33-1" x="298" y="853.47" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">ADAM 2 assessed the findings.</text>
+      </g>
+      <g id="log-34">
+        <rect x="58" y="881.51" width="844" height="1.5" fill="#b7b3aa"/>
+        <text id="code-35-1" x="58" y="918.55" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#55534f">11:37</text>
+        <text id="code-36-1" x="162" y="918.55" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#55534f">3d805f6</text>
+        <text id="p-37-1" x="298" y="919.45" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">ADAM 2 revised and accepted DEC-0011.</text>
+      </g>
+    </g>
+  </g>
+  <g id="footer-38">
+    <rect x="48" y="963.49" width="864" height="1.5" fill="#111111"/>
+    <text id="note-39-1" x="48" y="1002.67" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">Git showed what had happened. John still had to explain who would run each</text>
+    <text id="note-39-2" x="48" y="1030.83" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">task and which work had to stay local.</text>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="930" viewBox="0 0 960 930" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">What I’d actually keep</title>
+  <desc id="fig-desc">A checklist figure listing five surviving questions: what arrangement is being used, what information is in control, what each check establishes, what outcome counts as success, and what would trigger a change of setup or conclusion. It is presented as a practical checklist rather than a new framework.</desc>
+
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#111111}
+    .mono{font-family:'DejaVu Sans Mono','Courier New',monospace}
+    .meta{font-size:23px;letter-spacing:1px;fill:#55534f}
+    .heading{font-size:53px;font-weight:700;letter-spacing:-1.5px}
+    .sub{font-size:27px;fill:#55534f}
+    .label{font-size:28px;font-weight:700;letter-spacing:-0.2px}
+    .detail{font-size:24px}
+    .small{font-size:21px;fill:#55534f}
+    .tiny{font-size:18px;fill:#55534f}
+    .red{fill:#b42930}
+    .rule{stroke:#111111;stroke-width:1.5}
+    .soft{stroke:#b7b3aa;stroke-width:1.5}
+    .box{fill:#f4f2eb;stroke:#111111;stroke-width:2}
+    .shade{fill:#e7e4dc;stroke:#111111;stroke-width:1.5}
+  </style>
+
+  <rect width="960" height="930" fill="#f4f2eb"/>
+  <rect x="48" y="38" width="8" height="23" fill="#b42930"/>
+
+  <text x="68" y="57" class="mono meta">AI WORK AUTOPSY / FIG. 10</text>
+  <text x="912" y="57" text-anchor="end" class="mono meta">CH. 08</text>
+  <path d="M48 76H912" class="rule"/>
+  <text x="48" y="135" class="heading">What I’d actually keep</text>
+  <text x="48" y="174" class="sub">Five questions that survived the autopsy.</text>
+<rect x="58" y="245" width="844" height="90" class="box"/><text x="84" y="283" class="mono label red">01</text><text x="154" y="283" class="label">What arrangement are we actually using?</text><text x="154" y="315" class="small">Who is steering, checking, executing, and deciding?</text><rect x="58" y="363" width="844" height="90" class="box"/><text x="84" y="401" class="mono label red">02</text><text x="154" y="401" class="label">What information is actually in control?</text><text x="154" y="433" class="small">Prompt? memory? repository? hidden tool state?</text><rect x="58" y="481" width="844" height="90" class="box"/><text x="84" y="519" class="mono label red">03</text><text x="154" y="519" class="label">What does each check actually establish?</text><text x="154" y="551" class="small">A passing check is not proof of everything you hoped.</text><rect x="58" y="599" width="844" height="90" class="box"/><text x="84" y="637" class="mono label red">04</text><text x="154" y="637" class="label">What outcome are we calling success?</text><text x="154" y="669" class="small">Faster? truer? safer? more useful? accepted?</text><rect x="58" y="717" width="844" height="90" class="box"/><text x="84" y="755" class="mono label red">05</text><text x="154" y="755" class="label">What would make us change the setup or conclusion?</text><text x="154" y="787" class="small">What failure, contradiction, or new evidence would matter?</text>
+  <path d="M48 857H912" class="rule"/>
+  <text x="48" y="892" class="small">A practical checklist, not a replacement grand framework.</text>
+
+</svg>

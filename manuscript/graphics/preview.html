@@ -1,0 +1,243 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Work Autopsy · Figure proofs 01–10</title>
+<style>
+:root{color-scheme:light;--paper:#f4f2eb;--ink:#111;--line:#b7b3aa;--dim:#55534f;--red:#a0232a}
+*{box-sizing:border-box}
+body{background:#dfddd6;color:var(--ink);margin:0;padding:0 18px 52px;font:17px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:960px;margin:0 auto}
+header{padding:34px 0 20px;border-top:6px solid var(--ink)}
+.meta,nav,.tools,figcaption{font:15px/1.45 "DejaVu Sans Mono","Courier New",monospace}
+.meta{border-left:7px solid var(--red);padding-left:10px;color:#494744;letter-spacing:.06em}
+h1{margin:16px 0 9px;line-height:1.04;letter-spacing:-.045em;font-size:clamp(35px,6.2vw,61px)}
+header p{margin:.4em 0 0}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,summary:hover{color:var(--red)}
+a:focus-visible,label:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--ink);padding-top:14px}
+nav a{font-size:18px;display:inline-block}
+input{accent-color:var(--red);width:18px;height:18px;vertical-align:middle;margin:0 7px 0 0}
+.tools{display:inline-block;padding:16px 0;color:#33312e;cursor:pointer}
+figure{margin:10px 0 40px;scroll-margin-top:16px}
+.paper{overflow-x:auto;outline:1px solid #c6c3b9;background:var(--paper)}
+img{display:block;width:100%;height:auto}
+#zoom:checked ~ figure img{width:1200px;max-width:none}
+figcaption{display:flex;align-items:center;gap:9px 20px;flex-wrap:wrap;margin:12px 0;color:var(--dim);font-size:14px}
+figcaption a:last-child{margin-left:auto}
+details{border-top:1px solid var(--line);font-size:16px;color:#35332f}
+summary{padding:10px 0 6px;cursor:pointer}
+details p{max-width:46em;margin:.3em 0 .75em}
+@media(max-width:600px){body{padding:0 10px 32px}header{padding-top:25px}.meta{font-size:12px}nav{gap:4px 15px}figcaption{font-size:13px;gap:8px 15px}figcaption a:last-child{margin-left:0}}
+@media print{@page{size:letter portrait;margin:.35in}body{background:white;margin:0;padding:0}header,nav,input,.tools,figcaption,details{display:none}figure{margin:0;break-after:page;break-inside:avoid}figure:last-child{break-after:auto}.paper{outline:none;overflow:visible;background:white}img,#zoom:checked ~ figure img{width:100%;max-height:10in;object-fit:contain;object-position:center top}}
+</style>
+</head><body><main id="top">
+<header><div class="meta">AI WORK AUTOPSY / V6.2 / JOHN CRAFTS</div>
+<h1>Figure proofs 01–10</h1><p>Approved artwork · Use the editable SVGs to make changes. The displayed versions have type converted to paths.</p></header>
+<nav aria-label="Jump to a figure">
+<a href="#fig01" title="A weekend, not months">01</a>
+<a href="#fig02" title="The actual working loop">02</a>
+<a href="#fig03" title="The software passed. The proposal lost.">03</a>
+<a href="#fig04" title="Short prompts, long replies.">04</a>
+<a href="#fig05" title="What the handoff missed">05</a>
+<a href="#fig06" title="The framework died. The concerns stayed.">06</a>
+<a href="#fig07" title="Better at what, exactly?">07</a>
+<a href="#fig08" title="What we measured. What we didn’t.">08</a>
+<a href="#fig09" title="From paper to manuscript">09</a>
+<a href="#fig10" title="What I’d actually keep">10</a>
+<a href="reading-proof.html">Reading proof</a><a href="cover/AI-Work-Autopsy-Cover-Proof-02.png">Approved front cover</a></nav><input type="checkbox" id="zoom"><label class="tools" for="zoom">Enlarge figures for a closer look</label>
+<figure id="fig01"><div class="paper" tabindex="0" role="region" aria-label="Figure 01"><img width="960" height="990" src="outlined/01-weekend-timeline.svg" alt="A weekend, not months. Selected project milestones in Eastern time, not to scale. September 4, 2026: repository initialized at 23:18. September 5: early evidence and integrity work, five-verb framework retired at 17:57. September 6: Brain Swap at 11:21–11:37, migration dry run at 12:57, framework-blind experiment merged at 17:50 and omitted evidence intake at 19:09. September 7–11: manuscript rejection, reconstruction and new drafts. December 13–14: V5 accepted and publication repairs prepared. Calendar span is not measured human work time."></div>
+<figcaption><b>FIG. 01</b><a download="01-weekend-timeline.svg" href="figures/01-weekend-timeline.svg">Editable SVG</a>
+<a href="outlined/01-weekend-timeline.svg" download>Outlined SVG</a>
+<a href="exports/01-weekend-timeline.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+</figure>
+<figure id="fig02"><div class="paper" tabindex="0" role="region" aria-label="Figure 02"><img width="960" height="1160" src="outlined/02-orchestrator-loop.svg" alt="The actual working loop. A descriptive reconstruction of ADAM 1–3. John steers the work; ADAM reads current Git state and decomposes the task. ADAM either works directly with tools or routes local work through John to Astra in Codex, with John returning the receipt. ADAM interprets the result and records a change or explicit no-change in Git. John can accept, reject, or redirect; the next turn repeats the interaction. This is not a prescribed methodology."></div>
+<figcaption><b>FIG. 02</b><a download="02-orchestrator-loop.svg" href="figures/02-orchestrator-loop.svg">Editable SVG</a>
+<a href="outlined/02-orchestrator-loop.svg" download>Outlined SVG</a>
+<a href="exports/02-orchestrator-loop.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+</figure>
+<figure id="fig03"><div class="paper" tabindex="0" role="region" aria-label="Figure 03"><img width="960" height="865" src="outlined/03-source-migration.svg" alt="The software passed. The proposal lost.. Read-only audit of 77 source records on September 6, 2026. Twenty-eight records had proposed mappings for all five dimensions, shown as 28 solid squares. Forty-nine had at least one unresolved mapping, shown as 49 diagonally marked squares. All source files were left untouched. Even the 28 resolved proposals still required policy ratification; the test did not authorize migration."></div>
+<figcaption><b>FIG. 03</b><a download="03-source-migration.svg" href="figures/03-source-migration.svg">Editable SVG</a>
+<a href="outlined/03-source-migration.svg" download>Outlined SVG</a>
+<a href="exports/03-source-migration.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+</figure>
+<figure id="fig04"><div class="paper" tabindex="0" role="region" aria-label="Figure 04"><img width="960" height="950" src="outlined/04-turn-shapes.svg" alt="Short prompts, long replies.. Human prompts and ADAM replies on one word-count scale. Across 32 pairs in ADAM 2 the medians were 58 and 757 words. Across 36 pairs in ADAM 3 the medians were 37.5 and 566. ADAM 1 is shown separately because its export is incomplete."></div>
+<figcaption><b>FIG. 04</b><a download="04-turn-shapes.svg" href="figures/04-turn-shapes.svg">Editable SVG</a>
+<a download="04-turn-shapes-outlined.svg" href="outlined/04-turn-shapes.svg">Outlined SVG</a>
+<a href="exports/04-turn-shapes.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+<details><summary>Read figure 04 as text</summary>
+<p>AI WORK AUTOPSY / FIG. 04</p>
+<p>CH. 01</p>
+<p>Short prompts, long replies.</p>
+<p>Median word counts in the saved conversations.</p>
+<p>ADAM 2</p>
+<p>12 of 32 human prompts had 25 words or fewer.</p>
+<p>Human</p>
+<p>58</p>
+<p>Assistant</p>
+<p>757</p>
+<p>ADAM 3</p>
+<p>14 of 36 human prompts had 25 words or fewer.</p>
+<p>Human</p>
+<p>37.5</p>
+<p>Assistant</p>
+<p>566</p>
+<p>Each gray track runs from 0 to 800 words.</p>
+<p>ADAM 1 / ARCHIVE NOTE</p>
+<p>Gaps and ordering issues limit comparisons. In the fuller export, John’s median was 56 words and ADAM’s was 737. Of 79 human prompts, 27 had 25 words or fewer.</p>
+<p>Message length tells us little about the effort behind a reply or a prompt.</p>
+</details>
+</figure>
+<figure id="fig05"><div class="paper" tabindex="0" role="region" aria-label="Figure 05"><img width="960" height="1073" src="outlined/05-stale-handoff.svg" alt="What the handoff missed. During Brain Swap on September 6, ADAM 2 found newer review results in Git than the handoff described. ADAM 2 assessed the results and revised the decision. John still had to explain who should run local work."></div>
+<figcaption><b>FIG. 05</b><a download="05-stale-handoff.svg" href="figures/05-stale-handoff.svg">Editable SVG</a>
+<a download="05-stale-handoff-outlined.svg" href="outlined/05-stale-handoff.svg">Outlined SVG</a>
+<a href="exports/05-stale-handoff.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+<details><summary>Read figure 05 as text</summary>
+<p>AI WORK AUTOPSY / FIG. 05</p>
+<p>CH. 03</p>
+<p>What the handoff missed</p>
+<p>During Brain Swap, ADAM 2 checked the summary against Git.</p>
+<p>HANDOFF</p>
+<p>The last checkpoint</p>
+<p>The first chat outlined the work so far and proposed the next step.</p>
+<p>GIT</p>
+<p>The current branch</p>
+<p>The branch already held review results newer than the summary’s checkpoint.</p>
+<p>WHAT WENT STALE?</p>
+<p>The plan for what to do next.</p>
+<p>ADAM 2 compared the records, read the new findings and revised the decision before moving on.</p>
+<p>06 SEP 2026 / GIT HISTORY / EASTERN TIME</p>
+<p>11:21</p>
+<p>c9cb894</p>
+<p>The project saved the review results.</p>
+<p>11:33</p>
+<p>076c90c</p>
+<p>ADAM 2 assessed the findings.</p>
+<p>11:37</p>
+<p>3d805f6</p>
+<p>ADAM 2 revised and accepted DEC-0011.</p>
+<p>Git showed what had happened. John still had to explain who would run each task and which work had to stay local.</p>
+</details>
+</figure>
+<figure id="fig06"><div class="paper" tabindex="0" role="region" aria-label="Figure 06"><img width="960" height="1010" src="outlined/06-framework-death.svg" alt="The framework died. The concerns stayed.. On September 5 the project retired the fixed sequence Choose, Ground, Collaborate, Verify, Compound. Questions about responsibility, information, checks, adaptation and success remained useful throughout the work."></div>
+<figcaption><b>FIG. 06</b><a download="06-framework-death.svg" href="figures/06-framework-death.svg">Editable SVG</a>
+<a download="06-framework-death-outlined.svg" href="outlined/06-framework-death.svg">Outlined SVG</a>
+<a href="exports/06-framework-death.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+<details><summary>Read figure 06 as text</summary>
+<p>AI WORK AUTOPSY / FIG. 06</p>
+<p>CH. 05</p>
+<p>The framework died. The concerns stayed.</p>
+<p>We started checking the work long before step four.</p>
+<p>RETIRED / 05 SEP 2026</p>
+<p>Choose → Ground → Collaborate → Verify → Compound</p>
+<p>WHAT SURVIVED?</p>
+<p>Allocation</p>
+<p>Who decides what to delegate and to whom?</p>
+<p>State</p>
+<p>Which information is actually guiding the work?</p>
+<p>Checking</p>
+<p>What can this check establish?</p>
+<p>Adaptation</p>
+<p>What changes if the setup fails?</p>
+<p>Success</p>
+<p>Which outcome matters, and to whom?</p>
+<p>These questions can come up in any order, more than once.</p>
+</details>
+</figure>
+<figure id="fig07"><div class="paper" tabindex="0" role="region" aria-label="Figure 07"><img width="960" height="1094" src="outlined/07-study-outcomes.svg" alt="Better at what, exactly?. Five studies compared different outcomes. Selected consulting tasks took less time with GPT-4, but accuracy fell on another task. Developers took longer with early AI tools. Students improved at assisted practice, with no detectable tutor gain on a later exam. Radiologists saw no average benefit from seeing AI predictions. The pooled result for human and AI teams depended on the comparison."></div>
+<figcaption><b>FIG. 07</b><a download="07-study-outcomes.svg" href="figures/07-study-outcomes.svg">Editable SVG</a>
+<a download="07-study-outcomes-outlined.svg" href="outlined/07-study-outcomes.svg">Outlined SVG</a>
+<a href="exports/07-study-outcomes.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+<details><summary>Read figure 07 as text</summary>
+<p>AI WORK AUTOPSY / FIG. 07</p>
+<p>CH. 06</p>
+<p>Better at what, exactly?</p>
+<p>Five studies asked different questions about AI at work.</p>
+<p>Consulting tasks</p>
+<p>JAGGED FRONTIER</p>
+<p>GPT-4 users took 25.1% less time on selected tasks. On a different task, they were less likely to be right.</p>
+<p>Software development</p>
+<p>METR</p>
+<p>With early-2025 AI tools available, experienced developers took 19% longer on issues in familiar repositories.</p>
+<p>Math practice and exams</p>
+<p>BASTANI ET AL.</p>
+<p>The AI tutor group beat the control group by 127% in practice. Researchers found no gain on the unaided exam.</p>
+<p>Diagnostic quality</p>
+<p>AGARWAL ET AL.</p>
+<p>In a study of 227 radiologists, displaying AI predictions did not improve diagnostic quality on average.</p>
+<p>Human and AI teams</p>
+<p>VACCARO ET AL.</p>
+<p>On average, teams beat humans working alone. They fell short of the stronger solo performer, whether human or AI.</p>
+<p>Time saved on a task and later exam scores measure different things.</p>
+</details>
+</figure>
+<figure id="fig08"><div class="paper" tabindex="0" role="region" aria-label="Figure 08"><img width="960" height="1077" src="outlined/08-measured-vs-not.svg" alt="What we measured. What we didn’t.. The reported $3.79 in direct API usage on September 6 and 7 included an estimated $1.48 for two experiment calls. The $20 monthly plan was separate. The project did not track total human time or establish an overall return."></div>
+<figcaption><b>FIG. 08</b><a download="08-measured-vs-not.svg" href="figures/08-measured-vs-not.svg">Editable SVG</a>
+<a download="08-measured-vs-not-outlined.svg" href="outlined/08-measured-vs-not.svg">Outlined SVG</a>
+<a href="exports/08-measured-vs-not.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+<details><summary>Read figure 08 as text</summary>
+<p>AI WORK AUTOPSY / FIG. 08</p>
+<p>CH. 07</p>
+<p>What we measured. What we didn’t.</p>
+<p>The API bill covered a small part of the work.</p>
+<p>$3.79</p>
+<p>Direct API usage</p>
+<p>John’s reported total for September 6–7, 2026.</p>
+<p>235,624 input tokens and 136,366 output tokens.</p>
+<p>$1.48</p>
+<p>Included in the $3.79</p>
+<p>List-price estimate for the two planned API calls in the framework-blind experiment.</p>
+<p>$20</p>
+<p>per month</p>
+<p>Separate ChatGPT subscription</p>
+<p>The plan included a limited Codex allowance. John bought no extra credits for this work.</p>
+<p>WHAT WENT UNMEASURED?</p>
+<p>Hours spent on the project</p>
+<p>We didn’t log the hours we spent setting up the work, checking results, interpreting findings and fixing mistakes.</p>
+<p>The bill alone can’t tell us whether we saved time or money overall.</p>
+</details>
+</figure>
+<figure id="fig09"><div class="paper" tabindex="0" role="region" aria-label="Figure 09"><img width="960" height="1272" src="outlined/09-source-evidence-claim.svg" alt="From paper to manuscript. One consulting study produced two evidence records. Participants with GPT-4 finished more tasks in one setting and were less accurate on another task. These results and other studies informed claim CLM-0005 about limits on generalization. Testing locally was the author’s recommendation."></div>
+<figcaption><b>FIG. 09</b><a download="09-source-evidence-claim.svg" href="figures/09-source-evidence-claim.svg">Editable SVG</a>
+<a download="09-source-evidence-claim-outlined.svg" href="outlined/09-source-evidence-claim.svg">Outlined SVG</a>
+<a href="exports/09-source-evidence-claim.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+<details><summary>Read figure 09 as text</summary>
+<p>AI WORK AUTOPSY / FIG. 09</p>
+<p>CH. 08</p>
+<p>From paper to manuscript</p>
+<p>How a consulting study shaped a practical recommendation.</p>
+<p>SOURCE</p>
+<p>Jagged Frontier</p>
+<p>Dell’Acqua and colleagues tested 758 knowledge workers with or without GPT-4.</p>
+<p>EVD-0001</p>
+<p>Inside the frontier</p>
+<p>GPT-4 users completed 12.2% more tasks and took 25.1% less time on average.</p>
+<p>EVD-0002</p>
+<p>Outside the frontier</p>
+<p>On another task, participants using GPT-4 were less likely to reach the correct solution.</p>
+<p>CLAIM</p>
+<p>CLM-0005</p>
+<p>These and other findings led us to question whether gains would carry over to new tasks, people or settings.</p>
+<p>MANUSCRIPT</p>
+<p>Test it on your own work.</p>
+<p>We proposed the local test. The study didn’t cover our workflow.</p>
+<p>CHECKS &amp; REPAIR</p>
+<p>If a draft says GPT-4 always helps, check it against the second finding. Rewrite it to say where the gains occurred.</p>
+<p>Two records from one paper still count as one study.</p>
+</details>
+</figure>
+<figure id="fig10"><div class="paper" tabindex="0" role="region" aria-label="Figure 10"><img width="960" height="930" src="outlined/10-five-questions.svg" alt="What I’d actually keep. A checklist figure listing five surviving questions: what arrangement is being used, what information is in control, what each check establishes, what outcome counts as success, and what would trigger a change of setup or conclusion. It is presented as a practical checklist rather than a new framework."></div>
+<figcaption><b>FIG. 10</b><a download="10-five-questions.svg" href="figures/10-five-questions.svg">Editable SVG</a>
+<a href="outlined/10-five-questions.svg" download>Outlined SVG</a>
+<a href="exports/10-five-questions.png" download>2× PNG</a>
+<a href="#top">Back to index ↑</a></figcaption>
+</figure>
+</main></body></html>

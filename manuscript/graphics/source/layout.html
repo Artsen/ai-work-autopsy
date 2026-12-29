@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Work Autopsy · Figure layouts 04–09</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#d4d2cb}
+article{width:960px;padding:36px 48px 34px;display:grid;background:#f4f2eb;margin:24px auto;color:#111111;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;break-after:page}
+header,section,div,aside,footer{display:grid;grid-template-columns:1fr}
+p,h1,h2,h3,hr{margin:0;padding:0;border:0}
+p{font-size:24px;line-height:1.27}
+h1{font-size:53px;font-weight:700;line-height:1.08;letter-spacing:-1.5px}
+h2{font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-0.3px}
+h3{font-size:26px;font-weight:700;line-height:1.22}
+header{padding:0 0 36px}
+.mast{grid-template-columns:8px 1fr 150px;gap:12px;align-items:center;border-bottom:1.5px solid #111111;padding:0 0 12px;margin-bottom:14px}
+.flag{width:8px;height:23px;background:#b42930}
+.meta{font-family:"DejaVu Sans Mono","Courier New",monospace;font-size:23px;line-height:1.2;letter-spacing:1px;color:#55534f}
+.sub{font-size:27px;line-height:1.25;color:#55534f;margin-top:6px}
+section{padding:0 10px}
+footer{border-top:1.5px solid #111111;padding:17px 0 0;margin-top:36px;gap:4px}
+.note{font-size:22px;line-height:1.28;color:#55534f}
+.small{font-size:21px;line-height:1.3;color:#55534f}
+.code{font-family:"DejaVu Sans Mono","Courier New",monospace;font-size:21px;line-height:1.28;color:#55534f}
+.kicker{font-family:"DejaVu Sans Mono","Courier New",monospace;font-size:23px;font-weight:700;line-height:1.23;letter-spacing:0.35px}
+.red{color:#b42930}
+.bold{font-weight:700}
+.right{text-align:right}
+.center{text-align:center}
+.box{border:2px solid #111111;padding:19px 24px;gap:8px}
+.shade{background:#e7e4dc}
+.two{grid-template-columns:1fr 1fr;gap:28px}
+.stack{gap:20px}
+.tight{gap:6px}
+.room{gap:14px}
+.lined{border-top:1.5px solid #b7b3aa;padding:14px 0 0}
+hr{height:1.5px;background:#b7b3aa}
+.legend{grid-template-columns:158px 1fr;gap:20px;align-items:center;padding:0 0 13px;border-bottom:1.5px solid #b7b3aa;margin-bottom:4px}
+.chart{grid-template-columns:128px 1fr 94px;gap:18px;align-items:center}
+.number{font-family:"DejaVu Sans Mono","Courier New",monospace;font-size:27px;line-height:1.25;font-weight:700;text-align:right}
+.track{background:#dfdcd3;height:19px}
+.fill{background:#111111;height:19px}
+.human{background:#b42930}
+.context{padding:18px 24px;gap:7px;border-left:5px solid #55534f}
+.join{display:block;width:844px;height:54px}
+.log{grid-template-columns:88px 120px 1fr;align-items:center;gap:16px}
+.labelled{grid-template-columns:212px 1fr;gap:18px;align-items:center}
+.old{grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:21px 24px}
+.cross{width:42px;height:42px}
+.verbs{font-size:24px;font-weight:700;line-height:1.25}
+.eyebrow{margin-top:14px}
+.question{grid-template-columns:176px 1fr;gap:22px;padding:16px 24px;align-items:center}
+.study{grid-template-columns:1fr 248px;gap:14px;align-items:center}
+.studies{gap:16px}
+.result{padding:16px 24px;gap:6px}
+.amount{font-size:53px;line-height:1.12;letter-spacing:-1px;font-weight:700}
+.minor{font-size:41px;line-height:1.15;letter-spacing:-0.6px;font-weight:700}
+.cost{grid-template-columns:169px 1fr;gap:22px;align-items:center}
+.inside{grid-template-columns:165px 1fr;gap:22px;align-items:center;background:#e7e4dc;border-left:5px solid #b42930;padding:17px 18px}
+.plan{grid-template-columns:169px 1fr;gap:22px;align-items:center}
+.chain{grid-template-columns:201px 1fr;gap:23px;align-items:center}
+.source{grid-template-columns:201px 1fr;gap:23px;align-items:center}
+.fork{display:block;width:844px;height:54px}
+.drop{display:block;width:844px;height:46px}
+.repair{padding:16px 22px;border-left:5px solid #b42930;gap:6px;margin-top:22px}
+@media print{body{background:white}article{margin:0}}
+</style>
+</head>
+<body>
+<article id="f04" data-file="04-turn-shapes" aria-label="Human prompts and ADAM replies on one word-count scale. Across 32 pairs in ADAM 2 the medians were 58 and 757 words. Across 36 pairs in ADAM 3 the medians were 37.5 and 566. ADAM 1 is shown separately because its export is incomplete.">
+<header>
+<div class="mast"><div class="flag"></div><p class="meta">AI WORK AUTOPSY / FIG. 04</p><p class="meta right">CH. 01</p></div>
+<h1>Short prompts, long replies.</h1>
+<p class="sub">Median word counts in the saved conversations.</p>
+</header>
+<section class="stack">
+<div class="box">
+<div class="legend"><h2>ADAM 2</h2><p class="right">12 of 32 human prompts had 25 words or fewer.</p></div>
+<div class="chart"><p class="bold red">Human</p><div class="track"><div class="fill human" data-words="58" style="width:7.25%"></div></div><p class="number red">58</p></div>
+<div class="chart"><p class="bold">Assistant</p><div class="track"><div class="fill" data-words="757" style="width:94.625%"></div></div><p class="number">757</p></div>
+</div>
+<div class="box">
+<div class="legend"><h2>ADAM 3</h2><p class="right">14 of 36 human prompts had 25 words or fewer.</p></div>
+<div class="chart"><p class="bold red">Human</p><div class="track"><div class="fill human" data-words="37.5" style="width:4.6875%"></div></div><p class="number red">37.5</p></div>
+<div class="chart"><p class="bold">Assistant</p><div class="track"><div class="fill" data-words="566" style="width:70.75%"></div></div><p class="number">566</p></div>
+</div>
+<p class="note">Each gray track runs from 0 to 800 words.</p>
+<aside class="context shade"><p class="kicker">ADAM 1 / ARCHIVE NOTE</p>
+<p>Gaps and ordering issues limit comparisons. In the fuller export, John’s median was 56 words and ADAM’s was 737.<br>Of 79 human prompts, 27 had 25 words or fewer.</p></aside>
+</section>
+<footer><p class="note">Message length tells us little about the effort behind a reply or a prompt.</p></footer>
+</article>
+
+<article id="f05" data-file="05-stale-handoff" aria-label="During Brain Swap on September 6, ADAM 2 found newer review results in Git than the handoff described. ADAM 2 assessed the results and revised the decision. John still had to explain who should run local work.">
+<header>
+<div class="mast"><div class="flag"></div><p class="meta">AI WORK AUTOPSY / FIG. 05</p><p class="meta right">CH. 03</p></div>
+<h1>What the handoff missed</h1>
+<p class="sub">During Brain Swap, ADAM 2 checked the summary against Git.</p>
+</header>
+<section>
+<div class="two">
+<div class="box"><p class="kicker">HANDOFF</p><h2>The last checkpoint</h2><p>The first chat outlined the work so far and proposed the next step.</p></div>
+<div class="box shade"><p class="kicker">GIT</p><h2>The current branch</h2><p>The branch already held review results newer than the summary’s checkpoint.</p></div>
+</div>
+<svg class="join" viewBox="0 0 844 54" aria-hidden="true"><path d="M204 0 V20 H640 V0 M422 20 V44" stroke="#111111" stroke-width="2.5" fill="none"/><path d="M413 38 H431 L422 52 Z" fill="#111111"/></svg>
+<div class="box"><p class="kicker red">WHAT WENT STALE?</p>
+<h2>The plan for what to do next.</h2>
+<p>ADAM 2 compared the records, read the new findings and revised the decision before moving on.</p>
+</div>
+<div class="stack" style="margin-top:30px">
+<p class="code">06 SEP 2026 / GIT HISTORY / EASTERN TIME</p>
+<div class="log lined"><p class="code">11:21</p><p class="code red">c9cb894</p><p>The project saved the review results.</p></div>
+<div class="log lined"><p class="code">11:33</p><p class="code">076c90c</p><p>ADAM 2 assessed the findings.</p></div>
+<div class="log lined"><p class="code">11:37</p><p class="code">3d805f6</p><p>ADAM 2 revised and accepted DEC-0011.</p></div>
+</div>
+</section>
+<footer><p class="note">Git showed what had happened. John still had to explain who would run each task and which work had to stay local.</p></footer>
+</article>
+
+<article id="f06" data-file="06-framework-death" aria-label="On September 5 the project retired the fixed sequence Choose, Ground, Collaborate, Verify, Compound. Questions about responsibility, information, checks, adaptation and success remained useful throughout the work.">
+<header>
+<div class="mast"><div class="flag"></div><p class="meta">AI WORK AUTOPSY / FIG. 06</p><p class="meta right">CH. 05</p></div>
+<h1>The framework died.<br>The concerns stayed.</h1>
+<p class="sub">We started checking the work long before step four.</p>
+</header>
+<section class="stack">
+<div class="box shade old">
+<svg class="cross" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 3 L39 39 M3 39 L39 3" stroke="#b42930" stroke-width="5" fill="none"/></svg>
+<div class="tight"><p class="kicker red">RETIRED / 05 SEP 2026</p><p class="verbs">Choose → Ground → Collaborate → Verify → Compound</p></div>
+</div>
+<p class="kicker red eyebrow">WHAT SURVIVED?</p>
+<div class="box question"><h3>Allocation</h3><p>Who decides what to delegate and to whom?</p></div>
+<div class="box question"><h3>State</h3><p>Which information is actually guiding the work?</p></div>
+<div class="box question"><h3>Checking</h3><p>What can this check establish?</p></div>
+<div class="box question"><h3>Adaptation</h3><p>What changes if the setup fails?</p></div>
+<div class="box question"><h3>Success</h3><p>Which outcome matters, and to whom?</p></div>
+</section>
+<footer><p class="note">These questions can come up in any order, more than once.</p></footer>
+</article>
+
+<article id="f07" data-file="07-study-outcomes" aria-label="Five studies compared different outcomes. Selected consulting tasks took less time with GPT-4, but accuracy fell on another task. Developers took longer with early AI tools. Students improved at assisted practice, with no detectable tutor gain on a later exam. Radiologists saw no average benefit from seeing AI predictions. The pooled result for human and AI teams depended on the comparison.">
+<header>
+<div class="mast"><div class="flag"></div><p class="meta">AI WORK AUTOPSY / FIG. 07</p><p class="meta right">CH. 06</p></div>
+<h1>Better at what, exactly?</h1>
+<p class="sub">Five studies asked different questions about AI at work.</p>
+</header>
+<section class="studies">
+<div class="box result">
+<div class="study"><h2>Consulting tasks</h2><p class="kicker red right">JAGGED FRONTIER</p></div>
+<p>GPT-4 users took 25.1% less time on selected tasks.<br>On a different task, they were less likely to be right.</p>
+</div>
+<div class="box result">
+<div class="study"><h2>Software development</h2><p class="kicker red right">METR</p></div>
+<p>With early-2025 AI tools available, experienced developers took 19% longer on issues in familiar repositories.</p>
+</div>
+<div class="box result">
+<div class="study"><h2>Math practice and exams</h2><p class="kicker red right">BASTANI ET AL.</p></div>
+<p>The AI tutor group beat the control group by 127% in practice.<br>Researchers found no gain on the unaided exam.</p>
+</div>
+<div class="box result">
+<div class="study"><h2>Diagnostic quality</h2><p class="kicker red right">AGARWAL ET AL.</p></div>
+<p>In a study of 227 radiologists, displaying AI predictions did not improve diagnostic quality on average.</p>
+</div>
+<div class="box result">
+<div class="study"><h2>Human and AI teams</h2><p class="kicker red right">VACCARO ET AL.</p></div>
+<p>On average, teams beat humans working alone. They fell short of the stronger solo performer, whether human or AI.</p>
+</div>
+</section>
+<footer><p class="note">Time saved on a task and later exam scores measure different things.</p></footer>
+</article>
+
+<article id="f08" data-file="08-measured-vs-not" aria-label="The reported $3.79 in direct API usage on September 6 and 7 included an estimated $1.48 for two experiment calls. The $20 monthly plan was separate. The project did not track total human time or establish an overall return.">
+<header>
+<div class="mast"><div class="flag"></div><p class="meta">AI WORK AUTOPSY / FIG. 08</p><p class="meta right">CH. 07</p></div>
+<h1>What we measured.<br>What we didn’t.</h1>
+<p class="sub">The API bill covered a small part of the work.</p>
+</header>
+<section class="stack">
+<div class="box room" style="gap:21px">
+<div class="cost">
+<p class="amount">$3.79</p>
+<div class="tight"><h2>Direct API usage</h2><p>John’s reported total for September 6–7, 2026.</p><p class="small">235,624 input tokens and 136,366 output tokens.</p></div>
+</div>
+<div class="inside">
+<p class="minor red">$1.48</p>
+<div class="tight"><h3>Included in the $3.79</h3><p>List-price estimate for the two planned API calls in the framework-blind experiment.</p></div>
+</div>
+</div>
+<div class="box plan">
+<div><p class="minor">$20</p><p class="note">per month</p></div>
+<div class="tight"><h2>Separate ChatGPT subscription</h2><p>The plan included a limited Codex allowance. John bought no extra credits for this work.</p></div>
+</div>
+<div class="box room">
+<p class="kicker red">WHAT WENT UNMEASURED?</p>
+<h2>Hours spent on the project</h2>
+<p>We didn’t log the hours we spent setting up the work, checking results, interpreting findings and fixing mistakes.</p>
+</div>
+</section>
+<footer><p class="note">The bill alone can’t tell us whether we saved time or money overall.</p></footer>
+</article>
+
+<article id="f09" data-file="09-source-evidence-claim" aria-label="One consulting study produced two evidence records. Participants with GPT-4 finished more tasks in one setting and were less accurate on another task. These results and other studies informed claim CLM-0005 about limits on generalization. Testing locally was the author’s recommendation.">
+<header>
+<div class="mast"><div class="flag"></div><p class="meta">AI WORK AUTOPSY / FIG. 09</p><p class="meta right">CH. 08</p></div>
+<h1>From paper to manuscript</h1>
+<p class="sub">How a consulting study shaped a practical recommendation.</p>
+</header>
+<section>
+<div class="box source">
+<p class="kicker red">SOURCE</p>
+<div class="tight"><h2>Jagged Frontier</h2><p>Dell’Acqua and colleagues tested 758 knowledge workers with or without GPT-4.</p></div>
+</div>
+<svg class="fork" viewBox="0 0 844 54" aria-hidden="true"><path d="M422 0 V20 M204 44 V20 H640 V44" stroke="#111111" stroke-width="2.5" fill="none"/><path d="M195 38 H213 L204 52 Z M631 38 H649 L640 52 Z" fill="#111111"/></svg>
+<div class="two">
+<div class="box shade"><p class="kicker red">EVD-0001</p><h3>Inside the frontier</h3><p>GPT-4 users completed<br>12.2% more tasks and took<br>25.1% less time on average.</p></div>
+<div class="box shade"><p class="kicker red">EVD-0002</p><h3>Outside the frontier</h3><p>On another task, participants using GPT-4 were less likely to reach the correct solution.</p></div>
+</div>
+<svg class="join" viewBox="0 0 844 54" aria-hidden="true"><path d="M204 0 V20 H640 V0 M422 20 V44" stroke="#111111" stroke-width="2.5" fill="none"/><path d="M413 38 H431 L422 52 Z" fill="#111111"/></svg>
+<div class="box chain">
+<div class="tight"><p class="kicker red">CLAIM</p><p class="code">CLM-0005</p></div>
+<p>These and other findings led us to question whether gains would carry over to new tasks, people or settings.</p>
+</div>
+<svg class="drop" viewBox="0 0 844 46" aria-hidden="true"><path d="M422 0 V40" stroke="#111111" stroke-width="2.5" fill="none"/><path d="M413 30 H431 L422 44 Z" fill="#111111"/></svg>
+<div class="box chain"><p class="kicker red">MANUSCRIPT</p>
+<div class="tight"><h3>Test it on your own work.</h3><p>We proposed the local test. The study didn’t cover our workflow.</p></div></div>
+<aside class="repair shade"><p class="kicker red">CHECKS &amp; REPAIR</p><p>If a draft says GPT-4 always helps, check it against the second finding. Rewrite it to say where the gains occurred.</p></aside>
+</section>
+<footer><p class="note">Two records from one paper still count as one study.</p></footer>
+</article>
+</body>
+</html>

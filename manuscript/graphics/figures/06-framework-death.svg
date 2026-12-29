@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1010" viewBox="0 0 960 1010" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">The framework died. The concerns stayed.</title>
+  <desc id="desc">On September 5 the project retired the fixed sequence Choose, Ground, Collaborate, Verify, Compound. Questions about responsibility, information, checks, adaptation and success remained useful throughout the work.</desc>
+  <rect x="0" y="0" width="960" height="1010" fill="#f4f2eb"/>
+  <g id="header-2">
+    <g id="mast-3">
+      <rect x="48" y="75.6" width="864" height="1.5" fill="#111111"/>
+      <g id="flag-4">
+        <rect x="48" y="38.3" width="8" height="23" fill="#b42930"/>
+      </g>
+      <text id="meta-5-1" x="68" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" letter-spacing="1">AI WORK AUTOPSY / FIG. 06</text>
+      <text id="meta-6-1" x="912" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" text-anchor="end" letter-spacing="1">CH. 05</text>
+    </g>
+    <text id="h1-7-1" x="48" y="135.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="53" fill="#111111" font-weight="700" letter-spacing="-1.5">The framework died.</text>
+    <text id="h1-7-2" x="48" y="192.86" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="53" fill="#111111" font-weight="700" letter-spacing="-1.5">The concerns stayed.</text>
+    <text id="sub-8-1" x="48" y="236.555" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="27" fill="#55534f">We started checking the work long before step four.</text>
+  </g>
+  <g id="stack-9">
+    <g id="box-10">
+      <rect x="58" y="281.33" width="844" height="110.29" fill="#e7e4dc"/>
+      <rect x="59" y="282.33" width="842" height="108.29" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="cross-11" transform="translate(84 315.475)">
+        <path d="M3 3 L39 39 M3 39 L39 3" stroke="#b42930" stroke-width="5" fill="none"/>
+      </g>
+      <g id="tight-12">
+        <text id="kicker-13-1" x="142" y="325.375" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">RETIRED / 05 SEP 2026</text>
+        <text id="verbs-14-1" x="142" y="360.82" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111" font-weight="700">Choose → Ground → Collaborate → Verify → Compound</text>
+      </g>
+    </g>
+    <text id="kicker-15-1" x="58" y="446.665" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">WHAT SURVIVED?</text>
+    <g id="box-16">
+      <rect x="59" y="474.91" width="842" height="65.72" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="h3-17-1" x="84" y="515.57" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Allocation</text>
+      <text id="p-18-1" x="282" y="514.97" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Who decides what to delegate and to whom?</text>
+    </g>
+    <g id="box-19">
+      <rect x="59" y="562.63" width="842" height="65.72" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="h3-20-1" x="84" y="603.29" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">State</text>
+      <text id="p-21-1" x="282" y="602.69" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Which information is actually guiding the work?</text>
+    </g>
+    <g id="box-22">
+      <rect x="59" y="650.35" width="842" height="65.72" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="h3-23-1" x="84" y="691.01" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Checking</text>
+      <text id="p-24-1" x="282" y="690.41" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">What can this check establish?</text>
+    </g>
+    <g id="box-25">
+      <rect x="59" y="738.07" width="842" height="65.72" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="h3-26-1" x="84" y="778.73" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Adaptation</text>
+      <text id="p-27-1" x="282" y="778.13" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">What changes if the setup fails?</text>
+    </g>
+    <g id="box-28">
+      <rect x="59" y="825.79" width="842" height="65.72" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="h3-29-1" x="84" y="866.45" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Success</text>
+      <text id="p-30-1" x="282" y="865.85" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Which outcome matters, and to whom?</text>
+    </g>
+  </g>
+  <g id="footer-31">
+    <rect x="48" y="928.51" width="864" height="1.5" fill="#111111"/>
+    <text id="note-32-1" x="48.064" y="967.69" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">These questions can come up in any order, more than once.</text>
+  </g>
+</svg>

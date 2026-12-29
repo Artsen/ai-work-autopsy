@@ -28,7 +28,7 @@ These are intentionally smaller than source records and narrower than manuscript
 | EVD-0016 | Context + iteration + review are already mainstream prompting advice | Gemini Prompting Guide | differentiation |
 | EVD-0017 | Mainstream vendor guidance already says to establish measurable outcomes | AI Skills Playbook | measurement baseline |
 | EVD-0018 | Delegation, description, discernment, and diligence already exist as an AI-fluency framework | AI Fluency summary | differentiation |
-| EVD-0019 | Deterministic tests can certify bad patches when the oracle is incomplete | UTBoost | VERIFY / oracle validity |
+| EVD-0019 | Gaps in test coverage and log parsing can let faulty patches pass | UTBoost | VERIFY / oracle validity |
 | EVD-0020 | Selective automation nearly captured the best collaboration policy | Designing Human-AI Collaboration | CHOOSE / allocation |
 | EVD-0021 | AI predictions did not improve average radiologist performance | Radiology experiment | CHOOSE / COLLABORATE |
 | EVD-0022 | Multi-agent debate often fails to beat strong simple baselines | Stop Overvaluing MAD | VERIFY / agents |
@@ -147,6 +147,7 @@ Issue #24 processes the highest-value omitted or unprogressed studies found by E
 | EVD-0121 | Lower initial performers received larger writing-quality gains | Noy & Zhang writing experiment | Reviewed / Issue #24 |
 | EVD-0122 | Copilot-exposed OSS projects showed higher development activity and more PR rework | Xu et al. Microsoft OSS quasi-experiment | Reviewed / REV-0021 |
 | EVD-0123 | Copilot exposure coincided with different development/review shifts across contributor strata | Xu et al. Microsoft OSS quasi-experiment | Reviewed / REV-0021 |
+| EVD-0124 | One human-in-the-loop label contained three different collaboration modes | Randazzo et al. BCG field study | Reviewed / REV-0025 |
 
 ## Previously adjudicated intake context
 

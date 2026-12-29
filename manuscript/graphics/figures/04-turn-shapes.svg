@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="950" viewBox="0 0 960 950" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Short prompts, long replies.</title>
+  <desc id="desc">Human prompts and ADAM replies on one word-count scale. Across 32 pairs in ADAM 2 the medians were 58 and 757 words. Across 36 pairs in ADAM 3 the medians were 37.5 and 566. ADAM 1 is shown separately because its export is incomplete.</desc>
+  <rect x="0" y="0" width="960" height="950" fill="#f4f2eb"/>
+  <g id="header-2">
+    <g id="mast-3">
+      <rect x="48" y="75.6" width="864" height="1.5" fill="#111111"/>
+      <g id="flag-4">
+        <rect x="48" y="38.3" width="8" height="23" fill="#b42930"/>
+      </g>
+      <text id="meta-5-1" x="68" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" letter-spacing="1">AI WORK AUTOPSY / FIG. 04</text>
+      <text id="meta-6-1" x="912" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" text-anchor="end" letter-spacing="1">CH. 01</text>
+    </g>
+    <text id="h1-7-1" x="48" y="135.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="53" fill="#111111" font-weight="700" letter-spacing="-1.5">Short prompts, long replies.</text>
+    <text id="sub-8-1" x="48" y="179.315" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="27" fill="#55534f">Median word counts in the saved conversations.</text>
+  </g>
+  <g id="stack-9">
+    <g id="box-10">
+      <rect x="59" y="225.09" width="842" height="176.8" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="legend-11">
+        <rect x="84" y="292.89" width="792" height="1.5" fill="#b7b3aa"/>
+        <text id="h2-12-1" x="84" y="271.19" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">ADAM 2</text>
+        <text id="right-13-1" x="876" y="269.69" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111" text-anchor="end">12 of 32 human prompts had 25 words or fewer.</text>
+      </g>
+      <g id="chart-14">
+        <text id="bold-15-1" x="84" y="330.465" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#b42930" font-weight="700">Human</text>
+        <g id="track-16">
+          <rect x="230" y="313.765" width="534" height="19" fill="#dfdcd3"/>
+          <g id="fill-17" data-words="58">
+            <rect x="230" y="313.765" width="38.715" height="19" fill="#b42930"/>
+          </g>
+        </g>
+        <text id="number-18-1" x="876" y="331.365" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="27" fill="#b42930" text-anchor="end" font-weight="700">58</text>
+      </g>
+      <g id="chart-19">
+        <text id="bold-20-1" x="84" y="372.215" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111" font-weight="700">Assistant</text>
+        <g id="track-21">
+          <rect x="230" y="355.515" width="534" height="19" fill="#dfdcd3"/>
+          <g id="fill-22" data-words="757">
+            <rect x="230" y="355.515" width="505.298" height="19" fill="#111111"/>
+          </g>
+        </g>
+        <text id="number-23-1" x="876" y="373.115" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="27" fill="#111111" text-anchor="end" font-weight="700">757</text>
+      </g>
+    </g>
+    <g id="box-24">
+      <rect x="59" y="423.89" width="842" height="176.8" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="legend-25">
+        <rect x="84" y="491.69" width="792" height="1.5" fill="#b7b3aa"/>
+        <text id="h2-26-1" x="84" y="469.99" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">ADAM 3</text>
+        <text id="right-27-1" x="876" y="468.49" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111" text-anchor="end">14 of 36 human prompts had 25 words or fewer.</text>
+      </g>
+      <g id="chart-28">
+        <text id="bold-29-1" x="84" y="529.265" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#b42930" font-weight="700">Human</text>
+        <g id="track-30">
+          <rect x="230" y="512.565" width="534" height="19" fill="#dfdcd3"/>
+          <g id="fill-31" data-words="37.5">
+            <rect x="230" y="512.565" width="25.031" height="19" fill="#b42930"/>
+          </g>
+        </g>
+        <text id="number-32-1" x="876" y="530.165" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="27" fill="#b42930" text-anchor="end" font-weight="700">37.5</text>
+      </g>
+      <g id="chart-33">
+        <text id="bold-34-1" x="84" y="571.015" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111" font-weight="700">Assistant</text>
+        <g id="track-35">
+          <rect x="230" y="554.315" width="534" height="19" fill="#dfdcd3"/>
+          <g id="fill-36" data-words="566">
+            <rect x="230" y="554.315" width="377.805" height="19" fill="#111111"/>
+          </g>
+        </g>
+        <text id="number-37-1" x="876" y="571.915" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="27" fill="#111111" text-anchor="end" font-weight="700">566</text>
+      </g>
+    </g>
+    <text id="note-38-1" x="58" y="642.37" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">Each gray track runs from 0 to 800 words.</text>
+    <g id="context-39">
+      <rect x="58" y="669.85" width="844" height="162.73" fill="#e7e4dc"/>
+      <rect x="58" y="669.85" width="5" height="162.73" fill="#55534f"/>
+      <text id="kicker-40-1" x="87" y="708.895" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#111111" font-weight="700" letter-spacing="0.35">ADAM 1 / ARCHIVE NOTE</text>
+      <text id="p-41-1" x="87" y="745.58" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Gaps and ordering issues limit comparisons. In the fuller export,</text>
+      <text id="p-41-2" x="88.242" y="776.06" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">John’s median was 56 words and ADAM’s was 737.</text>
+      <text id="p-41-3" x="87" y="806.54" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Of 79 human prompts, 27 had 25 words or fewer.</text>
+    </g>
+  </g>
+  <g id="footer-42">
+    <rect x="48" y="868.58" width="864" height="1.5" fill="#111111"/>
+    <text id="note-43-1" x="48" y="907.76" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">Message length tells us little about the effort behind a reply or a prompt.</text>
+  </g>
+</svg>

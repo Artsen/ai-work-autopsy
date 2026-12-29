@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1272" viewBox="0 0 960 1272" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">From paper to manuscript</title>
+  <desc id="desc">One consulting study produced two evidence records. Participants with GPT-4 finished more tasks in one setting and were less accurate on another task. These results and other studies informed claim CLM-0005 about limits on generalization. Testing locally was the author’s recommendation.</desc>
+  <rect x="0" y="0" width="960" height="1272" fill="#f4f2eb"/>
+  <g id="header-2">
+    <g id="mast-3">
+      <rect x="48" y="75.6" width="864" height="1.5" fill="#111111"/>
+      <g id="flag-4">
+        <rect x="48" y="38.3" width="8" height="23" fill="#b42930"/>
+      </g>
+      <text id="meta-5-1" x="68" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" letter-spacing="1">AI WORK AUTOPSY / FIG. 09</text>
+      <text id="meta-6-1" x="912" y="56.7" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#55534f" text-anchor="end" letter-spacing="1">CH. 08</text>
+    </g>
+    <text id="h1-7-1" x="48" y="135.62" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="53" fill="#111111" font-weight="700" letter-spacing="-1.5">From paper to manuscript</text>
+    <text id="sub-8-1" x="48" y="179.315" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="27" fill="#55534f">How a consulting study shaped a practical recommendation.</text>
+  </g>
+  <g id="section-9">
+    <g id="box-10">
+      <rect x="59" y="225.09" width="842" height="141.76" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="kicker-11-1" x="84" y="302.87" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">SOURCE</text>
+      <g id="tight-12">
+        <text id="h2-13-1" x="309.628" y="271.19" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="29" fill="#111111" font-weight="700" letter-spacing="-0.3">Jagged Frontier</text>
+        <text id="p-14-1" x="308" y="308.33" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">Dell’Acqua and colleagues tested 758</text>
+        <text id="p-14-2" x="308" y="338.81" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">knowledge workers with or without GPT-4.</text>
+      </g>
+    </g>
+    <g id="fork-15" transform="translate(58 367.85)">
+      <path d="M422 0 V20 M204 44 V20 H640 V44" stroke="#111111" stroke-width="2.5" fill="none"/>
+      <path d="M195 38 H213 L204 52 Z M631 38 H649 L640 52 Z" fill="#111111"/>
+    </g>
+    <g id="two-16">
+      <g id="box-17">
+        <rect x="58" y="421.85" width="408" height="209.45" fill="#e7e4dc"/>
+        <rect x="59" y="422.85" width="406" height="207.45" fill="none" stroke="#111111" stroke-width="2"/>
+        <text id="kicker-18-1" x="84" y="463.895" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">EVD-0001</text>
+        <text id="h3-19-1" x="84" y="502.8" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Inside the frontier</text>
+        <text id="p-20-1" x="84" y="541.3" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">GPT-4 users completed</text>
+        <text id="p-20-2" x="84" y="571.78" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">12.2% more tasks and took</text>
+        <text id="p-20-3" x="84" y="602.26" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">25.1% less time on average.</text>
+      </g>
+      <g id="box-21">
+        <rect x="494" y="421.85" width="408" height="209.45" fill="#e7e4dc"/>
+        <rect x="495" y="422.85" width="406" height="207.45" fill="none" stroke="#111111" stroke-width="2"/>
+        <text id="kicker-22-1" x="520" y="463.895" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">EVD-0002</text>
+        <text id="h3-23-1" x="520" y="502.8" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Outside the frontier</text>
+        <text id="p-24-1" x="520" y="541.3" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">On another task, participants</text>
+        <text id="p-24-2" x="520" y="571.78" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">using GPT-4 were less likely</text>
+        <text id="p-24-3" x="520" y="602.26" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">to reach the correct solution.</text>
+      </g>
+    </g>
+    <g id="join-25" transform="translate(58 631.3)">
+      <path d="M204 0 V20 H640 V0 M422 20 V44" stroke="#111111" stroke-width="2.5" fill="none"/>
+      <path d="M413 38 H431 L422 52 Z" fill="#111111"/>
+    </g>
+    <g id="box-26">
+      <rect x="59" y="686.3" width="842" height="131.44" fill="none" stroke="#111111" stroke-width="2"/>
+      <g id="tight-27">
+        <text id="kicker-28-1" x="84" y="742.48" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">CLAIM</text>
+        <text id="code-29-1" x="84" y="775.465" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="21" fill="#55534f">CLM-0005</text>
+      </g>
+      <text id="p-30-1" x="308.07" y="728.74" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">These and other findings led us to question</text>
+      <text id="p-30-2" x="308.035" y="759.22" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">whether gains would carry over to new tasks,</text>
+      <text id="p-30-3" x="308" y="789.7" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">people or settings.</text>
+    </g>
+    <g id="drop-31" transform="translate(58 818.74)">
+      <path d="M422 0 V40" stroke="#111111" stroke-width="2.5" fill="none"/>
+      <path d="M413 30 H431 L422 44 Z" fill="#111111"/>
+    </g>
+    <g id="box-32">
+      <rect x="59" y="865.74" width="842" height="138.68" fill="none" stroke="#111111" stroke-width="2"/>
+      <text id="kicker-33-1" x="84" y="941.98" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">MANUSCRIPT</text>
+      <g id="tight-34">
+        <text id="h3-35-1" x="308" y="909.4" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="26" fill="#111111" font-weight="700">Test it on your own work.</text>
+        <text id="p-36-1" x="308" y="945.9" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">We proposed the local test. The study didn’t</text>
+        <text id="p-36-2" x="308" y="976.38" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">cover our workflow.</text>
+      </g>
+    </g>
+    <g id="repair-37">
+      <rect x="58" y="1027.42" width="844" height="127.25" fill="#e7e4dc"/>
+      <rect x="58" y="1027.42" width="5" height="127.25" fill="#b42930"/>
+      <text id="kicker-38-1" x="85" y="1064.465" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="23" fill="#b42930" font-weight="700" letter-spacing="0.35">CHECKS &amp; REPAIR</text>
+      <text id="p-39-1" x="85" y="1100.15" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">If a draft says GPT-4 always helps, check it against the second</text>
+      <text id="p-39-2" x="85" y="1130.63" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="24" fill="#111111">finding. Rewrite it to say where the gains occurred.</text>
+    </g>
+  </g>
+  <g id="footer-40">
+    <rect x="48" y="1190.67" width="864" height="1.5" fill="#111111"/>
+    <text id="note-41-1" x="48.064" y="1229.85" font-family="Arial, 'Liberation Sans', Helvetica, 'DejaVu Sans', sans-serif" font-size="22" fill="#55534f">Two records from one paper still count as one study.</text>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+﻿row,trial_1_open_fields,trial_1_open_count,trial_1_rights_open,trial_1_all_five_mapped,trial_2_result,trial_2_rights_decision,trial_2_version_decision
+source-01,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-02,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-03,"artifact, rights, version",3,1,0,only gaps left,0,0
+source-04,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-05,"artifact, review, rights",3,1,0,only gaps left,0,0
+source-06,"artifact, review, rights",3,1,0,only gaps left,0,0
+source-07,"artifact, publication, review, rights, version",5,1,0,decision needed,0,1
+source-08,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-09,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-10,publication,1,0,0,decision needed,1,0
+source-11,none,0,0,1,decision needed,1,0
+source-12,publication,1,0,0,decision needed,1,0
+source-13,publication,1,0,0,decision needed,1,0
+source-14,none,0,0,1,decision needed,1,0
+source-15,version,1,0,0,decision needed,1,0
+source-16,none,0,0,1,decision needed,1,0
+source-17,none,0,0,1,decision needed,1,0
+source-18,publication,1,0,0,decision needed,1,0
+source-19,none,0,0,1,decision needed,1,0
+source-20,publication,1,0,0,decision needed,1,0
+source-21,publication,1,0,0,decision needed,1,0
+source-22,none,0,0,1,decision needed,1,0
+source-23,none,0,0,1,decision needed,1,0
+source-24,none,0,0,1,decision needed,1,0
+source-25,none,0,0,1,decision needed,1,0
+source-26,none,0,0,1,decision needed,1,0
+source-27,publication,1,0,0,decision needed,1,0
+source-28,none,0,0,1,decision needed,1,0
+source-29,none,0,0,1,decision needed,1,0
+source-30,none,0,0,1,decision needed,1,0
+source-31,version,1,0,0,decision needed,1,0
+source-32,publication,1,0,0,decision needed,1,0
+source-33,none,0,0,1,decision needed,1,0
+source-34,none,0,0,1,decision needed,1,0
+source-35,publication,1,0,0,decision needed,1,0
+source-36,publication,1,0,0,decision needed,1,0
+source-37,none,0,0,1,decision needed,1,0
+source-38,none,0,0,1,decision needed,1,0
+source-39,none,0,0,1,decision needed,1,0
+source-40,none,0,0,1,decision needed,1,0
+source-41,none,0,0,1,decision needed,1,0
+source-42,none,0,0,1,decision needed,1,0
+source-43,none,0,0,1,decision needed,1,0
+source-44,publication,1,0,0,decision needed,1,0
+source-45,none,0,0,1,decision needed,1,0
+source-46,none,0,0,1,decision needed,1,0
+source-47,none,0,0,1,decision needed,1,0
+source-48,none,0,0,1,decision needed,1,0
+source-49,publication,1,0,0,decision needed,1,0
+source-50,none,0,0,1,decision needed,1,0
+source-51,version,1,0,0,decision needed,1,0
+source-52,publication,1,0,0,decision needed,1,0
+source-53,publication,1,0,0,decision needed,1,0
+source-54,publication,1,0,0,decision needed,1,0
+source-55,none,0,0,1,decision needed,1,0
+source-56,publication,1,0,0,decision needed,1,0
+source-57,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-58,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-59,"artifact, review, rights",3,1,0,only gaps left,0,0
+source-60,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-61,"artifact, review, rights",3,1,0,only gaps left,0,0
+source-62,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-63,"artifact, review, rights",3,1,0,only gaps left,0,0
+source-64,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-65,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-66,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-67,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-68,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-69,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-70,"artifact, review, rights, version",4,1,0,only gaps left,0,0
+source-71,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-72,"artifact, publication, review, rights, version",5,1,0,decision needed,0,1
+source-73,"artifact, review, rights",3,1,0,only gaps left,0,0
+source-74,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-75,"artifact, review, rights",3,1,0,only gaps left,0,0
+source-76,"artifact, publication, review, rights, version",5,1,0,only gaps left,0,0
+source-77,"artifact, publication, review, rights",4,1,0,only gaps left,0,0
