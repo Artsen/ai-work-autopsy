@@ -9,6 +9,7 @@ A submitted note and its history are public under your GitHub name. If the reade
 ## Scoreboard
 
 <!-- reader-scoreboard:start -->
+We’ll post the first results when five notes have merged.
 <!-- reader-scoreboard:end -->
 
 We update this automatically. Just send your note with `Refs #72`. [How we count](../CONTRIBUTING.md#how-we-count)
