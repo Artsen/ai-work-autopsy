@@ -1,28 +1,35 @@
 # AI Work Autopsy
 
-> We used AI to write a report about using AI.
->
-> That sounds like a terrible idea.
->
-> So we kept the evidence.
+**[Read the book at johncrafts.com](https://johncrafts.com/ai-work-autopsy/)** · [Jump to the four project records](https://johncrafts.com/ai-work-autopsy/#project-records)
 
-This repository is the working record behind a research project about how people actually work well with generative AI when the work is complex enough that prompting tips stop being useful.
+I approved a sentence that began “So we designed a cleaner schema” and Claude asked who “we” was. If you came here from Chapter 9, start with [the notes from the first review](reviews/REV-0001-zero-context-adversarial-review.md) and [the proposal it set in motion](decisions/DEC-0007-separate-source-state-dimensions.md).
 
-It contains the manuscript, research notes, source provenance, atomic evidence, experiments, rejected ideas, AI-assisted drafts, critiques, decision records, verification work, and eventually selected conversation transcripts showing how the conclusions changed over time.
+This repository is now public. The full conversations remain private. You’ll find excerpts, experiment results, decisions and the drafts I changed my mind about. Where a record cites a message number, it points into a saved conversation. You can follow the changes here, but you can’t reconstruct every exchange.
 
-The point is not just to publish the finished report.
+## Follow a record back to the work
 
-**The point is to show how the report was made.**
+| In the book | Where to look |
+| --- | --- |
+| **2 · The claim and the objection** | Compare the [blind review packet](experiments/EXP-0002/blind-critic-packet.md) with the [extra context](experiments/EXP-0002/informed-critic-appendix.md). Read [the revised claim](https://github.com/Artsen/ai-work-autopsy/commit/bb02f9a6dfd63f68b125e27ce99a42299c25dcd6), then check [how the objections were counted](experiments/EXP-0008/analysis/adjudication-v1.md) against [the ten review records (CSV)](manuscript/graphics/v6.7/records/AI-Work-Autopsy-10-reviews.csv). |
+| **5 · Why the arrows came out** | Start with [the test we set for the framework](research/framework-kill-criteria.md), then read [the decision to retire it](decisions/DEC-0009-retire-five-verb-framework.md) and [what the blind experiment turned up](experiments/EXP-0009/analysis/EXP-0009-adjudication.md). |
+| **7 · The same 77 sources, twice** | Read [the proposal](decisions/DEC-0007-separate-source-state-dimensions.md). Compare the [first trial](research/audits/DEC-0007-source-state-dry-run.md) and [second trial](research/audits/DEC-0007-scoped-state-dry-run-v2.md) by source ID in [the 77 rows (CSV)](manuscript/graphics/v6.7/records/AI-Work-Autopsy-77-sources.csv). |
+| **9 · Who designed the schema?** | Compare [what I approved in V6.2](manuscript/v3/AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.2.md) with [the review notes](reviews/REV-0001-zero-context-adversarial-review.md), [the attribution notes](manuscript/v3/V3.1-V6.3-EDITORIAL-REVIEW.md) and [the corrected account in V6.7](manuscript/v3/AI-WORK-AUTOPSY-V3.1-READER-DRAFT-v6.7.md). |
 
-If the paper argues that AI-assisted work should be grounded, inspectable, iterative, adversarial, and verifiable, this repository is where we try to prove that by doing it that way.
+## Browse the archive
 
-Some of this will be polished. Some of it will be wrong. Some of it will consist of an AI confidently suggesting something stupid and me enthusiastically agreeing with it before we both figure out what happened.
+- **Book.** [V6.7](manuscript/graphics/v6.7/reading-proof.html) is the frozen illustrated proof. [The acceptance record](manuscript/v3/V3.1-V6.7-AUTHOR-ACCEPTANCE-2026-12-16.md) identifies the exact files. For earlier drafts, see [V1](manuscript/v1/AI-WORK-AUTOPSY-V1.md), [the rejected V2 draft](https://github.com/Artsen/ai-work-autopsy/blob/bbf7fc78ebc023452ffa7177d60f788347112f15/manuscript/v2/AI-WORK-AUTOPSY-V2-DRAFT.md) and [the later revisions](manuscript/v3/).
+- **Research.** Pick a [claim](research/claims/), follow its evidence IDs to the [evidence records](research/evidence/), then check the [sources](research/sources/).
+- **What changed and why.** Browse [experiments](experiments/), [decisions](decisions/), [reviews](reviews/) and [audits](research/audits/). Older notes describe the project as it stood when we wrote them.
 
-That is intentional.
+## Rights
 
-The sausage factory is part of the product.
+The [MIT License](LICENSE) applies only to this project’s code. The manuscript and all drafts, cover and figures, including embedded copies, are © 2026 John Crafts. **All rights reserved.** Third-party material remains subject to its own terms.
 
 ---
+
+## Original project notes
+
+The notes below preserve the working questions, rules and voice of the project while the book was taking shape.
 
 ## What we're actually trying to figure out
 
@@ -64,7 +71,7 @@ The current claim ledger contains seven supported claims covering:
 
 These are evidence boundaries, not seven steps.
 
-The manuscript phase is now testing whether those surviving boundaries can be turned into a coherent practitioner argument **without** smuggling in another ontology just because readers like diagrams.
+The manuscript phase tested whether those surviving boundaries could be turned into a coherent practitioner argument **without** smuggling in another ontology just because readers like diagrams.
 
 See:
 
@@ -77,7 +84,7 @@ See:
 
 ## This repo is also the playbook
 
-Eventually this repository should serve three jobs:
+We wanted the repository to do three jobs.
 
 1. **Report** — what we concluded.
 2. **Receipts** — how we got there.
@@ -120,7 +127,7 @@ See [`VOICE.md`](VOICE.md) for the working editorial guide.
 
 See [`workflow/VERIFICATION.md`](workflow/VERIFICATION.md) for the current verification architecture.
 
-## Current structure
+## Original project structure
 
 ```text
 .
@@ -163,9 +170,7 @@ That tool intentionally does **not** decide whether a paper was interpreted fair
 
 ## Publication and privacy
 
-This repository is private during active development, but the plan is to make it public after the report is released.
-
-So the standing assumption is simple:
+We kept the repository private during development and planned to open it after publication. That led to one standing rule.
 
 > **If it is committed, imagine a stranger reading it later.**
 
@@ -185,4 +190,4 @@ The original five-verb framework is now one of the things on the table.
 
 That is the point.
 
-The finished report should be whatever survives that process.
+The finished book is what survived that process.
