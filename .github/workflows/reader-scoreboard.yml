@@ -1,0 +1,64 @@
+name: Reader scoreboard
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+    branches: [main]
+    paths:
+      - 'reader-notes/**'
+      - 'tools/reader_scoreboard.py'
+      - 'tests/test_reader_scoreboard.py'
+      - '.github/workflows/reader-scoreboard.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'reader-notes/**'
+      - 'tools/reader_scoreboard.py'
+      - '.github/workflows/reader-scoreboard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check issue references and preview totals
+        run: python3 -I tools/reader_scoreboard.py --event "$GITHUB_EVENT_PATH"
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'Artsen/ai-work-autopsy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: reader-scoreboard-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Recount from current main and publish only the reader guide
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin refs/heads/main
+            git switch --detach FETCH_HEAD
+            python3 -I tools/reader_scoreboard.py --write
+            if git diff --quiet -- reader-notes/README.md; then
+              echo "Scoreboard already current."
+              exit 0
+            fi
+            git commit -m 'Refresh the reader scoreboard' --only -- reader-notes/README.md
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1

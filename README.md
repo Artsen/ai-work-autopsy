@@ -6,7 +6,7 @@ I approved a sentence that began “So we designed a cleaner schema” and Claud
 
 This repository is now public. The full conversations remain private. You’ll find excerpts, experiment results, decisions and the drafts I changed my mind about. Where a record cites a message number, it points into a saved conversation. You can follow the changes here, but you can’t reconstruct every exchange.
 
-**Got five minutes?** Read the opening and [tell me where you quit](reader-notes/).
+**[Can your AI guess where you’ll get bored?](https://github.com/Artsen/ai-work-autopsy/issues/72)** It gets one sentence. You get five minutes. Quit wherever you’d really quit. [How to play](CONTRIBUTING.md) · [Reader scoreboard](reader-notes/README.md#scoreboard)
 
 ## Follow a record back to the work
 
