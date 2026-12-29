@@ -1,14 +1,14 @@
 # Reader notes
 
-I've had this book reviewed by plenty of AI. These notes are from people.
+Can your AI guess the paragraph where you’ll get bored? Give it [the rules](../CONTRIBUTING.md) before you read. It gets one guess. You get to quit wherever you’d really quit.
 
-Each one covers the [opening](https://johncrafts.com/ai-work-autopsy/#okay-what-the-hell-did-we-just-do), which takes about five minutes to read. Before the person reads it, their AI guesses where they'll get bored. Then they read it and say whether the guess was right.
+**[Join #72](https://github.com/Artsen/ai-work-autopsy/issues/72)** · [Copy the template](TEMPLATE.md) · [Read solo](https://johncrafts.com/ai-work-autopsy/#okay-what-the-hell-did-we-just-do)
 
-Want to add one? Copy [TEMPLATE.md](TEMPLATE.md) to `reader-notes/<your-github-username>.md`, fill it in and open a pull request. No AI? Skip the guess.
+A submitted note and its history are public under your GitHub name. If the reader says no or doesn’t answer, stop. Only publish with their explicit permission. You can play privately.
 
-- **Signed** means a person read the opening and wrote the answers.
-- **Unsigned** means the AI asked and nobody answered. I keep those too.
+## Scoreboard
 
-I can't prove who typed what. I'm taking people at their word.
+<!-- reader-scoreboard:start -->
+<!-- reader-scoreboard:end -->
 
-You keep the rights to your note. Adding it here makes it public.
+We update this automatically. Just send your note with `Refs #72`. [How we count](../CONTRIBUTING.md#how-we-count)
