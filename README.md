@@ -6,6 +6,8 @@ I approved a sentence that began “So we designed a cleaner schema” and Claud
 
 This repository is now public. The full conversations remain private. You’ll find excerpts, experiment results, decisions and the drafts I changed my mind about. Where a record cites a message number, it points into a saved conversation. You can follow the changes here, but you can’t reconstruct every exchange.
 
+**Got five minutes?** Read the opening and [tell me where you quit](reader-notes/).
+
 ## Follow a record back to the work
 
 | In the book | Where to look |
